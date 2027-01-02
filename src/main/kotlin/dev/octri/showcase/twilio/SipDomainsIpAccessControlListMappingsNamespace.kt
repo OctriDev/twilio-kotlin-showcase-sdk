@@ -8,9 +8,9 @@ import kotlinx.coroutines.flow.Flow
 
 class SipDomainsIpAccessControlListMappingsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves an IP access control list mapping for a SIP domain. Use `AccountSid`, `DomainSid`, and `Sid` to
-     * identify the account, SIP domain, and mapping. Each identifier must match the 34-character format for its
-     * resource.
+     * Retrieves an IP access control list mapping for a SIP domain. Use `AccountSid`, `DomainSid`,
+     * and `Sid` to identify the account, SIP domain, and mapping. Each identifier must match the
+     * 34-character format for its resource.
      *
      * Fetch an IpAccessControlListMapping resource.
      */
@@ -18,36 +18,44 @@ class SipDomainsIpAccessControlListMappingsNamespace(private val clientConfig: C
         accountSid: String,
         domainSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountSipSipDomainSipIpAccessControlListMapping {
-        return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsIpAccessControlListMappings.fetchSipDomainsIpAccessControlListMappings(
-            clientConfig,
-            accountSid,
-            domainSid,
-            sid,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsIpAccessControlListMappings
+            .fetchSipDomainsIpAccessControlListMappings(
+                clientConfig,
+                accountSid,
+                domainSid,
+                sid,
+                options,
+            )
     }
 
     /**
-     * Deletes an IP access control list mapping from a SIP domain. Provide the account, domain, and mapping identifiers
-     * to select the mapping to remove. The response has no body.
+     * Deletes an IP access control list mapping from a SIP domain. Provide the account, domain, and
+     * mapping identifiers to select the mapping to remove. The response has no body.
      *
      * Delete an IpAccessControlListMapping resource.
      */
-    suspend fun delete(accountSid: String, domainSid: String, sid: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsIpAccessControlListMappings.deleteSipDomainsIpAccessControlListMappings(
-            clientConfig,
-            accountSid,
-            domainSid,
-            sid,
-            options
-        )
+    suspend fun delete(
+        accountSid: String,
+        domainSid: String,
+        sid: String,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsIpAccessControlListMappings
+            .deleteSipDomainsIpAccessControlListMappings(
+                clientConfig,
+                accountSid,
+                domainSid,
+                sid,
+                options,
+            )
     }
 
     /**
-     * Creates a mapping between an IP access control list and a SIP domain. Submit `IpAccessControlListSid` to identify
-     * the list to associate with the domain. The response includes the created mapping and its identifiers.
+     * Creates a mapping between an IP access control list and a SIP domain. Submit
+     * `IpAccessControlListSid` to identify the list to associate with the domain. The response
+     * includes the created mapping and its identifiers.
      *
      * Create a new IpAccessControlListMapping resource.
      */
@@ -55,20 +63,22 @@ class SipDomainsIpAccessControlListMappingsNamespace(private val clientConfig: C
         accountSid: String,
         domainSid: String,
         ipAccessControlListSid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountSipSipDomainSipIpAccessControlListMapping {
-        return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsIpAccessControlListMappings.createSipDomainsIpAccessControlListMappings(
-            clientConfig,
-            accountSid,
-            domainSid,
-            ipAccessControlListSid,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsIpAccessControlListMappings
+            .createSipDomainsIpAccessControlListMappings(
+                clientConfig,
+                accountSid,
+                domainSid,
+                ipAccessControlListSid,
+                options,
+            )
     }
 
     /**
-     * Lists IP access control list mappings for a SIP domain. Use the pagination parameters to control the page size
-     * and track the requested page. The response includes mapping resources and pagination metadata.
+     * Lists IP access control list mappings for a SIP domain. Use the pagination parameters to
+     * control the page size and track the requested page. The response includes mapping resources
+     * and pagination metadata.
      *
      * Retrieve a list of IpAccessControlListMapping resources.
      */
@@ -78,22 +88,24 @@ class SipDomainsIpAccessControlListMappingsNamespace(private val clientConfig: C
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.sip.domains.SipDomainsIpAccessControlListMappings.ListSipDomainsIpAccessControlListMappingsResponse {
-        return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsIpAccessControlListMappings.listSipDomainsIpAccessControlListMappings(
-            clientConfig,
-            accountSid,
-            domainSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsIpAccessControlListMappings
+            .listSipDomainsIpAccessControlListMappings(
+                clientConfig,
+                accountSid,
+                domainSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists IP access control list mappings for a SIP domain. Use the pagination parameters to control the page size
-     * and track the requested page. The response includes mapping resources and pagination metadata.
+     * Lists IP access control list mappings for a SIP domain. Use the pagination parameters to
+     * control the page size and track the requested page. The response includes mapping resources
+     * and pagination metadata.
      *
      * Retrieve a list of IpAccessControlListMapping resources.
      */
@@ -103,22 +115,24 @@ class SipDomainsIpAccessControlListMappingsNamespace(private val clientConfig: C
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping> {
-        return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsIpAccessControlListMappings.listSipDomainsIpAccessControlListMappingsPaginated(
-            clientConfig,
-            accountSid,
-            domainSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsIpAccessControlListMappings
+            .listSipDomainsIpAccessControlListMappingsPaginated(
+                clientConfig,
+                accountSid,
+                domainSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists IP access control list mappings for a SIP domain. Use the pagination parameters to control the page size
-     * and track the requested page. The response includes mapping resources and pagination metadata.
+     * Lists IP access control list mappings for a SIP domain. Use the pagination parameters to
+     * control the page size and track the requested page. The response includes mapping resources
+     * and pagination metadata.
      *
      * Retrieve a list of IpAccessControlListMapping resources.
      */
@@ -128,31 +142,40 @@ class SipDomainsIpAccessControlListMappingsNamespace(private val clientConfig: C
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.sip.domains.SipDomainsIpAccessControlListMappings.ListSipDomainsIpAccessControlListMappingsResponse, ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>> {
-        return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsIpAccessControlListMappings.listSipDomainsIpAccessControlListMappingsPages(
-            clientConfig,
-            accountSid,
-            domainSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.sip.domains.SipDomainsIpAccessControlListMappings.ListSipDomainsIpAccessControlListMappingsResponse,
+            ApiV2010AccountSipSipDomainSipIpAccessControlListMapping,
+        >
+    > {
+        return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsIpAccessControlListMappings
+            .listSipDomainsIpAccessControlListMappingsPages(
+                clientConfig,
+                accountSid,
+                domainSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [SipDomainsIpAccessControlListMappingsNamespace], returning the [SdkResponse] envelope around
-     * each result.
+     * The operations of [SipDomainsIpAccessControlListMappingsNamespace], returning the
+     * [SdkResponse] envelope around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves an IP access control list mapping for a SIP domain. Use `AccountSid`, `DomainSid`, and `Sid` to
-         * identify the account, SIP domain, and mapping. Each identifier must match the 34-character format for its
-         * resource.
+         * Retrieves an IP access control list mapping for a SIP domain. Use `AccountSid`,
+         * `DomainSid`, and `Sid` to identify the account, SIP domain, and mapping. Each identifier
+         * must match the 34-character format for its resource.
          *
          * Fetch an IpAccessControlListMapping resource.
          */
@@ -160,20 +183,22 @@ class SipDomainsIpAccessControlListMappingsNamespace(private val clientConfig: C
             accountSid: String,
             domainSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping> {
-            return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsIpAccessControlListMappings.fetchSipDomainsIpAccessControlListMappingsWithRawResponse(
-                clientConfig,
-                accountSid,
-                domainSid,
-                sid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.sip.domains
+                .SipDomainsIpAccessControlListMappings
+                .fetchSipDomainsIpAccessControlListMappingsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    domainSid,
+                    sid,
+                    options,
+                )
         }
 
         /**
-         * Deletes an IP access control list mapping from a SIP domain. Provide the account, domain, and mapping
-         * identifiers to select the mapping to remove. The response has no body.
+         * Deletes an IP access control list mapping from a SIP domain. Provide the account, domain,
+         * and mapping identifiers to select the mapping to remove. The response has no body.
          *
          * Delete an IpAccessControlListMapping resource.
          */
@@ -181,21 +206,23 @@ class SipDomainsIpAccessControlListMappingsNamespace(private val clientConfig: C
             accountSid: String,
             domainSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsIpAccessControlListMappings.deleteSipDomainsIpAccessControlListMappingsWithRawResponse(
-                clientConfig,
-                accountSid,
-                domainSid,
-                sid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.sip.domains
+                .SipDomainsIpAccessControlListMappings
+                .deleteSipDomainsIpAccessControlListMappingsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    domainSid,
+                    sid,
+                    options,
+                )
         }
 
         /**
-         * Creates a mapping between an IP access control list and a SIP domain. Submit `IpAccessControlListSid` to
-         * identify the list to associate with the domain. The response includes the created mapping and its
-         * identifiers.
+         * Creates a mapping between an IP access control list and a SIP domain. Submit
+         * `IpAccessControlListSid` to identify the list to associate with the domain. The response
+         * includes the created mapping and its identifiers.
          *
          * Create a new IpAccessControlListMapping resource.
          */
@@ -203,20 +230,23 @@ class SipDomainsIpAccessControlListMappingsNamespace(private val clientConfig: C
             accountSid: String,
             domainSid: String,
             ipAccessControlListSid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping> {
-            return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsIpAccessControlListMappings.createSipDomainsIpAccessControlListMappingsWithRawResponse(
-                clientConfig,
-                accountSid,
-                domainSid,
-                ipAccessControlListSid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.sip.domains
+                .SipDomainsIpAccessControlListMappings
+                .createSipDomainsIpAccessControlListMappingsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    domainSid,
+                    ipAccessControlListSid,
+                    options,
+                )
         }
 
         /**
-         * Lists IP access control list mappings for a SIP domain. Use the pagination parameters to control the page
-         * size and track the requested page. The response includes mapping resources and pagination metadata.
+         * Lists IP access control list mappings for a SIP domain. Use the pagination parameters to
+         * control the page size and track the requested page. The response includes mapping
+         * resources and pagination metadata.
          *
          * Retrieve a list of IpAccessControlListMapping resources.
          */
@@ -226,18 +256,21 @@ class SipDomainsIpAccessControlListMappingsNamespace(private val clientConfig: C
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.sip.domains.SipDomainsIpAccessControlListMappings.ListSipDomainsIpAccessControlListMappingsResponse> {
-            return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsIpAccessControlListMappings.listSipDomainsIpAccessControlListMappingsWithRawResponse(
-                clientConfig,
-                accountSid,
-                domainSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.sip.domains.SipDomainsIpAccessControlListMappings.ListSipDomainsIpAccessControlListMappingsResponse
+        > {
+            return dev.octri.showcase.twilio.methods.sip.domains
+                .SipDomainsIpAccessControlListMappings
+                .listSipDomainsIpAccessControlListMappingsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    domainSid,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
-
     }
 }

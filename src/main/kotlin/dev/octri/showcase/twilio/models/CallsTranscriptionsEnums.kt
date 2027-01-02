@@ -6,15 +6,14 @@ package dev.octri.showcase.twilio.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The http method for the status_callback (one of GET, POST).
- */
-class CreateCallsTranscriptionsStatusCallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The http method for the status_callback (one of GET, POST). */
+class CreateCallsTranscriptionsStatusCallbackMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateCallsTranscriptionsStatusCallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -23,6 +22,7 @@ class CreateCallsTranscriptionsStatusCallbackMethodEnum private constructor(
         @JvmField val POST = CreateCallsTranscriptionsStatusCallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateCallsTranscriptionsStatusCallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateCallsTranscriptionsStatusCallbackMethodEnum(value)
     }
 }

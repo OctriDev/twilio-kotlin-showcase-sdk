@@ -9,63 +9,42 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.twilio.SdkResource
 
 data class ApiV2010AccountConnectApp(
-    /**
-     * The SID of the Account that created the ConnectApp resource.
-     */
+    /** The SID of the Account that created the ConnectApp resource. */
     @JsonProperty("account_sid") val accountSid: String? = null,
     /**
-     * The URL we redirect the user to after we authenticate the user and obtain authorization to access the Connect
-     * App.
+     * The URL we redirect the user to after we authenticate the user and obtain authorization to
+     * access the Connect App.
      */
     @JsonProperty("authorize_redirect_url") val authorizeRedirectUrl: String? = null,
-    /**
-     * The company name set for the Connect App.
-     */
+    /** The company name set for the Connect App. */
     @JsonProperty("company_name") val companyName: String? = null,
-    /**
-     * The HTTP method we use to call `deauthorize_callback_url`.
-     */
+    /** The HTTP method we use to call `deauthorize_callback_url`. */
     @JsonProperty("deauthorize_callback_method")
     val deauthorizeCallbackMethod: ApiV2010AccountConnectAppDeauthorizeCallbackMethodEnum? = null,
-    /**
-     * The URL we call using the `deauthorize_callback_method` to de-authorize the Connect App.
-     */
+    /** The URL we call using the `deauthorize_callback_method` to de-authorize the Connect App. */
     @JsonProperty("deauthorize_callback_url") val deauthorizeCallbackUrl: String? = null,
-    /**
-     * The description of the Connect App.
-     */
+    /** The description of the Connect App. */
     val description: String? = null,
-    /**
-     * The string that you assigned to describe the resource.
-     */
+    /** The string that you assigned to describe the resource. */
     @JsonProperty("friendly_name") val friendlyName: String? = null,
-    /**
-     * The public URL where users can obtain more information about this Connect App.
-     */
+    /** The public URL where users can obtain more information about this Connect App. */
     @JsonProperty("homepage_url") val homepageUrl: String? = null,
-    /**
-     * The set of permissions that your ConnectApp requests.
-     */
+    /** The set of permissions that your ConnectApp requests. */
     val permissions: List<ConnectAppEnumPermission>? = null,
-    /**
-     * The unique string that that we created to identify the ConnectApp resource.
-     */
+    /** The unique string that that we created to identify the ConnectApp resource. */
     val sid: String? = null,
-    /**
-     * The URI of the resource, relative to `api.twilio.com`.
-     */
-    val uri: String? = null
+    /** The URI of the resource, relative to `api.twilio.com`. */
+    val uri: String? = null,
 ) : SdkResource()
 
-/**
- * The HTTP method we use to call `deauthorize_callback_url`.
- */
-class ApiV2010AccountConnectAppDeauthorizeCallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The HTTP method we use to call `deauthorize_callback_url`. */
+class ApiV2010AccountConnectAppDeauthorizeCallbackMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ApiV2010AccountConnectAppDeauthorizeCallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -74,18 +53,18 @@ class ApiV2010AccountConnectAppDeauthorizeCallbackMethodEnum private constructor
         @JvmField val POST = ApiV2010AccountConnectAppDeauthorizeCallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiV2010AccountConnectAppDeauthorizeCallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiV2010AccountConnectAppDeauthorizeCallbackMethodEnum(value)
     }
 }
 
-/**
- * The set of permissions that your ConnectApp requests.
- */
-class ConnectAppEnumPermission private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ConnectAppEnumPermission && value == other.value
+/** The set of permissions that your ConnectApp requests. */
+class ConnectAppEnumPermission private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ConnectAppEnumPermission && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -94,6 +73,7 @@ class ConnectAppEnumPermission private constructor(
         @JvmField val POST_ALL = ConnectAppEnumPermission("post-all")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConnectAppEnumPermission(value)
+        @JvmStatic
+        fun fromValue(value: String) = ConnectAppEnumPermission(value)
     }
 }

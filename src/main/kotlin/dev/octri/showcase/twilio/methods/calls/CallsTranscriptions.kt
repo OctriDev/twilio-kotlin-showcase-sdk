@@ -16,48 +16,41 @@ import dev.octri.showcase.twilio.models.RealtimeTranscriptionEnumUpdateStatus
 object CallsTranscriptions {
 
     /**
-     * Creates a realtime transcription for a call. Use `Track` to select which audio tracks to transcribe, and
-     * configure callback, language, or transcription options as needed. The response includes the transcription SID,
-     * associated call and account SIDs, and status.
+     * Creates a realtime transcription for a call. Use `Track` to select which audio tracks to
+     * transcribe, and configure callback, language, or transcription options as needed. The
+     * response includes the transcription SID, associated call and account SIDs, and status.
      *
      * Create a Transcription
      *
-     * @param accountSid The SID of the Account that created this Transcription
-     *   resource.
-     * @param callSid The SID of the Call the Transcription resource is associated
-     *   with.
-     * @param name The user-specified name of this Transcription, if one was given
-     *   when the Transcription was created. This may be used to stop the
-     *   Transcription.
+     * @param accountSid The SID of the Account that created this Transcription resource.
+     * @param callSid The SID of the Call the Transcription resource is associated with.
+     * @param name The user-specified name of this Transcription, if one was given when the
+     *   Transcription was created. This may be used to stop the Transcription.
      * @param track One of `inbound_track`, `outbound_track`, `both_tracks`.
      * @param statusCallbackUrl Absolute URL of the status callback.
-     * @param statusCallbackMethod The http method for the status_callback (one of
-     *   GET, POST).
+     * @param statusCallbackMethod The http method for the status_callback (one of GET, POST).
      * @param inboundTrackLabel Friendly name given to the Inbound Track
      * @param outboundTrackLabel Friendly name given to the Outbound Track
-     * @param partialResults Indicates if partial results are going to be sent to the
-     *   customer
-     * @param languageCode Language code used by the transcription engine, specified
-     *   in BCP-47 format
-     * @param transcriptionEngine Definition of the transcription engine to be used,
-     *   among those supported by Twilio
-     * @param profanityFilter indicates if the server will attempt to filter out
-     *   profanities, replacing all but the initial character in each filtered word
-     *   with asterisks
-     * @param speechModel Recognition model used by the transcription engine, among
-     *   those supported by the provider
-     * @param hints A Phrase contains words and phrase "hints" so that the speech
-     *   recognition engine is more likely to recognize them.
-     * @param enableAutomaticPunctuation The provider will add punctuation to
-     *   recognition result
-     * @param intelligenceService The SID or unique name of the Intelligence Service
-     *   for persisting transcripts and running post-call Language Operators
-     * @param conversationConfiguration The ID of the Conversations Configuration for
-     *   customizing conversation behavior in Intelligence Service
-     * @param conversationId The ID of the Conversation for associating this
-     *   Transcription with an existing Conversation in Intelligence Service
-     * @param transcriptionConfigurationId The ID of the RealTimeTranscription
-     *   Configuration for configuring all the non-default behaviors in one go.
+     * @param partialResults Indicates if partial results are going to be sent to the customer
+     * @param languageCode Language code used by the transcription engine, specified in BCP-47
+     *   format
+     * @param transcriptionEngine Definition of the transcription engine to be used, among those
+     *   supported by Twilio
+     * @param profanityFilter indicates if the server will attempt to filter out profanities,
+     *   replacing all but the initial character in each filtered word with asterisks
+     * @param speechModel Recognition model used by the transcription engine, among those supported
+     *   by the provider
+     * @param hints A Phrase contains words and phrase "hints" so that the speech recognition engine
+     *   is more likely to recognize them.
+     * @param enableAutomaticPunctuation The provider will add punctuation to recognition result
+     * @param intelligenceService The SID or unique name of the Intelligence Service for persisting
+     *   transcripts and running post-call Language Operators
+     * @param conversationConfiguration The ID of the Conversations Configuration for customizing
+     *   conversation behavior in Intelligence Service
+     * @param conversationId The ID of the Conversation for associating this Transcription with an
+     *   existing Conversation in Intelligence Service
+     * @param transcriptionConfigurationId The ID of the RealTimeTranscription Configuration for
+     *   configuring all the non-default behaviors in one go.
      * @param enableProviderData Whether the callback includes raw provider data.
      */
     suspend fun createCallsTranscriptions(
@@ -82,36 +75,38 @@ object CallsTranscriptions {
         conversationId: String? = null,
         transcriptionConfigurationId: String? = null,
         enableProviderData: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountCallRealtimeTranscription {
         return createCallsTranscriptionsWithRawResponse(
-            clientConfig,
-            accountSid,
-            callSid,
-            name,
-            track,
-            statusCallbackUrl,
-            statusCallbackMethod,
-            inboundTrackLabel,
-            outboundTrackLabel,
-            partialResults,
-            languageCode,
-            transcriptionEngine,
-            profanityFilter,
-            speechModel,
-            hints,
-            enableAutomaticPunctuation,
-            intelligenceService,
-            conversationConfiguration,
-            conversationId,
-            transcriptionConfigurationId,
-            enableProviderData,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                callSid,
+                name,
+                track,
+                statusCallbackUrl,
+                statusCallbackMethod,
+                inboundTrackLabel,
+                outboundTrackLabel,
+                partialResults,
+                languageCode,
+                transcriptionEngine,
+                profanityFilter,
+                speechModel,
+                hints,
+                enableAutomaticPunctuation,
+                intelligenceService,
+                conversationConfiguration,
+                conversationId,
+                transcriptionConfigurationId,
+                enableProviderData,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createCallsTranscriptions], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createCallsTranscriptions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createCallsTranscriptionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -135,9 +130,13 @@ object CallsTranscriptions {
         conversationId: String? = null,
         transcriptionConfigurationId: String? = null,
         enableProviderData: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountCallRealtimeTranscription> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("CallSid", callSid, Validation.LengthOpts(min = 34, max = 34))
@@ -154,50 +153,49 @@ object CallsTranscriptions {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/Calls" +
                     "/${SdkClient.encodePathSegment(callSid, name = "CallSid")}/Transcriptions.json",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "Name" to SdkClient.omitIfNull(name),
-                    "Track" to SdkClient.omitIfNull(track),
-                    "StatusCallbackUrl" to
-                            SdkClient.omitIfNull(statusCallbackUrl), "StatusCallbackMethod" to
-                            SdkClient.omitIfNull(statusCallbackMethod), "InboundTrackLabel" to
-                            SdkClient.omitIfNull(inboundTrackLabel), "OutboundTrackLabel" to
-                            SdkClient.omitIfNull(outboundTrackLabel),
-                            "PartialResults" to SdkClient.omitIfNull(partialResults),
-                            "LanguageCode" to SdkClient.omitIfNull(languageCode),
-                            "TranscriptionEngine" to
-                            SdkClient.omitIfNull(transcriptionEngine),
-                            "ProfanityFilter" to SdkClient.omitIfNull(profanityFilter),
-                            "SpeechModel" to SdkClient.omitIfNull(speechModel),
-                            "Hints" to SdkClient.omitIfNull(hints),
-                            "EnableAutomaticPunctuation" to
-                            SdkClient.omitIfNull(enableAutomaticPunctuation), "IntelligenceService" to
-                            SdkClient.omitIfNull(intelligenceService), "ConversationConfiguration" to
+                body =
+                    SdkClient.bodyMap(
+                        "Name" to SdkClient.omitIfNull(name),
+                        "Track" to SdkClient.omitIfNull(track),
+                        "StatusCallbackUrl" to SdkClient.omitIfNull(statusCallbackUrl),
+                        "StatusCallbackMethod" to SdkClient.omitIfNull(statusCallbackMethod),
+                        "InboundTrackLabel" to SdkClient.omitIfNull(inboundTrackLabel),
+                        "OutboundTrackLabel" to SdkClient.omitIfNull(outboundTrackLabel),
+                        "PartialResults" to SdkClient.omitIfNull(partialResults),
+                        "LanguageCode" to SdkClient.omitIfNull(languageCode),
+                        "TranscriptionEngine" to SdkClient.omitIfNull(transcriptionEngine),
+                        "ProfanityFilter" to SdkClient.omitIfNull(profanityFilter),
+                        "SpeechModel" to SdkClient.omitIfNull(speechModel),
+                        "Hints" to SdkClient.omitIfNull(hints),
+                        "EnableAutomaticPunctuation" to
+                            SdkClient.omitIfNull(enableAutomaticPunctuation),
+                        "IntelligenceService" to SdkClient.omitIfNull(intelligenceService),
+                        "ConversationConfiguration" to
                             SdkClient.omitIfNull(conversationConfiguration),
-                            "ConversationId" to SdkClient.omitIfNull(conversationId),
-                            "TranscriptionConfigurationId" to
-                            SdkClient.omitIfNull(transcriptionConfigurationId), "EnableProviderData" to
-                            SdkClient.omitIfNull(enableProviderData)),
+                        "ConversationId" to SdkClient.omitIfNull(conversationId),
+                        "TranscriptionConfigurationId" to
+                            SdkClient.omitIfNull(transcriptionConfigurationId),
+                        "EnableProviderData" to SdkClient.omitIfNull(enableProviderData),
+                    ),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "createCallsTranscriptions",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Stops a realtime transcription associated with a call. Identify it by its transcription SID or by the `name`
-     * supplied when it was created, and set `Status` to `stopped`. The response contains the transcription object with
-     * its updated status.
+     * Stops a realtime transcription associated with a call. Identify it by its transcription SID
+     * or by the `name` supplied when it was created, and set `Status` to `stopped`. The response
+     * contains the transcription object with its updated status.
      *
-     * Stop a Transcription using either the SID of the Transcription resource or the `name` used when creating the
-     * resource
+     * Stop a Transcription using either the SID of the Transcription resource or the `name` used
+     * when creating the resource
      *
-     * @param accountSid The SID of the Account that created this Transcription
-     *   resource.
-     * @param callSid The SID of the Call the Transcription resource is associated
-     *   with.
-     * @param sid The SID of the Transcription resource, or the `name` used when
-     *   creating the resource
+     * @param accountSid The SID of the Account that created this Transcription resource.
+     * @param callSid The SID of the Call the Transcription resource is associated with.
+     * @param sid The SID of the Transcription resource, or the `name` used when creating the
+     *   resource
      */
     suspend fun updateCallsTranscriptions(
         clientConfig: ClientConfig,
@@ -205,13 +203,22 @@ object CallsTranscriptions {
         callSid: String,
         sid: String,
         status: RealtimeTranscriptionEnumUpdateStatus,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountCallRealtimeTranscription {
-        return updateCallsTranscriptionsWithRawResponse(clientConfig, accountSid, callSid, sid, status, options).data
+        return updateCallsTranscriptionsWithRawResponse(
+                clientConfig,
+                accountSid,
+                callSid,
+                sid,
+                status,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateCallsTranscriptions], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateCallsTranscriptions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateCallsTranscriptionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -219,9 +226,13 @@ object CallsTranscriptions {
         callSid: String,
         sid: String,
         status: RealtimeTranscriptionEnumUpdateStatus,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountCallRealtimeTranscription> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("CallSid", callSid, Validation.LengthOpts(min = 34, max = 34))
@@ -238,9 +249,8 @@ object CallsTranscriptions {
                 body = SdkClient.bodyMap("Status" to status),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "updateCallsTranscriptions",
-                options = options
+                options = options,
             )
         )
     }
-
 }

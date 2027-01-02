@@ -8,8 +8,9 @@ import kotlinx.coroutines.flow.Flow
 
 class SipDomainsAuthCallsCredentialListMappingsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a credential list mapping for calls on a SIP domain. Supply `CredentialListSid` to identify the
-     * credential list to map; the account and domain SIDs identify where the mapping is created.
+     * Creates a credential list mapping for calls on a SIP domain. Supply `CredentialListSid` to
+     * identify the credential list to map; the account and domain SIDs identify where the mapping
+     * is created.
      *
      * Create a new credential list mapping resource
      */
@@ -17,20 +18,23 @@ class SipDomainsAuthCallsCredentialListMappingsNamespace(private val clientConfi
         accountSid: String,
         domainSid: String,
         credentialListSid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping {
-        return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthCallsCredentialListMappings.createSipDomainsAuthCallsCredentialListMappings(
-            clientConfig,
-            accountSid,
-            domainSid,
-            credentialListSid,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.sip.domains
+            .SipDomainsAuthCallsCredentialListMappings
+            .createSipDomainsAuthCallsCredentialListMappings(
+                clientConfig,
+                accountSid,
+                domainSid,
+                credentialListSid,
+                options,
+            )
     }
 
     /**
-     * Lists credential list mappings for calls on a specific SIP domain. Use the account and domain SIDs to select the
-     * domain, and use the pagination parameters to retrieve mappings across pages.
+     * Lists credential list mappings for calls on a specific SIP domain. Use the account and domain
+     * SIDs to select the domain, and use the pagination parameters to retrieve mappings across
+     * pages.
      *
      * Retrieve a list of credential list mappings belonging to the domain used in the request
      */
@@ -40,22 +44,25 @@ class SipDomainsAuthCallsCredentialListMappingsNamespace(private val clientConfi
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthCallsCredentialListMappings.ListSipDomainsAuthCallsCredentialListMappingsResponse {
-        return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthCallsCredentialListMappings.listSipDomainsAuthCallsCredentialListMappings(
-            clientConfig,
-            accountSid,
-            domainSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.sip.domains
+            .SipDomainsAuthCallsCredentialListMappings
+            .listSipDomainsAuthCallsCredentialListMappings(
+                clientConfig,
+                accountSid,
+                domainSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists credential list mappings for calls on a specific SIP domain. Use the account and domain SIDs to select the
-     * domain, and use the pagination parameters to retrieve mappings across pages.
+     * Lists credential list mappings for calls on a specific SIP domain. Use the account and domain
+     * SIDs to select the domain, and use the pagination parameters to retrieve mappings across
+     * pages.
      *
      * Retrieve a list of credential list mappings belonging to the domain used in the request
      */
@@ -65,22 +72,25 @@ class SipDomainsAuthCallsCredentialListMappingsNamespace(private val clientConfi
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping> {
-        return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthCallsCredentialListMappings.listSipDomainsAuthCallsCredentialListMappingsPaginated(
-            clientConfig,
-            accountSid,
-            domainSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.sip.domains
+            .SipDomainsAuthCallsCredentialListMappings
+            .listSipDomainsAuthCallsCredentialListMappingsPaginated(
+                clientConfig,
+                accountSid,
+                domainSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists credential list mappings for calls on a specific SIP domain. Use the account and domain SIDs to select the
-     * domain, and use the pagination parameters to retrieve mappings across pages.
+     * Lists credential list mappings for calls on a specific SIP domain. Use the account and domain
+     * SIDs to select the domain, and use the pagination parameters to retrieve mappings across
+     * pages.
      *
      * Retrieve a list of credential list mappings belonging to the domain used in the request
      */
@@ -90,22 +100,29 @@ class SipDomainsAuthCallsCredentialListMappingsNamespace(private val clientConfi
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthCallsCredentialListMappings.ListSipDomainsAuthCallsCredentialListMappingsResponse, ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping>> {
-        return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthCallsCredentialListMappings.listSipDomainsAuthCallsCredentialListMappingsPages(
-            clientConfig,
-            accountSid,
-            domainSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthCallsCredentialListMappings.ListSipDomainsAuthCallsCredentialListMappingsResponse,
+            ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping,
+        >
+    > {
+        return dev.octri.showcase.twilio.methods.sip.domains
+            .SipDomainsAuthCallsCredentialListMappings
+            .listSipDomainsAuthCallsCredentialListMappingsPages(
+                clientConfig,
+                accountSid,
+                domainSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Retrieves a specific credential list mapping for calls on a SIP domain. Use the account, domain, and mapping SIDs
-     * to identify the resource; each SID must match its documented format.
+     * Retrieves a specific credential list mapping for calls on a SIP domain. Use the account,
+     * domain, and mapping SIDs to identify the resource; each SID must match its documented format.
      *
      * Fetch a specific instance of a credential list mapping
      */
@@ -113,41 +130,52 @@ class SipDomainsAuthCallsCredentialListMappingsNamespace(private val clientConfi
         accountSid: String,
         domainSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping {
-        return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthCallsCredentialListMappings.fetchSipDomainsAuthCallsCredentialListMappings(
-            clientConfig,
-            accountSid,
-            domainSid,
-            sid,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.sip.domains
+            .SipDomainsAuthCallsCredentialListMappings
+            .fetchSipDomainsAuthCallsCredentialListMappings(
+                clientConfig,
+                accountSid,
+                domainSid,
+                sid,
+                options,
+            )
+    }
+
+    /** Delete a credential list mapping from the requested domain */
+    suspend fun delete(
+        accountSid: String,
+        domainSid: String,
+        sid: String,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.twilio.methods.sip.domains
+            .SipDomainsAuthCallsCredentialListMappings
+            .deleteSipDomainsAuthCallsCredentialListMappings(
+                clientConfig,
+                accountSid,
+                domainSid,
+                sid,
+                options,
+            )
     }
 
     /**
-     * Delete a credential list mapping from the requested domain
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
      */
-    suspend fun delete(accountSid: String, domainSid: String, sid: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthCallsCredentialListMappings.deleteSipDomainsAuthCallsCredentialListMappings(
-            clientConfig,
-            accountSid,
-            domainSid,
-            sid,
-            options
-        )
-    }
-
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [SipDomainsAuthCallsCredentialListMappingsNamespace], returning the [SdkResponse] envelope
-     * around each result.
+     * The operations of [SipDomainsAuthCallsCredentialListMappingsNamespace], returning the
+     * [SdkResponse] envelope around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a credential list mapping for calls on a SIP domain. Supply `CredentialListSid` to identify the
-         * credential list to map; the account and domain SIDs identify where the mapping is created.
+         * Creates a credential list mapping for calls on a SIP domain. Supply `CredentialListSid`
+         * to identify the credential list to map; the account and domain SIDs identify where the
+         * mapping is created.
          *
          * Create a new credential list mapping resource
          */
@@ -155,20 +183,25 @@ class SipDomainsAuthCallsCredentialListMappingsNamespace(private val clientConfi
             accountSid: String,
             domainSid: String,
             credentialListSid: String,
-            options: RequestOptions? = null
-        ): SdkResponse<ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping> {
-            return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthCallsCredentialListMappings.createSipDomainsAuthCallsCredentialListMappingsWithRawResponse(
-                clientConfig,
-                accountSid,
-                domainSid,
-                credentialListSid,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping
+        > {
+            return dev.octri.showcase.twilio.methods.sip.domains
+                .SipDomainsAuthCallsCredentialListMappings
+                .createSipDomainsAuthCallsCredentialListMappingsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    domainSid,
+                    credentialListSid,
+                    options,
+                )
         }
 
         /**
-         * Lists credential list mappings for calls on a specific SIP domain. Use the account and domain SIDs to select
-         * the domain, and use the pagination parameters to retrieve mappings across pages.
+         * Lists credential list mappings for calls on a specific SIP domain. Use the account and
+         * domain SIDs to select the domain, and use the pagination parameters to retrieve mappings
+         * across pages.
          *
          * Retrieve a list of credential list mappings belonging to the domain used in the request
          */
@@ -178,22 +211,27 @@ class SipDomainsAuthCallsCredentialListMappingsNamespace(private val clientConfi
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthCallsCredentialListMappings.ListSipDomainsAuthCallsCredentialListMappingsResponse> {
-            return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthCallsCredentialListMappings.listSipDomainsAuthCallsCredentialListMappingsWithRawResponse(
-                clientConfig,
-                accountSid,
-                domainSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthCallsCredentialListMappings.ListSipDomainsAuthCallsCredentialListMappingsResponse
+        > {
+            return dev.octri.showcase.twilio.methods.sip.domains
+                .SipDomainsAuthCallsCredentialListMappings
+                .listSipDomainsAuthCallsCredentialListMappingsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    domainSid,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a specific credential list mapping for calls on a SIP domain. Use the account, domain, and mapping
-         * SIDs to identify the resource; each SID must match its documented format.
+         * Retrieves a specific credential list mapping for calls on a SIP domain. Use the account,
+         * domain, and mapping SIDs to identify the resource; each SID must match its documented
+         * format.
          *
          * Fetch a specific instance of a credential list mapping
          */
@@ -201,34 +239,37 @@ class SipDomainsAuthCallsCredentialListMappingsNamespace(private val clientConfi
             accountSid: String,
             domainSid: String,
             sid: String,
-            options: RequestOptions? = null
-        ): SdkResponse<ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping> {
-            return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthCallsCredentialListMappings.fetchSipDomainsAuthCallsCredentialListMappingsWithRawResponse(
-                clientConfig,
-                accountSid,
-                domainSid,
-                sid,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping
+        > {
+            return dev.octri.showcase.twilio.methods.sip.domains
+                .SipDomainsAuthCallsCredentialListMappings
+                .fetchSipDomainsAuthCallsCredentialListMappingsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    domainSid,
+                    sid,
+                    options,
+                )
         }
 
-        /**
-         * Delete a credential list mapping from the requested domain
-         */
+        /** Delete a credential list mapping from the requested domain */
         suspend fun delete(
             accountSid: String,
             domainSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthCallsCredentialListMappings.deleteSipDomainsAuthCallsCredentialListMappingsWithRawResponse(
-                clientConfig,
-                accountSid,
-                domainSid,
-                sid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.sip.domains
+                .SipDomainsAuthCallsCredentialListMappings
+                .deleteSipDomainsAuthCallsCredentialListMappingsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    domainSid,
+                    sid,
+                    options,
+                )
         }
-
     }
 }

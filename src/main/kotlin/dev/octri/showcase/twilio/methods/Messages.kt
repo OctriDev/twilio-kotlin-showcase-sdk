@@ -35,106 +35,94 @@ object Messages {
         @JsonProperty("previous_page_uri") val previousPageUri: String? = null,
         val start: Long? = null,
         val uri: String? = null,
-        val messages: List<ApiV2010AccountMessage>? = null
+        val messages: List<ApiV2010AccountMessage>? = null,
     ) : SdkResource()
 
     /**
-     * Creates and sends a message to a phone number or channel address. Supply `To` in E.164 format or as a channel
-     * address, and use the optional fields to configure delivery, privacy, or scheduling. A 201 response returns the
-     * created Message resource.
+     * Creates and sends a message to a phone number or channel address. Supply `To` in E.164 format
+     * or as a channel address, and use the optional fields to configure delivery, privacy, or
+     * scheduling. A 201 response returns the created Message resource.
      *
      * Send a message
      *
      * @param accountSid The SID of the Account creating the Message resource.
-     * @param to The recipient's phone number in E.164 format (for SMS/MMS) or
-     *   channel address, e.g. `whatsapp:+15552229999`.
-     * @param statusCallback The URL of the endpoint to which Twilio sends Message
-     *   status callback requests. URL must contain a valid hostname and underscores
-     *   are not allowed. If you include this parameter with the
-     *   `messaging_service_sid`, Twilio uses this URL instead of the Status Callback
-     *   URL of the Messaging Service.
-     * @param applicationSid The SID of the associated TwiML Application. Message
-     *   status callback requests are sent to the TwiML App's `message_status_callback`
-     *   URL. Note that the `status_callback` parameter of a request takes priority
-     *   over the `application_sid` parameter; if both are included `application_sid`
-     *   is ignored.
-     * @param maxPrice [OBSOLETE] This parameter will no longer have any effect as of
-     *   2024-06-03.
-     * @param provideFeedback Boolean indicating whether or not you intend to provide
-     *   delivery confirmation feedback to Twilio (used in conjunction with the Message
-     *   Feedback subresource). Default value is `false`.
-     * @param attempt Total number of attempts made (including this request) to send
-     *   the message regardless of the provider used
-     * @param validityPeriod The maximum length in seconds that the Message can
-     *   remain in Twilio's outgoing message queue. If a queued Message exceeds the
-     *   `validity_period`, the Message is not sent. Accepted values are integers from
-     *   `1` to `36000`. Default value is `36000`. A `validity_period` greater than `5`
-     *   is recommended. Learn more about the validity period
+     * @param to The recipient's phone number in E.164 format (for SMS/MMS) or channel address, e.g.
+     *   `whatsapp:+15552229999`.
+     * @param statusCallback The URL of the endpoint to which Twilio sends Message status callback
+     *   requests. URL must contain a valid hostname and underscores are not allowed. If you include
+     *   this parameter with the `messaging_service_sid`, Twilio uses this URL instead of the Status
+     *   Callback URL of the Messaging Service.
+     * @param applicationSid The SID of the associated TwiML Application. Message status callback
+     *   requests are sent to the TwiML App's `message_status_callback` URL. Note that the
+     *   `status_callback` parameter of a request takes priority over the `application_sid`
+     *   parameter; if both are included `application_sid` is ignored.
+     * @param maxPrice [OBSOLETE] This parameter will no longer have any effect as of 2024-06-03.
+     * @param provideFeedback Boolean indicating whether or not you intend to provide delivery
+     *   confirmation feedback to Twilio (used in conjunction with the Message Feedback
+     *   subresource). Default value is `false`.
+     * @param attempt Total number of attempts made (including this request) to send the message
+     *   regardless of the provider used
+     * @param validityPeriod The maximum length in seconds that the Message can remain in Twilio's
+     *   outgoing message queue. If a queued Message exceeds the `validity_period`, the Message is
+     *   not sent. Accepted values are integers from `1` to `36000`. Default value is `36000`. A
+     *   `validity_period` greater than `5` is recommended. Learn more about the validity period
      * @param forceDelivery Reserved
-     * @param contentRetention Determines if the message content can be stored or
-     *   redacted based on privacy settings
-     * @param addressRetention Determines if the address can be stored or obfuscated
-     *   based on privacy settings
-     * @param smartEncoded Whether to detect Unicode characters that have a similar
-     *   GSM-7 character and replace them. Can be: `true` or `false`.
-     * @param persistentAction Rich actions for non-SMS/MMS channels. Used for
-     *   sending location in WhatsApp messages.
-     * @param shortenUrls For Messaging Services with Link Shortening configured
-     *   only: A Boolean indicating whether or not Twilio should shorten links in the
-     *   `body` of the Message. Default value is `false`. If `true`, the
-     *   `messaging_service_sid` parameter must also be provided.
-     * @param scheduleType For Messaging Services only: Include this parameter with a
-     *   value of `fixed` in conjuction with the `send_time` parameter in order to
-     *   schedule a Message.
-     * @param sendAt The time that Twilio will send the message. Must be in ISO 8601
-     *   format.
-     * @param sendAsMms If set to `true`, Twilio delivers the message as a single MMS
-     *   message, regardless of the presence of media.
-     * @param contentVariables For Content Editor/API only: Key-value pairs of
-     *   Template variables and their substitution values. `content_sid` parameter must
-     *   also be provided. If values are not defined in the `content_variables`
-     *   parameter, the Template's default placeholder values are used.
-     * @param messageIntent Specifies the purpose or use case of the outbound
-     *   communication. This parameter is used by Twilio's Traffic Shaping and
-     *   Compliance Toolkit products. Possible values include: `otp`, `notifications`,
-     *   `marketing`, `fraud`, `security`, `customercare`, `delivery`, `education`,
-     *   `polling`, `announcements`, and `events`.
-     * @param riskCheck Include this parameter with a value of `disable` to skip any
-     *   kind of risk check on the respective message request.
-     * @param from The sender's Twilio phone number (in E.164 format), alphanumeric
-     *   sender ID, Wireless SIM, short code, or channel address (e.g.,
-     *   `whatsapp:+15554449999`). The value of the `from` parameter must be a sender
-     *   that is hosted within Twilio and belongs to the Account creating the Message.
-     *   If you are using `messaging_service_sid`, this parameter can be empty (Twilio
-     *   assigns a `from` value from the Messaging Service's Sender Pool) or you can
-     *   provide a specific sender from your Sender…
-     * @param fallbackFrom A fallback SMS sender to use when the recipient cannot be
-     *   reached over RCS. This parameter may only be used when also providing a
-     *   Messaging Service containing an RCS sender. The fallback SMS sender must be
-     *   either a Twilio phone number (in E.164 format), alphanumeric sender ID, or
-     *   short code, hosted within Twilio and belong to the Account creating the
-     *   Message.
-     * @param messagingServiceSid The SID of the Messaging Service you want to
-     *   associate with the Message. When this parameter is provided and the `from`
-     *   parameter is omitted, Twilio selects the optimal sender from the Messaging
-     *   Service's Sender Pool. You may also provide a `from` parameter if you want to
-     *   use a specific Sender from the Sender Pool.
-     * @param body The text content of the outgoing message. Can be up to 1,600
-     *   characters in length. SMS only: If the `body` contains more than 160 GSM-7
-     *   characters (or 70 UCS-2 characters), the message is segmented and charged
-     *   accordingly. For long `body` text, consider using the send_as_mms parameter.
-     * @param mediaUrl The URL of media to include in the Message content. `jpeg`,
-     *   `jpg`, `gif`, and `png` file types are fully supported by Twilio and content
-     *   is formatted for delivery on destination devices. The media size limit is 5 MB
-     *   for supported file types (`jpeg`, `jpg`, `png`, `gif`) and 500 KB for other
-     *   types of accepted media. To send more than one image in the message, provide
-     *   multiple `media_url` parameters in the POST request. You can include up to ten
-     *   `media_url` parameters per…
-     * @param contentSid For Content Editor/API only: The SID of the Content Template
-     *   to be used with the Message, e.g., `HXXXXXXXXXXXXXXXXXXXXXXXXXXXXX`. If this
-     *   parameter is not provided, a Content Template is not used. Find the SID in the
-     *   Console on the Content Editor page. For Content API users, the SID is found in
-     *   Twilio's response when creating the Template or by fetching your Templates.
+     * @param contentRetention Determines if the message content can be stored or redacted based on
+     *   privacy settings
+     * @param addressRetention Determines if the address can be stored or obfuscated based on
+     *   privacy settings
+     * @param smartEncoded Whether to detect Unicode characters that have a similar GSM-7 character
+     *   and replace them. Can be: `true` or `false`.
+     * @param persistentAction Rich actions for non-SMS/MMS channels. Used for sending location in
+     *   WhatsApp messages.
+     * @param shortenUrls For Messaging Services with Link Shortening configured only: A Boolean
+     *   indicating whether or not Twilio should shorten links in the `body` of the Message. Default
+     *   value is `false`. If `true`, the `messaging_service_sid` parameter must also be provided.
+     * @param scheduleType For Messaging Services only: Include this parameter with a value of
+     *   `fixed` in conjuction with the `send_time` parameter in order to schedule a Message.
+     * @param sendAt The time that Twilio will send the message. Must be in ISO 8601 format.
+     * @param sendAsMms If set to `true`, Twilio delivers the message as a single MMS message,
+     *   regardless of the presence of media.
+     * @param contentVariables For Content Editor/API only: Key-value pairs of Template variables
+     *   and their substitution values. `content_sid` parameter must also be provided. If values are
+     *   not defined in the `content_variables` parameter, the Template's default placeholder values
+     *   are used.
+     * @param messageIntent Specifies the purpose or use case of the outbound communication. This
+     *   parameter is used by Twilio's Traffic Shaping and Compliance Toolkit products. Possible
+     *   values include: `otp`, `notifications`, `marketing`, `fraud`, `security`, `customercare`,
+     *   `delivery`, `education`, `polling`, `announcements`, and `events`.
+     * @param riskCheck Include this parameter with a value of `disable` to skip any kind of risk
+     *   check on the respective message request.
+     * @param from The sender's Twilio phone number (in E.164 format), alphanumeric sender ID,
+     *   Wireless SIM, short code, or channel address (e.g., `whatsapp:+15554449999`). The value of
+     *   the `from` parameter must be a sender that is hosted within Twilio and belongs to the
+     *   Account creating the Message. If you are using `messaging_service_sid`, this parameter can
+     *   be empty (Twilio assigns a `from` value from the Messaging Service's Sender Pool) or you
+     *   can provide a specific sender from your Sender…
+     * @param fallbackFrom A fallback SMS sender to use when the recipient cannot be reached over
+     *   RCS. This parameter may only be used when also providing a Messaging Service containing an
+     *   RCS sender. The fallback SMS sender must be either a Twilio phone number (in E.164 format),
+     *   alphanumeric sender ID, or short code, hosted within Twilio and belong to the Account
+     *   creating the Message.
+     * @param messagingServiceSid The SID of the Messaging Service you want to associate with the
+     *   Message. When this parameter is provided and the `from` parameter is omitted, Twilio
+     *   selects the optimal sender from the Messaging Service's Sender Pool. You may also provide a
+     *   `from` parameter if you want to use a specific Sender from the Sender Pool.
+     * @param body The text content of the outgoing message. Can be up to 1,600 characters in
+     *   length. SMS only: If the `body` contains more than 160 GSM-7 characters (or 70 UCS-2
+     *   characters), the message is segmented and charged accordingly. For long `body` text,
+     *   consider using the send_as_mms parameter.
+     * @param mediaUrl The URL of media to include in the Message content. `jpeg`, `jpg`, `gif`, and
+     *   `png` file types are fully supported by Twilio and content is formatted for delivery on
+     *   destination devices. The media size limit is 5 MB for supported file types (`jpeg`, `jpg`,
+     *   `png`, `gif`) and 500 KB for other types of accepted media. To send more than one image in
+     *   the message, provide multiple `media_url` parameters in the POST request. You can include
+     *   up to ten `media_url` parameters per…
+     * @param contentSid For Content Editor/API only: The SID of the Content Template to be used
+     *   with the Message, e.g., `HXXXXXXXXXXXXXXXXXXXXXXXXXXXXX`. If this parameter is not
+     *   provided, a Content Template is not used. Find the SID in the Console on the Content Editor
+     *   page. For Content API users, the SID is found in Twilio's response when creating the
+     *   Template or by fetching your Templates.
      */
     suspend fun createMessages(
         clientConfig: ClientConfig,
@@ -165,42 +153,46 @@ object Messages {
         body: String? = null,
         mediaUrl: List<String>? = null,
         contentSid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountMessage {
         return createMessagesWithRawResponse(
-            clientConfig,
-            accountSid,
-            to,
-            statusCallback,
-            applicationSid,
-            maxPrice,
-            provideFeedback,
-            attempt,
-            validityPeriod,
-            forceDelivery,
-            contentRetention,
-            addressRetention,
-            smartEncoded,
-            persistentAction,
-            trafficType,
-            shortenUrls,
-            scheduleType,
-            sendAt,
-            sendAsMms,
-            contentVariables,
-            messageIntent,
-            riskCheck,
-            from,
-            fallbackFrom,
-            messagingServiceSid,
-            body,
-            mediaUrl,
-            contentSid,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                to,
+                statusCallback,
+                applicationSid,
+                maxPrice,
+                provideFeedback,
+                attempt,
+                validityPeriod,
+                forceDelivery,
+                contentRetention,
+                addressRetention,
+                smartEncoded,
+                persistentAction,
+                trafficType,
+                shortenUrls,
+                scheduleType,
+                sendAt,
+                sendAsMms,
+                contentVariables,
+                messageIntent,
+                riskCheck,
+                from,
+                fallbackFrom,
+                messagingServiceSid,
+                body,
+                mediaUrl,
+                contentSid,
+                options,
+            )
+            .data
     }
 
-    /** [createMessages], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createMessages], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createMessagesWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
@@ -230,9 +222,13 @@ object Messages {
         body: String? = null,
         mediaUrl: List<String>? = null,
         contentSid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountMessage> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         if (statusCallback != null) {
@@ -240,7 +236,11 @@ object Messages {
         }
 
         if (applicationSid != null) {
-            Validation.validateLength("ApplicationSid", applicationSid, Validation.LengthOpts(min = 34, max = 34))
+            Validation.validateLength(
+                "ApplicationSid",
+                applicationSid,
+                Validation.LengthOpts(min = 34, max = 34),
+            )
             Validation.validatePattern("ApplicationSid", applicationSid, "^AP[0-9a-fA-F]{32}$")
         }
 
@@ -252,13 +252,21 @@ object Messages {
             Validation.validateLength(
                 "MessagingServiceSid",
                 messagingServiceSid,
-                Validation.LengthOpts(min = 34, max = 34)
+                Validation.LengthOpts(min = 34, max = 34),
             )
-            Validation.validatePattern("MessagingServiceSid", messagingServiceSid, "^MG[0-9a-fA-F]{32}$")
+            Validation.validatePattern(
+                "MessagingServiceSid",
+                messagingServiceSid,
+                "^MG[0-9a-fA-F]{32}$",
+            )
         }
 
         if (contentSid != null) {
-            Validation.validateLength("ContentSid", contentSid, Validation.LengthOpts(min = 34, max = 34))
+            Validation.validateLength(
+                "ContentSid",
+                contentSid,
+                Validation.LengthOpts(min = 34, max = 34),
+            )
             Validation.validatePattern("ContentSid", contentSid, "^HX[0-9a-fA-F]{32}$")
         }
 
@@ -268,70 +276,67 @@ object Messages {
                 "/2010-04-01/Accounts" +
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/Messages.json",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "To" to to,
-                    "StatusCallback" to SdkClient.omitIfNull(statusCallback),
-                    "ApplicationSid" to SdkClient.omitIfNull(applicationSid),
-                    "MaxPrice" to SdkClient.omitIfNull(maxPrice),
-                    "ProvideFeedback" to SdkClient.omitIfNull(provideFeedback),
-                    "Attempt" to SdkClient.omitIfNull(attempt),
-                    "ValidityPeriod" to SdkClient.omitIfNull(validityPeriod),
-                    "ForceDelivery" to SdkClient.omitIfNull(forceDelivery),
-                    "ContentRetention" to SdkClient.omitIfNull(contentRetention),
-                    "AddressRetention" to SdkClient.omitIfNull(addressRetention),
-                    "SmartEncoded" to SdkClient.omitIfNull(smartEncoded),
-                    "PersistentAction" to SdkClient.omitIfNull(persistentAction),
-                    "TrafficType" to SdkClient.omitIfNull(trafficType),
-                    "ShortenUrls" to SdkClient.omitIfNull(shortenUrls),
-                    "ScheduleType" to SdkClient.omitIfNull(scheduleType),
-                    "SendAt" to SdkClient.omitIfNull(sendAt),
-                    "SendAsMms" to SdkClient.omitIfNull(sendAsMms),
-                    "ContentVariables" to SdkClient.omitIfNull(contentVariables),
-                    "MessageIntent" to SdkClient.omitIfNull(messageIntent),
-                    "RiskCheck" to SdkClient.omitIfNull(riskCheck),
-                    "From" to SdkClient.omitIfNull(from),
-                    "FallbackFrom" to SdkClient.omitIfNull(fallbackFrom),
-                    "MessagingServiceSid" to
-                            SdkClient.omitIfNull(messagingServiceSid),
-                            "Body" to SdkClient.omitIfNull(body),
-                            "MediaUrl" to SdkClient.omitIfNull(mediaUrl),
-                            "ContentSid" to SdkClient.omitIfNull(contentSid)),
+                body =
+                    SdkClient.bodyMap(
+                        "To" to to,
+                        "StatusCallback" to SdkClient.omitIfNull(statusCallback),
+                        "ApplicationSid" to SdkClient.omitIfNull(applicationSid),
+                        "MaxPrice" to SdkClient.omitIfNull(maxPrice),
+                        "ProvideFeedback" to SdkClient.omitIfNull(provideFeedback),
+                        "Attempt" to SdkClient.omitIfNull(attempt),
+                        "ValidityPeriod" to SdkClient.omitIfNull(validityPeriod),
+                        "ForceDelivery" to SdkClient.omitIfNull(forceDelivery),
+                        "ContentRetention" to SdkClient.omitIfNull(contentRetention),
+                        "AddressRetention" to SdkClient.omitIfNull(addressRetention),
+                        "SmartEncoded" to SdkClient.omitIfNull(smartEncoded),
+                        "PersistentAction" to SdkClient.omitIfNull(persistentAction),
+                        "TrafficType" to SdkClient.omitIfNull(trafficType),
+                        "ShortenUrls" to SdkClient.omitIfNull(shortenUrls),
+                        "ScheduleType" to SdkClient.omitIfNull(scheduleType),
+                        "SendAt" to SdkClient.omitIfNull(sendAt),
+                        "SendAsMms" to SdkClient.omitIfNull(sendAsMms),
+                        "ContentVariables" to SdkClient.omitIfNull(contentVariables),
+                        "MessageIntent" to SdkClient.omitIfNull(messageIntent),
+                        "RiskCheck" to SdkClient.omitIfNull(riskCheck),
+                        "From" to SdkClient.omitIfNull(from),
+                        "FallbackFrom" to SdkClient.omitIfNull(fallbackFrom),
+                        "MessagingServiceSid" to SdkClient.omitIfNull(messagingServiceSid),
+                        "Body" to SdkClient.omitIfNull(body),
+                        "MediaUrl" to SdkClient.omitIfNull(mediaUrl),
+                        "ContentSid" to SdkClient.omitIfNull(contentSid),
+                    ),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "createMessages",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists message resources associated with an account. Filter the results by recipient, sender, or sent date, and
-     * use the page parameters to navigate the list.
+     * Lists message resources associated with an account. Filter the results by recipient, sender,
+     * or sent date, and use the page parameters to navigate the list.
      *
      * Retrieve a list of Message resources associated with a Twilio Account
      *
-     * @param accountSid The SID of the Account associated with the Message
-     *   resources.
-     * @param to Filter by recipient. For example: Set this parameter to
-     *   `+15558881111` to retrieve a list of Message resources sent to `+15558881111`.
-     * @param from Filter by sender. For example: Set this parameter to
-     *   `+15552229999` to retrieve a list of Message resources sent by `+15552229999`.
-     * @param dateSent Filter by Message `sent_date`. Accepts GMT dates in the
-     *   following formats: `YYYY-MM-DD` (to find Messages with a specific
-     *   `sent_date`), `<=YYYY-MM-DD` (to find Messages with `sent_date`s on and before
-     *   a specific date), and `>=YYYY-MM-DD` (to find Messages with `sent_dates` on
-     *   and after a specific date).
-     * @param dateSent2 Filter by Message `sent_date`. Accepts GMT dates in the
-     *   following formats: `YYYY-MM-DD` (to find Messages with a specific
-     *   `sent_date`), `<=YYYY-MM-DD` (to find Messages with `sent_date`s on and before
-     *   a specific date), and `>=YYYY-MM-DD` (to find Messages with `sent_dates` on
-     *   and after a specific date).
-     * @param dateSent3 Filter by Message `sent_date`. Accepts GMT dates in the
-     *   following formats: `YYYY-MM-DD` (to find Messages with a specific
-     *   `sent_date`), `<=YYYY-MM-DD` (to find Messages with `sent_date`s on and before
-     *   a specific date), and `>=YYYY-MM-DD` (to find Messages with `sent_dates` on
-     *   and after a specific date).
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account associated with the Message resources.
+     * @param to Filter by recipient. For example: Set this parameter to `+15558881111` to retrieve
+     *   a list of Message resources sent to `+15558881111`.
+     * @param from Filter by sender. For example: Set this parameter to `+15552229999` to retrieve a
+     *   list of Message resources sent by `+15552229999`.
+     * @param dateSent Filter by Message `sent_date`. Accepts GMT dates in the following formats:
+     *   `YYYY-MM-DD` (to find Messages with a specific `sent_date`), `<=YYYY-MM-DD` (to find
+     *   Messages with `sent_date`s on and before a specific date), and `>=YYYY-MM-DD` (to find
+     *   Messages with `sent_dates` on and after a specific date).
+     * @param dateSent2 Filter by Message `sent_date`. Accepts GMT dates in the following formats:
+     *   `YYYY-MM-DD` (to find Messages with a specific `sent_date`), `<=YYYY-MM-DD` (to find
+     *   Messages with `sent_date`s on and before a specific date), and `>=YYYY-MM-DD` (to find
+     *   Messages with `sent_dates` on and after a specific date).
+     * @param dateSent3 Filter by Message `sent_date`. Accepts GMT dates in the following formats:
+     *   `YYYY-MM-DD` (to find Messages with a specific `sent_date`), `<=YYYY-MM-DD` (to find
+     *   Messages with `sent_date`s on and before a specific date), and `>=YYYY-MM-DD` (to find
+     *   Messages with `sent_dates` on and after a specific date).
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -346,24 +351,28 @@ object Messages {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListMessagesResponse {
         return listMessagesWithRawResponse(
-            clientConfig,
-            accountSid,
-            to,
-            from,
-            dateSent,
-            dateSent2,
-            dateSent3,
-            pageSize,
-            page,
-            pageToken,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                to,
+                from,
+                dateSent,
+                dateSent2,
+                dateSent3,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
-    /** [listMessages], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listMessages], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listMessagesWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
@@ -375,9 +384,13 @@ object Messages {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListMessagesResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         if (dateSent != null) {
@@ -393,7 +406,11 @@ object Messages {
         }
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -406,48 +423,48 @@ object Messages {
                 "/2010-04-01/Accounts" +
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/Messages.json",
                 config = clientConfig,
-                query = mapOf("To" to SdkClient.queryValue(to), "From" to SdkClient.queryValue(from), "DateSent" to
-                        SdkClient.queryValue(dateSent, format = "date-time"), "DateSent<" to
-                        SdkClient.queryValue(dateSent2, format = "date-time"), "DateSent>" to
-                        SdkClient.queryValue(dateSent3, format = "date-time"),
+                query =
+                    mapOf(
+                        "To" to SdkClient.queryValue(to),
+                        "From" to SdkClient.queryValue(from),
+                        "DateSent" to SdkClient.queryValue(dateSent, format = "date-time"),
+                        "DateSent<" to SdkClient.queryValue(dateSent2, format = "date-time"),
+                        "DateSent>" to SdkClient.queryValue(dateSent3, format = "date-time"),
                         "PageSize" to SdkClient.queryValue(pageSize),
                         "Page" to SdkClient.queryValue(page),
-                        "PageToken" to SdkClient.queryValue(pageToken)),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listMessages",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists message resources associated with an account. Filter the results by recipient, sender, or sent date, and
-     * use the page parameters to navigate the list.
+     * Lists message resources associated with an account. Filter the results by recipient, sender,
+     * or sent date, and use the page parameters to navigate the list.
      *
      * Retrieve a list of Message resources associated with a Twilio Account
      *
-     * @param accountSid The SID of the Account associated with the Message
-     *   resources.
-     * @param to Filter by recipient. For example: Set this parameter to
-     *   `+15558881111` to retrieve a list of Message resources sent to `+15558881111`.
-     * @param from Filter by sender. For example: Set this parameter to
-     *   `+15552229999` to retrieve a list of Message resources sent by `+15552229999`.
-     * @param dateSent Filter by Message `sent_date`. Accepts GMT dates in the
-     *   following formats: `YYYY-MM-DD` (to find Messages with a specific
-     *   `sent_date`), `<=YYYY-MM-DD` (to find Messages with `sent_date`s on and before
-     *   a specific date), and `>=YYYY-MM-DD` (to find Messages with `sent_dates` on
-     *   and after a specific date).
-     * @param dateSent2 Filter by Message `sent_date`. Accepts GMT dates in the
-     *   following formats: `YYYY-MM-DD` (to find Messages with a specific
-     *   `sent_date`), `<=YYYY-MM-DD` (to find Messages with `sent_date`s on and before
-     *   a specific date), and `>=YYYY-MM-DD` (to find Messages with `sent_dates` on
-     *   and after a specific date).
-     * @param dateSent3 Filter by Message `sent_date`. Accepts GMT dates in the
-     *   following formats: `YYYY-MM-DD` (to find Messages with a specific
-     *   `sent_date`), `<=YYYY-MM-DD` (to find Messages with `sent_date`s on and before
-     *   a specific date), and `>=YYYY-MM-DD` (to find Messages with `sent_dates` on
-     *   and after a specific date).
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account associated with the Message resources.
+     * @param to Filter by recipient. For example: Set this parameter to `+15558881111` to retrieve
+     *   a list of Message resources sent to `+15558881111`.
+     * @param from Filter by sender. For example: Set this parameter to `+15552229999` to retrieve a
+     *   list of Message resources sent by `+15552229999`.
+     * @param dateSent Filter by Message `sent_date`. Accepts GMT dates in the following formats:
+     *   `YYYY-MM-DD` (to find Messages with a specific `sent_date`), `<=YYYY-MM-DD` (to find
+     *   Messages with `sent_date`s on and before a specific date), and `>=YYYY-MM-DD` (to find
+     *   Messages with `sent_dates` on and after a specific date).
+     * @param dateSent2 Filter by Message `sent_date`. Accepts GMT dates in the following formats:
+     *   `YYYY-MM-DD` (to find Messages with a specific `sent_date`), `<=YYYY-MM-DD` (to find
+     *   Messages with `sent_date`s on and before a specific date), and `>=YYYY-MM-DD` (to find
+     *   Messages with `sent_dates` on and after a specific date).
+     * @param dateSent3 Filter by Message `sent_date`. Accepts GMT dates in the following formats:
+     *   `YYYY-MM-DD` (to find Messages with a specific `sent_date`), `<=YYYY-MM-DD` (to find
+     *   Messages with `sent_date`s on and before a specific date), and `>=YYYY-MM-DD` (to find
+     *   Messages with `sent_dates` on and after a specific date).
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -462,7 +479,7 @@ object Messages {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountMessage> =
         sdkItems(
             listMessagesPages(
@@ -476,7 +493,7 @@ object Messages {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         )
 
@@ -492,40 +509,46 @@ object Messages {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListMessagesResponse, ApiV2010AccountMessage>> = sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listMessagesWithRawResponse(
-                clientConfig,
-                accountSid,
-                to,
-                from,
-                dateSent,
-                dateSent2,
-                dateSent3,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<ListMessagesResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listMessages",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.messages.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListMessagesResponse, ApiV2010AccountMessage>> =
+        sdkPages(null as String?) { position ->
+            val response =
+                if (position == null)
+                    listMessagesWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        to,
+                        from,
+                        dateSent,
+                        dateSent2,
+                        dateSent3,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<ListMessagesResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listMessages",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.messages.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Deletes a Message resource from an account. Supply the account SID and Message SID for the resource you want to
-     * remove. The operation does not return a response body.
+     * Deletes a Message resource from an account. Supply the account SID and Message SID for the
+     * resource you want to remove. The operation does not return a response body.
      *
      * Deletes a Message resource from your account
      *
@@ -536,19 +559,26 @@ object Messages {
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteMessagesWithRawResponse(clientConfig, accountSid, sid, options).data
     }
 
-    /** [deleteMessages], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteMessages], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteMessagesWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -563,14 +593,15 @@ object Messages {
                 config = clientConfig,
                 operationId = "deleteMessages",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves a specific Message resource belonging to an account. Provide the account SID and Message SID to
-     * identify the resource. The response includes the message content, delivery status, and resource metadata.
+     * Retrieves a specific Message resource belonging to an account. Provide the account SID and
+     * Message SID to identify the resource. The response includes the message content, delivery
+     * status, and resource metadata.
      *
      * Fetch a specific Message
      *
@@ -581,19 +612,26 @@ object Messages {
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountMessage {
         return fetchMessagesWithRawResponse(clientConfig, accountSid, sid, options).data
     }
 
-    /** [fetchMessages], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [fetchMessages], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun fetchMessagesWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountMessage> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -607,23 +645,23 @@ object Messages {
                     "/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
                 operationId = "fetchMessages",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates a Message resource to change its body or cancel a message that has not yet been sent. Supply `Body` to
-     * replace the message text or set it to an empty string to redact the text; use `Status` to cancel the message. The
-     * response returns the updated Message resource.
+     * Updates a Message resource to change its body or cancel a message that has not yet been sent.
+     * Supply `Body` to replace the message text or set it to an empty string to redact the text;
+     * use `Status` to cancel the message. The response returns the updated Message resource.
      *
-     * Update a Message resource (used to redact Message `body` text and to cancel not-yet-sent messages)
+     * Update a Message resource (used to redact Message `body` text and to cancel not-yet-sent
+     * messages)
      *
-     * @param accountSid The SID of the Account that created the Message resources to
-     *   update.
+     * @param accountSid The SID of the Account that created the Message resources to update.
      * @param sid The SID of the Message resource to be updated
-     * @param body The new `body` of the Message resource. To redact the text content
-     *   of a Message, this parameter's value must be an empty string
+     * @param body The new `body` of the Message resource. To redact the text content of a Message,
+     *   this parameter's value must be an empty string
      */
     suspend fun updateMessages(
         clientConfig: ClientConfig,
@@ -631,21 +669,29 @@ object Messages {
         sid: String,
         body: String? = null,
         status: MessageEnumUpdateStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountMessage {
-        return updateMessagesWithRawResponse(clientConfig, accountSid, sid, body, status, options).data
+        return updateMessagesWithRawResponse(clientConfig, accountSid, sid, body, status, options)
+            .data
     }
 
-    /** [updateMessages], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateMessages], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateMessagesWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
         body: String? = null,
         status: MessageEnumUpdateStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountMessage> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -658,15 +704,15 @@ object Messages {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/Messages" +
                     "/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "Body" to SdkClient.omitIfNull(body),
-                    "Status" to SdkClient.omitIfNull(status)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "Body" to SdkClient.omitIfNull(body),
+                        "Status" to SdkClient.omitIfNull(status),
+                    ),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "updateMessages",
-                options = options
+                options = options,
             )
         )
     }
-
 }

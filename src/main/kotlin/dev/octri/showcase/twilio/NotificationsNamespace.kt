@@ -10,28 +10,29 @@ import kotlinx.coroutines.flow.Flow
 
 class NotificationsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves a notification belonging to an account. Supply the account SID and notification SID to identify the
-     * resource. The response includes notification details such as the message, error information, and originating
-     * request data.
+     * Retrieves a notification belonging to an account. Supply the account SID and notification SID
+     * to identify the resource. The response includes notification details such as the message,
+     * error information, and originating request data.
      *
      * Fetch a notification belonging to the account used to make the request
      */
     suspend fun fetch(
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountNotificationInstance {
         return dev.octri.showcase.twilio.methods.Notifications.fetchNotifications(
             clientConfig,
             accountSid,
             sid,
-            options
+            options,
         )
     }
 
     /**
-     * Lists notifications belonging to an account. Filter results by log level or message date, and use the paging
-     * parameters to navigate the results. The response contains notification records and page metadata.
+     * Lists notifications belonging to an account. Filter results by log level or message date, and
+     * use the paging parameters to navigate the results. The response contains notification records
+     * and page metadata.
      *
      * Retrieve a list of notifications belonging to the account used to make the request
      */
@@ -44,7 +45,7 @@ class NotificationsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.Notifications.ListNotificationsResponse {
         return dev.octri.showcase.twilio.methods.Notifications.listNotifications(
             clientConfig,
@@ -56,13 +57,14 @@ class NotificationsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists notifications belonging to an account. Filter results by log level or message date, and use the paging
-     * parameters to navigate the results. The response contains notification records and page metadata.
+     * Lists notifications belonging to an account. Filter results by log level or message date, and
+     * use the paging parameters to navigate the results. The response contains notification records
+     * and page metadata.
      *
      * Retrieve a list of notifications belonging to the account used to make the request
      */
@@ -75,7 +77,7 @@ class NotificationsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountNotification> {
         return dev.octri.showcase.twilio.methods.Notifications.listNotificationsPaginated(
             clientConfig,
@@ -87,13 +89,14 @@ class NotificationsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists notifications belonging to an account. Filter results by log level or message date, and use the paging
-     * parameters to navigate the results. The response contains notification records and page metadata.
+     * Lists notifications belonging to an account. Filter results by log level or message date, and
+     * use the paging parameters to navigate the results. The response contains notification records
+     * and page metadata.
      *
      * Retrieve a list of notifications belonging to the account used to make the request
      */
@@ -106,8 +109,13 @@ class NotificationsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.Notifications.ListNotificationsResponse, ApiV2010AccountNotification>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.Notifications.ListNotificationsResponse,
+            ApiV2010AccountNotification,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.Notifications.listNotificationsPages(
             clientConfig,
             accountSid,
@@ -118,38 +126,46 @@ class NotificationsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [NotificationsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [NotificationsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves a notification belonging to an account. Supply the account SID and notification SID to identify the
-         * resource. The response includes notification details such as the message, error information, and originating
-         * request data.
+         * Retrieves a notification belonging to an account. Supply the account SID and notification
+         * SID to identify the resource. The response includes notification details such as the
+         * message, error information, and originating request data.
          *
          * Fetch a notification belonging to the account used to make the request
          */
         suspend fun fetch(
             accountSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountNotificationInstance> {
-            return dev.octri.showcase.twilio.methods.Notifications.fetchNotificationsWithRawResponse(
-                clientConfig,
-                accountSid,
-                sid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.Notifications
+                .fetchNotificationsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    sid,
+                    options,
+                )
         }
 
         /**
-         * Lists notifications belonging to an account. Filter results by log level or message date, and use the paging
-         * parameters to navigate the results. The response contains notification records and page metadata.
+         * Lists notifications belonging to an account. Filter results by log level or message date,
+         * and use the paging parameters to navigate the results. The response contains notification
+         * records and page metadata.
          *
          * Retrieve a list of notifications belonging to the account used to make the request
          */
@@ -162,7 +178,7 @@ class NotificationsNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.twilio.methods.Notifications.ListNotificationsResponse> {
             return dev.octri.showcase.twilio.methods.Notifications.listNotificationsWithRawResponse(
                 clientConfig,
@@ -174,9 +190,8 @@ class NotificationsNamespace(private val clientConfig: ClientConfig) {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         }
-
     }
 }

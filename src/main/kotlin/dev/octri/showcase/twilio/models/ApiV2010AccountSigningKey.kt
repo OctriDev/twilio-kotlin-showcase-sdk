@@ -10,5 +10,5 @@ data class ApiV2010AccountSigningKey(
     val sid: String? = null,
     @JsonProperty("friendly_name") val friendlyName: String? = null,
     @JsonProperty("date_created") val dateCreated: String? = null,
-    @JsonProperty("date_updated") val dateUpdated: String? = null
+    @JsonProperty("date_updated") val dateUpdated: String? = null,
 ) : SdkResource()

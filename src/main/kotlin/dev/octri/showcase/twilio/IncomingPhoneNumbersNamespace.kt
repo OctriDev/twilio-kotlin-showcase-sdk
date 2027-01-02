@@ -44,13 +44,15 @@ import kotlinx.coroutines.flow.Flow
 
 class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
     val assignedAddOns: IncomingPhoneNumbersAssignedAddOnsNamespace
+
     init {
         assignedAddOns = IncomingPhoneNumbersAssignedAddOnsNamespace(clientConfig)
     }
+
     /**
-     * Updates the configuration of an incoming phone number. Supply only the settings you want to change, such as the
-     * SMS or voice handlers and their callback methods. An application SID takes precedence over the corresponding URL
-     * settings.
+     * Updates the configuration of an incoming phone number. Supply only the settings you want to
+     * change, such as the SMS or voice handlers and their callback methods. An application SID
+     * takes precedence over the corresponding URL settings.
      *
      * Update an incoming-phone-number instance.
      */
@@ -80,7 +82,7 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
         identitySid: String? = null,
         addressSid: String? = null,
         bundleSid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountIncomingPhoneNumber {
         return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.updateIncomingPhoneNumbers(
             clientConfig,
@@ -109,44 +111,42 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
             identitySid,
             addressSid,
             bundleSid,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves an incoming phone number belonging to an account. Use the account SID and the phone number's SID to
-     * identify the resource.
+     * Retrieves an incoming phone number belonging to an account. Use the account SID and the phone
+     * number's SID to identify the resource.
      *
      * Fetch an incoming-phone-number belonging to the account used to make the request.
      */
     suspend fun fetch(
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountIncomingPhoneNumber {
         return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.fetchIncomingPhoneNumbers(
             clientConfig,
             accountSid,
             sid,
-            options
+            options,
         )
     }
 
-    /**
-     * Delete a phone-numbers belonging to the account used to make the request.
-     */
+    /** Delete a phone-numbers belonging to the account used to make the request. */
     suspend fun delete(accountSid: String, sid: String, options: RequestOptions? = null): Unit {
         return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.deleteIncomingPhoneNumbers(
             clientConfig,
             accountSid,
             sid,
-            options
+            options,
         )
     }
 
     /**
-     * Lists incoming phone numbers belonging to an account. Filter the results by beta status, friendly name, phone
-     * number, or origin, and use the page parameters to navigate the list.
+     * Lists incoming phone numbers belonging to an account. Filter the results by beta status,
+     * friendly name, phone number, or origin, and use the page parameters to navigate the list.
      *
      * Retrieve a list of incoming-phone-numbers belonging to the account used to make the request.
      */
@@ -159,7 +159,7 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.ListIncomingPhoneNumbersResponse {
         return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.listIncomingPhoneNumbers(
             clientConfig,
@@ -171,13 +171,13 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists incoming phone numbers belonging to an account. Filter the results by beta status, friendly name, phone
-     * number, or origin, and use the page parameters to navigate the list.
+     * Lists incoming phone numbers belonging to an account. Filter the results by beta status,
+     * friendly name, phone number, or origin, and use the page parameters to navigate the list.
      *
      * Retrieve a list of incoming-phone-numbers belonging to the account used to make the request.
      */
@@ -190,25 +190,26 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountIncomingPhoneNumber> {
-        return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.listIncomingPhoneNumbersPaginated(
-            clientConfig,
-            accountSid,
-            beta,
-            friendlyName,
-            phoneNumber,
-            origin,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers
+            .listIncomingPhoneNumbersPaginated(
+                clientConfig,
+                accountSid,
+                beta,
+                friendlyName,
+                phoneNumber,
+                origin,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists incoming phone numbers belonging to an account. Filter the results by beta status, friendly name, phone
-     * number, or origin, and use the page parameters to navigate the list.
+     * Lists incoming phone numbers belonging to an account. Filter the results by beta status,
+     * friendly name, phone number, or origin, and use the page parameters to navigate the list.
      *
      * Retrieve a list of incoming-phone-numbers belonging to the account used to make the request.
      */
@@ -221,8 +222,13 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.ListIncomingPhoneNumbersResponse, ApiV2010AccountIncomingPhoneNumber>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.ListIncomingPhoneNumbersResponse,
+            ApiV2010AccountIncomingPhoneNumber,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.listIncomingPhoneNumbersPages(
             clientConfig,
             accountSid,
@@ -233,13 +239,14 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a new incoming phone number by purchasing it for an account. Configure optional SMS and voice handling
-     * settings in the form-encoded body. An application SID takes precedence over the corresponding URL settings.
+     * Creates a new incoming phone number by purchasing it for an account. Configure optional SMS
+     * and voice handling settings in the form-encoded body. An application SID takes precedence
+     * over the corresponding URL settings.
      *
      * Purchase a phone-number for the account.
      */
@@ -269,7 +276,7 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
         bundleSid: String? = null,
         phoneNumber: String? = null,
         areaCode: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountIncomingPhoneNumber {
         return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.createIncomingPhoneNumbers(
             clientConfig,
@@ -298,13 +305,13 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
             bundleSid,
             phoneNumber,
             areaCode,
-            options
+            options,
         )
     }
 
     /**
-     * Lists local incoming phone numbers available to an account. Use the filters to narrow results by name, phone
-     * number, or origin, and the paging parameters to select a page of results.
+     * Lists local incoming phone numbers available to an account. Use the filters to narrow results
+     * by name, phone number, or origin, and the paging parameters to select a page of results.
      */
     suspend fun listLocal(
         accountSid: String,
@@ -315,7 +322,7 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.ListIncomingPhoneNumbersLocalResponse {
         return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.listIncomingPhoneNumbersLocal(
             clientConfig,
@@ -327,13 +334,13 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists local incoming phone numbers available to an account. Use the filters to narrow results by name, phone
-     * number, or origin, and the paging parameters to select a page of results.
+     * Lists local incoming phone numbers available to an account. Use the filters to narrow results
+     * by name, phone number, or origin, and the paging parameters to select a page of results.
      */
     fun listLocalPaginated(
         accountSid: String,
@@ -344,25 +351,26 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal> {
-        return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.listIncomingPhoneNumbersLocalPaginated(
-            clientConfig,
-            accountSid,
-            beta,
-            friendlyName,
-            phoneNumber,
-            origin,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers
+            .listIncomingPhoneNumbersLocalPaginated(
+                clientConfig,
+                accountSid,
+                beta,
+                friendlyName,
+                phoneNumber,
+                origin,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists local incoming phone numbers available to an account. Use the filters to narrow results by name, phone
-     * number, or origin, and the paging parameters to select a page of results.
+     * Lists local incoming phone numbers available to an account. Use the filters to narrow results
+     * by name, phone number, or origin, and the paging parameters to select a page of results.
      */
     fun listLocalPages(
         accountSid: String,
@@ -373,25 +381,32 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.ListIncomingPhoneNumbersLocalResponse, ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal>> {
-        return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.listIncomingPhoneNumbersLocalPages(
-            clientConfig,
-            accountSid,
-            beta,
-            friendlyName,
-            phoneNumber,
-            origin,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.ListIncomingPhoneNumbersLocalResponse,
+            ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal,
+        >
+    > {
+        return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers
+            .listIncomingPhoneNumbersLocalPages(
+                clientConfig,
+                accountSid,
+                beta,
+                friendlyName,
+                phoneNumber,
+                origin,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Creates a local incoming phone number for an account. Supply `PhoneNumber` in E.164 format and configure optional
-     * voice, SMS, and callback settings as needed. The response includes the created phone number resource and its SID.
+     * Creates a local incoming phone number for an account. Supply `PhoneNumber` in E.164 format
+     * and configure optional voice, SMS, and callback settings as needed. The response includes the
+     * created phone number resource and its SID.
      */
     suspend fun createLocal(
         accountSid: String,
@@ -418,41 +433,43 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
         trunkSid: String? = null,
         voiceReceiveMode: IncomingPhoneNumberLocalEnumVoiceReceiveMode? = null,
         bundleSid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal {
-        return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.createIncomingPhoneNumbersLocal(
-            clientConfig,
-            accountSid,
-            phoneNumber,
-            apiVersion,
-            friendlyName,
-            smsApplicationSid,
-            smsFallbackMethod,
-            smsFallbackUrl,
-            smsMethod,
-            smsUrl,
-            statusCallback,
-            statusCallbackMethod,
-            voiceApplicationSid,
-            voiceCallerIdLookup,
-            voiceFallbackMethod,
-            voiceFallbackUrl,
-            voiceMethod,
-            voiceUrl,
-            identitySid,
-            addressSid,
-            emergencyStatus,
-            emergencyAddressSid,
-            trunkSid,
-            voiceReceiveMode,
-            bundleSid,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers
+            .createIncomingPhoneNumbersLocal(
+                clientConfig,
+                accountSid,
+                phoneNumber,
+                apiVersion,
+                friendlyName,
+                smsApplicationSid,
+                smsFallbackMethod,
+                smsFallbackUrl,
+                smsMethod,
+                smsUrl,
+                statusCallback,
+                statusCallbackMethod,
+                voiceApplicationSid,
+                voiceCallerIdLookup,
+                voiceFallbackMethod,
+                voiceFallbackUrl,
+                voiceMethod,
+                voiceUrl,
+                identitySid,
+                addressSid,
+                emergencyStatus,
+                emergencyAddressSid,
+                trunkSid,
+                voiceReceiveMode,
+                bundleSid,
+                options,
+            )
     }
 
     /**
-     * Lists mobile incoming phone numbers available to an account. Use the filters to narrow results by name, phone
-     * number, or origin, and the paging parameters to select a page of results.
+     * Lists mobile incoming phone numbers available to an account. Use the filters to narrow
+     * results by name, phone number, or origin, and the paging parameters to select a page of
+     * results.
      */
     suspend fun listMobile(
         accountSid: String,
@@ -463,25 +480,27 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.ListIncomingPhoneNumbersMobileResponse {
-        return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.listIncomingPhoneNumbersMobile(
-            clientConfig,
-            accountSid,
-            beta,
-            friendlyName,
-            phoneNumber,
-            origin,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers
+            .listIncomingPhoneNumbersMobile(
+                clientConfig,
+                accountSid,
+                beta,
+                friendlyName,
+                phoneNumber,
+                origin,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists mobile incoming phone numbers available to an account. Use the filters to narrow results by name, phone
-     * number, or origin, and the paging parameters to select a page of results.
+     * Lists mobile incoming phone numbers available to an account. Use the filters to narrow
+     * results by name, phone number, or origin, and the paging parameters to select a page of
+     * results.
      */
     fun listMobilePaginated(
         accountSid: String,
@@ -492,25 +511,27 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile> {
-        return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.listIncomingPhoneNumbersMobilePaginated(
-            clientConfig,
-            accountSid,
-            beta,
-            friendlyName,
-            phoneNumber,
-            origin,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers
+            .listIncomingPhoneNumbersMobilePaginated(
+                clientConfig,
+                accountSid,
+                beta,
+                friendlyName,
+                phoneNumber,
+                origin,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists mobile incoming phone numbers available to an account. Use the filters to narrow results by name, phone
-     * number, or origin, and the paging parameters to select a page of results.
+     * Lists mobile incoming phone numbers available to an account. Use the filters to narrow
+     * results by name, phone number, or origin, and the paging parameters to select a page of
+     * results.
      */
     fun listMobilePages(
         accountSid: String,
@@ -521,26 +542,32 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.ListIncomingPhoneNumbersMobileResponse, ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile>> {
-        return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.listIncomingPhoneNumbersMobilePages(
-            clientConfig,
-            accountSid,
-            beta,
-            friendlyName,
-            phoneNumber,
-            origin,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.ListIncomingPhoneNumbersMobileResponse,
+            ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile,
+        >
+    > {
+        return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers
+            .listIncomingPhoneNumbersMobilePages(
+                clientConfig,
+                accountSid,
+                beta,
+                friendlyName,
+                phoneNumber,
+                origin,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Creates a mobile incoming phone number for an account. Supply `PhoneNumber` in E.164 format and configure
-     * optional voice, SMS, and callback settings as needed. The response includes the created phone number resource and
-     * its SID.
+     * Creates a mobile incoming phone number for an account. Supply `PhoneNumber` in E.164 format
+     * and configure optional voice, SMS, and callback settings as needed. The response includes the
+     * created phone number resource and its SID.
      */
     suspend fun createMobile(
         accountSid: String,
@@ -567,41 +594,43 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
         trunkSid: String? = null,
         voiceReceiveMode: IncomingPhoneNumberMobileEnumVoiceReceiveMode? = null,
         bundleSid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile {
-        return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.createIncomingPhoneNumbersMobile(
-            clientConfig,
-            accountSid,
-            phoneNumber,
-            apiVersion,
-            friendlyName,
-            smsApplicationSid,
-            smsFallbackMethod,
-            smsFallbackUrl,
-            smsMethod,
-            smsUrl,
-            statusCallback,
-            statusCallbackMethod,
-            voiceApplicationSid,
-            voiceCallerIdLookup,
-            voiceFallbackMethod,
-            voiceFallbackUrl,
-            voiceMethod,
-            voiceUrl,
-            identitySid,
-            addressSid,
-            emergencyStatus,
-            emergencyAddressSid,
-            trunkSid,
-            voiceReceiveMode,
-            bundleSid,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers
+            .createIncomingPhoneNumbersMobile(
+                clientConfig,
+                accountSid,
+                phoneNumber,
+                apiVersion,
+                friendlyName,
+                smsApplicationSid,
+                smsFallbackMethod,
+                smsFallbackUrl,
+                smsMethod,
+                smsUrl,
+                statusCallback,
+                statusCallbackMethod,
+                voiceApplicationSid,
+                voiceCallerIdLookup,
+                voiceFallbackMethod,
+                voiceFallbackUrl,
+                voiceMethod,
+                voiceUrl,
+                identitySid,
+                addressSid,
+                emergencyStatus,
+                emergencyAddressSid,
+                trunkSid,
+                voiceReceiveMode,
+                bundleSid,
+                options,
+            )
     }
 
     /**
-     * Lists toll-free incoming phone numbers available to an account. Use the filters to narrow results by name, phone
-     * number, or origin, and the paging parameters to select a page of results.
+     * Lists toll-free incoming phone numbers available to an account. Use the filters to narrow
+     * results by name, phone number, or origin, and the paging parameters to select a page of
+     * results.
      */
     suspend fun listTollFree(
         accountSid: String,
@@ -612,25 +641,27 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.ListIncomingPhoneNumbersTollFreeResponse {
-        return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.listIncomingPhoneNumbersTollFree(
-            clientConfig,
-            accountSid,
-            beta,
-            friendlyName,
-            phoneNumber,
-            origin,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers
+            .listIncomingPhoneNumbersTollFree(
+                clientConfig,
+                accountSid,
+                beta,
+                friendlyName,
+                phoneNumber,
+                origin,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists toll-free incoming phone numbers available to an account. Use the filters to narrow results by name, phone
-     * number, or origin, and the paging parameters to select a page of results.
+     * Lists toll-free incoming phone numbers available to an account. Use the filters to narrow
+     * results by name, phone number, or origin, and the paging parameters to select a page of
+     * results.
      */
     fun listTollFreePaginated(
         accountSid: String,
@@ -641,25 +672,27 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree> {
-        return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.listIncomingPhoneNumbersTollFreePaginated(
-            clientConfig,
-            accountSid,
-            beta,
-            friendlyName,
-            phoneNumber,
-            origin,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers
+            .listIncomingPhoneNumbersTollFreePaginated(
+                clientConfig,
+                accountSid,
+                beta,
+                friendlyName,
+                phoneNumber,
+                origin,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists toll-free incoming phone numbers available to an account. Use the filters to narrow results by name, phone
-     * number, or origin, and the paging parameters to select a page of results.
+     * Lists toll-free incoming phone numbers available to an account. Use the filters to narrow
+     * results by name, phone number, or origin, and the paging parameters to select a page of
+     * results.
      */
     fun listTollFreePages(
         accountSid: String,
@@ -670,26 +703,32 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.ListIncomingPhoneNumbersTollFreeResponse, ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree>> {
-        return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.listIncomingPhoneNumbersTollFreePages(
-            clientConfig,
-            accountSid,
-            beta,
-            friendlyName,
-            phoneNumber,
-            origin,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.ListIncomingPhoneNumbersTollFreeResponse,
+            ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree,
+        >
+    > {
+        return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers
+            .listIncomingPhoneNumbersTollFreePages(
+                clientConfig,
+                accountSid,
+                beta,
+                friendlyName,
+                phoneNumber,
+                origin,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Creates a toll-free incoming phone number for an account. Supply `PhoneNumber` in E.164 format and configure
-     * optional voice, SMS, and callback settings as needed. The response includes the created phone number resource and
-     * its SID.
+     * Creates a toll-free incoming phone number for an account. Supply `PhoneNumber` in E.164
+     * format and configure optional voice, SMS, and callback settings as needed. The response
+     * includes the created phone number resource and its SID.
      */
     suspend fun createTollFree(
         accountSid: String,
@@ -716,47 +755,54 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
         trunkSid: String? = null,
         voiceReceiveMode: IncomingPhoneNumberTollFreeEnumVoiceReceiveMode? = null,
         bundleSid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree {
-        return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.createIncomingPhoneNumbersTollFree(
-            clientConfig,
-            accountSid,
-            phoneNumber,
-            apiVersion,
-            friendlyName,
-            smsApplicationSid,
-            smsFallbackMethod,
-            smsFallbackUrl,
-            smsMethod,
-            smsUrl,
-            statusCallback,
-            statusCallbackMethod,
-            voiceApplicationSid,
-            voiceCallerIdLookup,
-            voiceFallbackMethod,
-            voiceFallbackUrl,
-            voiceMethod,
-            voiceUrl,
-            identitySid,
-            addressSid,
-            emergencyStatus,
-            emergencyAddressSid,
-            trunkSid,
-            voiceReceiveMode,
-            bundleSid,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers
+            .createIncomingPhoneNumbersTollFree(
+                clientConfig,
+                accountSid,
+                phoneNumber,
+                apiVersion,
+                friendlyName,
+                smsApplicationSid,
+                smsFallbackMethod,
+                smsFallbackUrl,
+                smsMethod,
+                smsUrl,
+                statusCallback,
+                statusCallbackMethod,
+                voiceApplicationSid,
+                voiceCallerIdLookup,
+                voiceFallbackMethod,
+                voiceFallbackUrl,
+                voiceMethod,
+                voiceUrl,
+                identitySid,
+                addressSid,
+                emergencyStatus,
+                emergencyAddressSid,
+                trunkSid,
+                voiceReceiveMode,
+                bundleSid,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [IncomingPhoneNumbersNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [IncomingPhoneNumbersNamespace], returning the [SdkResponse] envelope
+     * around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Updates the configuration of an incoming phone number. Supply only the settings you want to change, such as
-         * the SMS or voice handlers and their callback methods. An application SID takes precedence over the
-         * corresponding URL settings.
+         * Updates the configuration of an incoming phone number. Supply only the settings you want
+         * to change, such as the SMS or voice handlers and their callback methods. An application
+         * SID takes precedence over the corresponding URL settings.
          *
          * Update an incoming-phone-number instance.
          */
@@ -786,75 +832,81 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
             identitySid: String? = null,
             addressSid: String? = null,
             bundleSid: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountIncomingPhoneNumber> {
-            return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.updateIncomingPhoneNumbersWithRawResponse(
-                clientConfig,
-                accountSid,
-                sid,
-                accountSid2,
-                apiVersion,
-                friendlyName,
-                smsApplicationSid,
-                smsFallbackMethod,
-                smsFallbackUrl,
-                smsMethod,
-                smsUrl,
-                statusCallback,
-                statusCallbackMethod,
-                voiceApplicationSid,
-                voiceCallerIdLookup,
-                voiceFallbackMethod,
-                voiceFallbackUrl,
-                voiceMethod,
-                voiceUrl,
-                emergencyStatus,
-                emergencyAddressSid,
-                trunkSid,
-                voiceReceiveMode,
-                identitySid,
-                addressSid,
-                bundleSid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers
+                .updateIncomingPhoneNumbersWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    sid,
+                    accountSid2,
+                    apiVersion,
+                    friendlyName,
+                    smsApplicationSid,
+                    smsFallbackMethod,
+                    smsFallbackUrl,
+                    smsMethod,
+                    smsUrl,
+                    statusCallback,
+                    statusCallbackMethod,
+                    voiceApplicationSid,
+                    voiceCallerIdLookup,
+                    voiceFallbackMethod,
+                    voiceFallbackUrl,
+                    voiceMethod,
+                    voiceUrl,
+                    emergencyStatus,
+                    emergencyAddressSid,
+                    trunkSid,
+                    voiceReceiveMode,
+                    identitySid,
+                    addressSid,
+                    bundleSid,
+                    options,
+                )
         }
 
         /**
-         * Retrieves an incoming phone number belonging to an account. Use the account SID and the phone number's SID to
-         * identify the resource.
+         * Retrieves an incoming phone number belonging to an account. Use the account SID and the
+         * phone number's SID to identify the resource.
          *
          * Fetch an incoming-phone-number belonging to the account used to make the request.
          */
         suspend fun fetch(
             accountSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountIncomingPhoneNumber> {
-            return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.fetchIncomingPhoneNumbersWithRawResponse(
-                clientConfig,
-                accountSid,
-                sid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers
+                .fetchIncomingPhoneNumbersWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    sid,
+                    options,
+                )
+        }
+
+        /** Delete a phone-numbers belonging to the account used to make the request. */
+        suspend fun delete(
+            accountSid: String,
+            sid: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
+            return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers
+                .deleteIncomingPhoneNumbersWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    sid,
+                    options,
+                )
         }
 
         /**
-         * Delete a phone-numbers belonging to the account used to make the request.
-         */
-        suspend fun delete(accountSid: String, sid: String, options: RequestOptions? = null): SdkResponse<Unit> {
-            return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.deleteIncomingPhoneNumbersWithRawResponse(
-                clientConfig,
-                accountSid,
-                sid,
-                options
-            )
-        }
-
-        /**
-         * Lists incoming phone numbers belonging to an account. Filter the results by beta status, friendly name, phone
-         * number, or origin, and use the page parameters to navigate the list.
+         * Lists incoming phone numbers belonging to an account. Filter the results by beta status,
+         * friendly name, phone number, or origin, and use the page parameters to navigate the list.
          *
-         * Retrieve a list of incoming-phone-numbers belonging to the account used to make the request.
+         * Retrieve a list of incoming-phone-numbers belonging to the account used to make the
+         * request.
          */
         suspend fun list(
             accountSid: String,
@@ -865,26 +917,29 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.ListIncomingPhoneNumbersResponse> {
-            return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.listIncomingPhoneNumbersWithRawResponse(
-                clientConfig,
-                accountSid,
-                beta,
-                friendlyName,
-                phoneNumber,
-                origin,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.ListIncomingPhoneNumbersResponse
+        > {
+            return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers
+                .listIncomingPhoneNumbersWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    beta,
+                    friendlyName,
+                    phoneNumber,
+                    origin,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
 
         /**
-         * Creates a new incoming phone number by purchasing it for an account. Configure optional SMS and voice
-         * handling settings in the form-encoded body. An application SID takes precedence over the corresponding URL
-         * settings.
+         * Creates a new incoming phone number by purchasing it for an account. Configure optional
+         * SMS and voice handling settings in the form-encoded body. An application SID takes
+         * precedence over the corresponding URL settings.
          *
          * Purchase a phone-number for the account.
          */
@@ -914,42 +969,44 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
             bundleSid: String? = null,
             phoneNumber: String? = null,
             areaCode: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountIncomingPhoneNumber> {
-            return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.createIncomingPhoneNumbersWithRawResponse(
-                clientConfig,
-                accountSid,
-                apiVersion,
-                friendlyName,
-                smsApplicationSid,
-                smsFallbackMethod,
-                smsFallbackUrl,
-                smsMethod,
-                smsUrl,
-                statusCallback,
-                statusCallbackMethod,
-                voiceApplicationSid,
-                voiceCallerIdLookup,
-                voiceFallbackMethod,
-                voiceFallbackUrl,
-                voiceMethod,
-                voiceUrl,
-                emergencyStatus,
-                emergencyAddressSid,
-                trunkSid,
-                identitySid,
-                addressSid,
-                voiceReceiveMode,
-                bundleSid,
-                phoneNumber,
-                areaCode,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers
+                .createIncomingPhoneNumbersWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    apiVersion,
+                    friendlyName,
+                    smsApplicationSid,
+                    smsFallbackMethod,
+                    smsFallbackUrl,
+                    smsMethod,
+                    smsUrl,
+                    statusCallback,
+                    statusCallbackMethod,
+                    voiceApplicationSid,
+                    voiceCallerIdLookup,
+                    voiceFallbackMethod,
+                    voiceFallbackUrl,
+                    voiceMethod,
+                    voiceUrl,
+                    emergencyStatus,
+                    emergencyAddressSid,
+                    trunkSid,
+                    identitySid,
+                    addressSid,
+                    voiceReceiveMode,
+                    bundleSid,
+                    phoneNumber,
+                    areaCode,
+                    options,
+                )
         }
 
         /**
-         * Lists local incoming phone numbers available to an account. Use the filters to narrow results by name, phone
-         * number, or origin, and the paging parameters to select a page of results.
+         * Lists local incoming phone numbers available to an account. Use the filters to narrow
+         * results by name, phone number, or origin, and the paging parameters to select a page of
+         * results.
          */
         suspend fun listLocal(
             accountSid: String,
@@ -960,26 +1017,29 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.ListIncomingPhoneNumbersLocalResponse> {
-            return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.listIncomingPhoneNumbersLocalWithRawResponse(
-                clientConfig,
-                accountSid,
-                beta,
-                friendlyName,
-                phoneNumber,
-                origin,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.ListIncomingPhoneNumbersLocalResponse
+        > {
+            return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers
+                .listIncomingPhoneNumbersLocalWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    beta,
+                    friendlyName,
+                    phoneNumber,
+                    origin,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
 
         /**
-         * Creates a local incoming phone number for an account. Supply `PhoneNumber` in E.164 format and configure
-         * optional voice, SMS, and callback settings as needed. The response includes the created phone number resource
-         * and its SID.
+         * Creates a local incoming phone number for an account. Supply `PhoneNumber` in E.164
+         * format and configure optional voice, SMS, and callback settings as needed. The response
+         * includes the created phone number resource and its SID.
          */
         suspend fun createLocal(
             accountSid: String,
@@ -1006,41 +1066,43 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
             trunkSid: String? = null,
             voiceReceiveMode: IncomingPhoneNumberLocalEnumVoiceReceiveMode? = null,
             bundleSid: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal> {
-            return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.createIncomingPhoneNumbersLocalWithRawResponse(
-                clientConfig,
-                accountSid,
-                phoneNumber,
-                apiVersion,
-                friendlyName,
-                smsApplicationSid,
-                smsFallbackMethod,
-                smsFallbackUrl,
-                smsMethod,
-                smsUrl,
-                statusCallback,
-                statusCallbackMethod,
-                voiceApplicationSid,
-                voiceCallerIdLookup,
-                voiceFallbackMethod,
-                voiceFallbackUrl,
-                voiceMethod,
-                voiceUrl,
-                identitySid,
-                addressSid,
-                emergencyStatus,
-                emergencyAddressSid,
-                trunkSid,
-                voiceReceiveMode,
-                bundleSid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers
+                .createIncomingPhoneNumbersLocalWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    phoneNumber,
+                    apiVersion,
+                    friendlyName,
+                    smsApplicationSid,
+                    smsFallbackMethod,
+                    smsFallbackUrl,
+                    smsMethod,
+                    smsUrl,
+                    statusCallback,
+                    statusCallbackMethod,
+                    voiceApplicationSid,
+                    voiceCallerIdLookup,
+                    voiceFallbackMethod,
+                    voiceFallbackUrl,
+                    voiceMethod,
+                    voiceUrl,
+                    identitySid,
+                    addressSid,
+                    emergencyStatus,
+                    emergencyAddressSid,
+                    trunkSid,
+                    voiceReceiveMode,
+                    bundleSid,
+                    options,
+                )
         }
 
         /**
-         * Lists mobile incoming phone numbers available to an account. Use the filters to narrow results by name, phone
-         * number, or origin, and the paging parameters to select a page of results.
+         * Lists mobile incoming phone numbers available to an account. Use the filters to narrow
+         * results by name, phone number, or origin, and the paging parameters to select a page of
+         * results.
          */
         suspend fun listMobile(
             accountSid: String,
@@ -1051,26 +1113,29 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.ListIncomingPhoneNumbersMobileResponse> {
-            return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.listIncomingPhoneNumbersMobileWithRawResponse(
-                clientConfig,
-                accountSid,
-                beta,
-                friendlyName,
-                phoneNumber,
-                origin,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.ListIncomingPhoneNumbersMobileResponse
+        > {
+            return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers
+                .listIncomingPhoneNumbersMobileWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    beta,
+                    friendlyName,
+                    phoneNumber,
+                    origin,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
 
         /**
-         * Creates a mobile incoming phone number for an account. Supply `PhoneNumber` in E.164 format and configure
-         * optional voice, SMS, and callback settings as needed. The response includes the created phone number resource
-         * and its SID.
+         * Creates a mobile incoming phone number for an account. Supply `PhoneNumber` in E.164
+         * format and configure optional voice, SMS, and callback settings as needed. The response
+         * includes the created phone number resource and its SID.
          */
         suspend fun createMobile(
             accountSid: String,
@@ -1097,41 +1162,43 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
             trunkSid: String? = null,
             voiceReceiveMode: IncomingPhoneNumberMobileEnumVoiceReceiveMode? = null,
             bundleSid: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile> {
-            return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.createIncomingPhoneNumbersMobileWithRawResponse(
-                clientConfig,
-                accountSid,
-                phoneNumber,
-                apiVersion,
-                friendlyName,
-                smsApplicationSid,
-                smsFallbackMethod,
-                smsFallbackUrl,
-                smsMethod,
-                smsUrl,
-                statusCallback,
-                statusCallbackMethod,
-                voiceApplicationSid,
-                voiceCallerIdLookup,
-                voiceFallbackMethod,
-                voiceFallbackUrl,
-                voiceMethod,
-                voiceUrl,
-                identitySid,
-                addressSid,
-                emergencyStatus,
-                emergencyAddressSid,
-                trunkSid,
-                voiceReceiveMode,
-                bundleSid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers
+                .createIncomingPhoneNumbersMobileWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    phoneNumber,
+                    apiVersion,
+                    friendlyName,
+                    smsApplicationSid,
+                    smsFallbackMethod,
+                    smsFallbackUrl,
+                    smsMethod,
+                    smsUrl,
+                    statusCallback,
+                    statusCallbackMethod,
+                    voiceApplicationSid,
+                    voiceCallerIdLookup,
+                    voiceFallbackMethod,
+                    voiceFallbackUrl,
+                    voiceMethod,
+                    voiceUrl,
+                    identitySid,
+                    addressSid,
+                    emergencyStatus,
+                    emergencyAddressSid,
+                    trunkSid,
+                    voiceReceiveMode,
+                    bundleSid,
+                    options,
+                )
         }
 
         /**
-         * Lists toll-free incoming phone numbers available to an account. Use the filters to narrow results by name,
-         * phone number, or origin, and the paging parameters to select a page of results.
+         * Lists toll-free incoming phone numbers available to an account. Use the filters to narrow
+         * results by name, phone number, or origin, and the paging parameters to select a page of
+         * results.
          */
         suspend fun listTollFree(
             accountSid: String,
@@ -1142,26 +1209,29 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.ListIncomingPhoneNumbersTollFreeResponse> {
-            return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.listIncomingPhoneNumbersTollFreeWithRawResponse(
-                clientConfig,
-                accountSid,
-                beta,
-                friendlyName,
-                phoneNumber,
-                origin,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.ListIncomingPhoneNumbersTollFreeResponse
+        > {
+            return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers
+                .listIncomingPhoneNumbersTollFreeWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    beta,
+                    friendlyName,
+                    phoneNumber,
+                    origin,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
 
         /**
-         * Creates a toll-free incoming phone number for an account. Supply `PhoneNumber` in E.164 format and configure
-         * optional voice, SMS, and callback settings as needed. The response includes the created phone number resource
-         * and its SID.
+         * Creates a toll-free incoming phone number for an account. Supply `PhoneNumber` in E.164
+         * format and configure optional voice, SMS, and callback settings as needed. The response
+         * includes the created phone number resource and its SID.
          */
         suspend fun createTollFree(
             accountSid: String,
@@ -1174,7 +1244,8 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
             smsMethod: CreateIncomingPhoneNumbersTollFreeSmsMethodEnum? = null,
             smsUrl: String? = null,
             statusCallback: String? = null,
-            statusCallbackMethod: CreateIncomingPhoneNumbersTollFreeStatusCallbackMethodEnum? = null,
+            statusCallbackMethod: CreateIncomingPhoneNumbersTollFreeStatusCallbackMethodEnum? =
+                null,
             voiceApplicationSid: String? = null,
             voiceCallerIdLookup: Boolean? = null,
             voiceFallbackMethod: CreateIncomingPhoneNumbersTollFreeVoiceFallbackMethodEnum? = null,
@@ -1188,37 +1259,37 @@ class IncomingPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
             trunkSid: String? = null,
             voiceReceiveMode: IncomingPhoneNumberTollFreeEnumVoiceReceiveMode? = null,
             bundleSid: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree> {
-            return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers.createIncomingPhoneNumbersTollFreeWithRawResponse(
-                clientConfig,
-                accountSid,
-                phoneNumber,
-                apiVersion,
-                friendlyName,
-                smsApplicationSid,
-                smsFallbackMethod,
-                smsFallbackUrl,
-                smsMethod,
-                smsUrl,
-                statusCallback,
-                statusCallbackMethod,
-                voiceApplicationSid,
-                voiceCallerIdLookup,
-                voiceFallbackMethod,
-                voiceFallbackUrl,
-                voiceMethod,
-                voiceUrl,
-                identitySid,
-                addressSid,
-                emergencyStatus,
-                emergencyAddressSid,
-                trunkSid,
-                voiceReceiveMode,
-                bundleSid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.IncomingPhoneNumbers
+                .createIncomingPhoneNumbersTollFreeWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    phoneNumber,
+                    apiVersion,
+                    friendlyName,
+                    smsApplicationSid,
+                    smsFallbackMethod,
+                    smsFallbackUrl,
+                    smsMethod,
+                    smsUrl,
+                    statusCallback,
+                    statusCallbackMethod,
+                    voiceApplicationSid,
+                    voiceCallerIdLookup,
+                    voiceFallbackMethod,
+                    voiceFallbackUrl,
+                    voiceMethod,
+                    voiceUrl,
+                    identitySid,
+                    addressSid,
+                    emergencyStatus,
+                    emergencyAddressSid,
+                    trunkSid,
+                    voiceReceiveMode,
+                    bundleSid,
+                    options,
+                )
         }
-
     }
 }

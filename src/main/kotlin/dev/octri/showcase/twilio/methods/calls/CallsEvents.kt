@@ -28,19 +28,19 @@ object CallsEvents {
         @JsonProperty("previous_page_uri") val previousPageUri: String? = null,
         val start: Long? = null,
         val uri: String? = null,
-        val events: List<ApiV2010AccountCallCallEvent>? = null
+        val events: List<ApiV2010AccountCallCallEvent>? = null,
     ) : SdkResource()
 
     /**
-     * Lists the events recorded for a specific call. Use `AccountSid` and `CallSid` to identify the account and call,
-     * and use the page parameters to navigate the results.
+     * Lists the events recorded for a specific call. Use `AccountSid` and `CallSid` to identify the
+     * account and call, and use the page parameters to navigate the results.
      *
      * Retrieve a list of all events for a call.
      *
      * @param accountSid The unique SID identifier of the Account.
      * @param callSid The unique SID identifier of the Call.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -51,20 +51,24 @@ object CallsEvents {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListCallsEventsResponse {
         return listCallsEventsWithRawResponse(
-            clientConfig,
-            accountSid,
-            callSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                callSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
-    /** [listCallsEvents], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listCallsEvents], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listCallsEventsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
@@ -72,16 +76,24 @@ object CallsEvents {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListCallsEventsResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("CallSid", callSid, Validation.LengthOpts(min = 34, max = 34))
         Validation.validatePattern("CallSid", callSid, "^CA[0-9a-fA-F]{32}$")
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -95,27 +107,28 @@ object CallsEvents {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/Calls" +
                     "/${SdkClient.encodePathSegment(callSid, name = "CallSid")}/Events.json",
                 config = clientConfig,
-                query = mapOf(
-                    "PageSize" to SdkClient.queryValue(pageSize),
-                    "Page" to SdkClient.queryValue(page),
-                    "PageToken" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "PageSize" to SdkClient.queryValue(pageSize),
+                        "Page" to SdkClient.queryValue(page),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listCallsEvents",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the events recorded for a specific call. Use `AccountSid` and `CallSid` to identify the account and call,
-     * and use the page parameters to navigate the results.
+     * Lists the events recorded for a specific call. Use `AccountSid` and `CallSid` to identify the
+     * account and call, and use the page parameters to navigate the results.
      *
      * Retrieve a list of all events for a call.
      *
      * @param accountSid The unique SID identifier of the Account.
      * @param callSid The unique SID identifier of the Call.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -126,9 +139,19 @@ object CallsEvents {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountCallCallEvent> =
-        sdkItems(listCallsEventsPages(clientConfig, accountSid, callSid, pageSize, page, pageToken, options))
+        sdkItems(
+            listCallsEventsPages(
+                clientConfig,
+                accountSid,
+                callSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+        )
 
     /** The pages of [listCallsEventsPaginated], each with the answer it came in. */
     fun listCallsEventsPages(
@@ -138,31 +161,36 @@ object CallsEvents {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListCallsEventsResponse, ApiV2010AccountCallCallEvent>> = sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listCallsEventsWithRawResponse(
-                clientConfig,
-                accountSid,
-                callSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<ListCallsEventsResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listCallsEvents",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.events.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListCallsEventsResponse, ApiV2010AccountCallCallEvent>> =
+        sdkPages(null as String?) { position ->
+            val response =
+                if (position == null)
+                    listCallsEventsWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        callSid,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<ListCallsEventsResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listCallsEvents",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.events.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 }

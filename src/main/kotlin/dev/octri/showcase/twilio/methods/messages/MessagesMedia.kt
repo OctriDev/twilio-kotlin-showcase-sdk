@@ -29,19 +29,17 @@ object MessagesMedia {
         @JsonProperty("previous_page_uri") val previousPageUri: String? = null,
         val start: Long? = null,
         val uri: String? = null,
-        @JsonProperty("media_list") val mediaList: List<ApiV2010AccountMessageMedia>? = null
+        @JsonProperty("media_list") val mediaList: List<ApiV2010AccountMessageMedia>? = null,
     ) : SdkResource()
 
     /**
-     * Deletes a specific media resource associated with a message. Supply the account SID, message SID, and media SID
-     * for the resource you want to remove.
+     * Deletes a specific media resource associated with a message. Supply the account SID, message
+     * SID, and media SID for the resource you want to remove.
      *
      * Delete the Media resource.
      *
-     * @param accountSid The SID of the Account that is associated with the Media
-     *   resource.
-     * @param messageSid The SID of the Message resource that is associated with the
-     *   Media resource.
+     * @param accountSid The SID of the Account that is associated with the Media resource.
+     * @param messageSid The SID of the Message resource that is associated with the Media resource.
      * @param sid The unique identifier of the to-be-deleted Media resource.
      */
     suspend fun deleteMessagesMedia(
@@ -49,23 +47,41 @@ object MessagesMedia {
         accountSid: String,
         messageSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return deleteMessagesMediaWithRawResponse(clientConfig, accountSid, messageSid, sid, options).data
+        return deleteMessagesMediaWithRawResponse(
+                clientConfig,
+                accountSid,
+                messageSid,
+                sid,
+                options,
+            )
+            .data
     }
 
-    /** [deleteMessagesMedia], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteMessagesMedia], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteMessagesMediaWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         messageSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
-        Validation.validateLength("MessageSid", messageSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "MessageSid",
+            messageSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("MessageSid", messageSid, "^(SM|MM)[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -81,45 +97,55 @@ object MessagesMedia {
                 config = clientConfig,
                 operationId = "deleteMessagesMedia",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves a specific media resource associated with a message. Supply the account SID, message SID, and media SID
-     * to identify the resource.
+     * Retrieves a specific media resource associated with a message. Supply the account SID,
+     * message SID, and media SID to identify the resource.
      *
      * Fetch a single Media resource associated with a specific Message resource
      *
      * @param accountSid The SID of the Account associated with the Media resource.
-     * @param messageSid The SID of the Message resource that is associated with the
-     *   Media resource.
-     * @param sid The Twilio-provided string that uniquely identifies the Media
-     *   resource to fetch.
+     * @param messageSid The SID of the Message resource that is associated with the Media resource.
+     * @param sid The Twilio-provided string that uniquely identifies the Media resource to fetch.
      */
     suspend fun fetchMessagesMedia(
         clientConfig: ClientConfig,
         accountSid: String,
         messageSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountMessageMedia {
-        return fetchMessagesMediaWithRawResponse(clientConfig, accountSid, messageSid, sid, options).data
+        return fetchMessagesMediaWithRawResponse(clientConfig, accountSid, messageSid, sid, options)
+            .data
     }
 
-    /** [fetchMessagesMedia], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [fetchMessagesMedia], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun fetchMessagesMediaWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         messageSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountMessageMedia> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
-        Validation.validateLength("MessageSid", messageSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "MessageSid",
+            messageSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("MessageSid", messageSid, "^(SM|MM)[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -134,41 +160,37 @@ object MessagesMedia {
                     "/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
                 operationId = "fetchMessagesMedia",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists media resources associated with a specific message. Filter the results by creation date and use the page
-     * parameters to navigate the list.
+     * Lists media resources associated with a specific message. Filter the results by creation date
+     * and use the page parameters to navigate the list.
      *
      * Read a list of Media resources associated with a specific Message resource
      *
-     * @param accountSid The SID of the Account that is associated with the Media
+     * @param accountSid The SID of the Account that is associated with the Media resources.
+     * @param messageSid The SID of the Message resource that is associated with the Media
      *   resources.
-     * @param messageSid The SID of the Message resource that is associated with the
-     *   Media resources.
-     * @param dateCreated Only include Media resources that were created on this
-     *   date. Specify a date as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to
-     *   read Media that were created on this date. You can also specify an inequality,
-     *   such as `StartTime<=YYYY-MM-DD`, to read Media that were created on or before
-     *   midnight of this date, and `StartTime>=YYYY-MM-DD` to read Media that were
-     *   created on or after midnight of this date.
-     * @param dateCreated2 Only include Media resources that were created on this
-     *   date. Specify a date as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to
-     *   read Media that were created on this date. You can also specify an inequality,
-     *   such as `StartTime<=YYYY-MM-DD`, to read Media that were created on or before
-     *   midnight of this date, and `StartTime>=YYYY-MM-DD` to read Media that were
-     *   created on or after midnight of this date.
-     * @param dateCreated3 Only include Media resources that were created on this
-     *   date. Specify a date as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to
-     *   read Media that were created on this date. You can also specify an inequality,
-     *   such as `StartTime<=YYYY-MM-DD`, to read Media that were created on or before
-     *   midnight of this date, and `StartTime>=YYYY-MM-DD` to read Media that were
-     *   created on or after midnight of this date.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param dateCreated Only include Media resources that were created on this date. Specify a
+     *   date as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read Media that were created on
+     *   this date. You can also specify an inequality, such as `StartTime<=YYYY-MM-DD`, to read
+     *   Media that were created on or before midnight of this date, and `StartTime>=YYYY-MM-DD` to
+     *   read Media that were created on or after midnight of this date.
+     * @param dateCreated2 Only include Media resources that were created on this date. Specify a
+     *   date as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read Media that were created on
+     *   this date. You can also specify an inequality, such as `StartTime<=YYYY-MM-DD`, to read
+     *   Media that were created on or before midnight of this date, and `StartTime>=YYYY-MM-DD` to
+     *   read Media that were created on or after midnight of this date.
+     * @param dateCreated3 Only include Media resources that were created on this date. Specify a
+     *   date as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read Media that were created on
+     *   this date. You can also specify an inequality, such as `StartTime<=YYYY-MM-DD`, to read
+     *   Media that were created on or before midnight of this date, and `StartTime>=YYYY-MM-DD` to
+     *   read Media that were created on or after midnight of this date.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -182,23 +204,27 @@ object MessagesMedia {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListMessagesMediaResponse {
         return listMessagesMediaWithRawResponse(
-            clientConfig,
-            accountSid,
-            messageSid,
-            dateCreated,
-            dateCreated2,
-            dateCreated3,
-            pageSize,
-            page,
-            pageToken,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                messageSid,
+                dateCreated,
+                dateCreated2,
+                dateCreated3,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
-    /** [listMessagesMedia], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listMessagesMedia], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listMessagesMediaWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
@@ -209,12 +235,20 @@ object MessagesMedia {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListMessagesMediaResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
-        Validation.validateLength("MessageSid", messageSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "MessageSid",
+            messageSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("MessageSid", messageSid, "^(SM|MM)[0-9a-fA-F]{32}$")
 
         if (dateCreated != null) {
@@ -230,7 +264,11 @@ object MessagesMedia {
         }
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -244,49 +282,47 @@ object MessagesMedia {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/Messages" +
                     "/${SdkClient.encodePathSegment(messageSid, name = "MessageSid")}/Media.json",
                 config = clientConfig,
-                query = mapOf("DateCreated" to
-                        SdkClient.queryValue(dateCreated, format = "date-time"), "DateCreated<" to
-                        SdkClient.queryValue(dateCreated2, format = "date-time"), "DateCreated>" to
-                        SdkClient.queryValue(dateCreated3, format = "date-time"),
+                query =
+                    mapOf(
+                        "DateCreated" to SdkClient.queryValue(dateCreated, format = "date-time"),
+                        "DateCreated<" to SdkClient.queryValue(dateCreated2, format = "date-time"),
+                        "DateCreated>" to SdkClient.queryValue(dateCreated3, format = "date-time"),
                         "PageSize" to SdkClient.queryValue(pageSize),
                         "Page" to SdkClient.queryValue(page),
-                        "PageToken" to SdkClient.queryValue(pageToken)),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listMessagesMedia",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists media resources associated with a specific message. Filter the results by creation date and use the page
-     * parameters to navigate the list.
+     * Lists media resources associated with a specific message. Filter the results by creation date
+     * and use the page parameters to navigate the list.
      *
      * Read a list of Media resources associated with a specific Message resource
      *
-     * @param accountSid The SID of the Account that is associated with the Media
+     * @param accountSid The SID of the Account that is associated with the Media resources.
+     * @param messageSid The SID of the Message resource that is associated with the Media
      *   resources.
-     * @param messageSid The SID of the Message resource that is associated with the
-     *   Media resources.
-     * @param dateCreated Only include Media resources that were created on this
-     *   date. Specify a date as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to
-     *   read Media that were created on this date. You can also specify an inequality,
-     *   such as `StartTime<=YYYY-MM-DD`, to read Media that were created on or before
-     *   midnight of this date, and `StartTime>=YYYY-MM-DD` to read Media that were
-     *   created on or after midnight of this date.
-     * @param dateCreated2 Only include Media resources that were created on this
-     *   date. Specify a date as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to
-     *   read Media that were created on this date. You can also specify an inequality,
-     *   such as `StartTime<=YYYY-MM-DD`, to read Media that were created on or before
-     *   midnight of this date, and `StartTime>=YYYY-MM-DD` to read Media that were
-     *   created on or after midnight of this date.
-     * @param dateCreated3 Only include Media resources that were created on this
-     *   date. Specify a date as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to
-     *   read Media that were created on this date. You can also specify an inequality,
-     *   such as `StartTime<=YYYY-MM-DD`, to read Media that were created on or before
-     *   midnight of this date, and `StartTime>=YYYY-MM-DD` to read Media that were
-     *   created on or after midnight of this date.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param dateCreated Only include Media resources that were created on this date. Specify a
+     *   date as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read Media that were created on
+     *   this date. You can also specify an inequality, such as `StartTime<=YYYY-MM-DD`, to read
+     *   Media that were created on or before midnight of this date, and `StartTime>=YYYY-MM-DD` to
+     *   read Media that were created on or after midnight of this date.
+     * @param dateCreated2 Only include Media resources that were created on this date. Specify a
+     *   date as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read Media that were created on
+     *   this date. You can also specify an inequality, such as `StartTime<=YYYY-MM-DD`, to read
+     *   Media that were created on or before midnight of this date, and `StartTime>=YYYY-MM-DD` to
+     *   read Media that were created on or after midnight of this date.
+     * @param dateCreated3 Only include Media resources that were created on this date. Specify a
+     *   date as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read Media that were created on
+     *   this date. You can also specify an inequality, such as `StartTime<=YYYY-MM-DD`, to read
+     *   Media that were created on or before midnight of this date, and `StartTime>=YYYY-MM-DD` to
+     *   read Media that were created on or after midnight of this date.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -300,7 +336,7 @@ object MessagesMedia {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountMessageMedia> =
         sdkItems(
             listMessagesMediaPages(
@@ -313,7 +349,7 @@ object MessagesMedia {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         )
 
@@ -328,34 +364,39 @@ object MessagesMedia {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListMessagesMediaResponse, ApiV2010AccountMessageMedia>> = sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listMessagesMediaWithRawResponse(
-                clientConfig,
-                accountSid,
-                messageSid,
-                dateCreated,
-                dateCreated2,
-                dateCreated3,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<ListMessagesMediaResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listMessagesMedia",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.mediaList.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListMessagesMediaResponse, ApiV2010AccountMessageMedia>> =
+        sdkPages(null as String?) { position ->
+            val response =
+                if (position == null)
+                    listMessagesMediaWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        messageSid,
+                        dateCreated,
+                        dateCreated2,
+                        dateCreated3,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<ListMessagesMediaResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listMessagesMedia",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.mediaList.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 }

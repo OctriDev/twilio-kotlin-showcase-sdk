@@ -8,8 +8,8 @@ import kotlinx.coroutines.flow.Flow
 
 class AddressesDependentPhoneNumbersNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists phone numbers that depend on a specified address in an account. Use the account and address SIDs to scope
-     * the results, and use the page parameters to navigate the list.
+     * Lists phone numbers that depend on a specified address in an account. Use the account and
+     * address SIDs to scope the results, and use the page parameters to navigate the list.
      */
     suspend fun list(
         accountSid: String,
@@ -17,22 +17,23 @@ class AddressesDependentPhoneNumbersNamespace(private val clientConfig: ClientCo
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.addresses.AddressesDependentPhoneNumbers.ListAddressesDependentPhoneNumbersResponse {
-        return dev.octri.showcase.twilio.methods.addresses.AddressesDependentPhoneNumbers.listAddressesDependentPhoneNumbers(
-            clientConfig,
-            accountSid,
-            addressSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.addresses.AddressesDependentPhoneNumbers
+            .listAddressesDependentPhoneNumbers(
+                clientConfig,
+                accountSid,
+                addressSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists phone numbers that depend on a specified address in an account. Use the account and address SIDs to scope
-     * the results, and use the page parameters to navigate the list.
+     * Lists phone numbers that depend on a specified address in an account. Use the account and
+     * address SIDs to scope the results, and use the page parameters to navigate the list.
      */
     fun listPaginated(
         accountSid: String,
@@ -40,22 +41,23 @@ class AddressesDependentPhoneNumbersNamespace(private val clientConfig: ClientCo
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountAddressDependentPhoneNumber> {
-        return dev.octri.showcase.twilio.methods.addresses.AddressesDependentPhoneNumbers.listAddressesDependentPhoneNumbersPaginated(
-            clientConfig,
-            accountSid,
-            addressSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.addresses.AddressesDependentPhoneNumbers
+            .listAddressesDependentPhoneNumbersPaginated(
+                clientConfig,
+                accountSid,
+                addressSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists phone numbers that depend on a specified address in an account. Use the account and address SIDs to scope
-     * the results, and use the page parameters to navigate the list.
+     * Lists phone numbers that depend on a specified address in an account. Use the account and
+     * address SIDs to scope the results, and use the page parameters to navigate the list.
      */
     fun listPages(
         accountSid: String,
@@ -63,30 +65,39 @@ class AddressesDependentPhoneNumbersNamespace(private val clientConfig: ClientCo
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.addresses.AddressesDependentPhoneNumbers.ListAddressesDependentPhoneNumbersResponse, ApiV2010AccountAddressDependentPhoneNumber>> {
-        return dev.octri.showcase.twilio.methods.addresses.AddressesDependentPhoneNumbers.listAddressesDependentPhoneNumbersPages(
-            clientConfig,
-            accountSid,
-            addressSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.addresses.AddressesDependentPhoneNumbers.ListAddressesDependentPhoneNumbersResponse,
+            ApiV2010AccountAddressDependentPhoneNumber,
+        >
+    > {
+        return dev.octri.showcase.twilio.methods.addresses.AddressesDependentPhoneNumbers
+            .listAddressesDependentPhoneNumbersPages(
+                clientConfig,
+                accountSid,
+                addressSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [AddressesDependentPhoneNumbersNamespace], returning the [SdkResponse] envelope around each
-     * result.
+     * The operations of [AddressesDependentPhoneNumbersNamespace], returning the [SdkResponse]
+     * envelope around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists phone numbers that depend on a specified address in an account. Use the account and address SIDs to
-         * scope the results, and use the page parameters to navigate the list.
+         * Lists phone numbers that depend on a specified address in an account. Use the account and
+         * address SIDs to scope the results, and use the page parameters to navigate the list.
          */
         suspend fun list(
             accountSid: String,
@@ -94,18 +105,20 @@ class AddressesDependentPhoneNumbersNamespace(private val clientConfig: ClientCo
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.addresses.AddressesDependentPhoneNumbers.ListAddressesDependentPhoneNumbersResponse> {
-            return dev.octri.showcase.twilio.methods.addresses.AddressesDependentPhoneNumbers.listAddressesDependentPhoneNumbersWithRawResponse(
-                clientConfig,
-                accountSid,
-                addressSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.addresses.AddressesDependentPhoneNumbers.ListAddressesDependentPhoneNumbersResponse
+        > {
+            return dev.octri.showcase.twilio.methods.addresses.AddressesDependentPhoneNumbers
+                .listAddressesDependentPhoneNumbersWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    addressSid,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
-
     }
 }

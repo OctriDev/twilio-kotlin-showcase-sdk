@@ -9,50 +9,36 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.twilio.SdkResource
 
 data class ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem(
-    /**
-     * The SID of the verification attempt.
-     */
+    /** The SID of the verification attempt. */
     @JsonProperty("attempt_sid") val attemptSid: String? = null,
-    /**
-     * The date and time of the attempt in ISO 8601 format.
-     */
-    val time: String? = null
+    /** The date and time of the attempt in ISO 8601 format. */
+    val time: String? = null,
 ) : SdkResource()
 
 data class ApiV2010AccountOutgoingCallerIdSmsVerification(
-    /**
-     * The phone number being verified in E.164 format.
-     */
+    /** The phone number being verified in E.164 format. */
     @JsonProperty("phone_number") val phoneNumber: String? = null,
-    /**
-     * The SID that uniquely identifies the verification.
-     */
+    /** The SID that uniquely identifies the verification. */
     @JsonProperty("verification_sid") val verificationSid: String? = null,
     /**
-     * An array of verification attempt objects containing the channel attempted and the channel-specific transaction
-     * SID.
+     * An array of verification attempt objects containing the channel attempted and the
+     * channel-specific transaction SID.
      */
     @JsonProperty("send_code_attempts")
-    val sendCodeAttempts: List<ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem>? = null
+    val sendCodeAttempts:
+        List<ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem>? =
+        null,
 ) : SdkResource()
 
 data class ApiV2010AccountOutgoingCallerIdVerificationCheck(
-    /**
-     * The phone number being verified in E.164 format.
-     */
+    /** The phone number being verified in E.164 format. */
     @JsonProperty("phone_number") val phoneNumber: String? = null,
-    /**
-     * The SID that uniquely identifies the verification.
-     */
+    /** The SID that uniquely identifies the verification. */
     @JsonProperty("verification_sid") val verificationSid: String? = null,
-    /**
-     * The status of the verification. Can be: `pending`, `approved`, or `failed`.
-     */
+    /** The status of the verification. Can be: `pending`, `approved`, or `failed`. */
     val status: String? = null,
-    /**
-     * The SID of the OutgoingCallerId resource created when verification is approved.
-     */
-    @JsonProperty("caller_id_sid") val callerIdSid: String? = null
+    /** The SID of the OutgoingCallerId resource created when verification is approved. */
+    @JsonProperty("caller_id_sid") val callerIdSid: String? = null,
 ) : SdkResource()
 
 class ApiV2010AccountSip : SdkResource() {

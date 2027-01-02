@@ -16,12 +16,10 @@ object CallsUserDefinedMessages {
      * Create a new User Defined Message for the given Call SID.
      *
      * @param accountSid The SID of the Account that created User Defined Message.
-     * @param callSid The SID of the Call the User Defined Message is associated
-     *   with.
-     * @param content The User Defined Message in the form of URL-encoded JSON
-     *   string.
-     * @param idempotencyKey A unique string value to identify API call. This should
-     *   be a unique string value per API call and can be a randomly generated.
+     * @param callSid The SID of the Call the User Defined Message is associated with.
+     * @param content The User Defined Message in the form of URL-encoded JSON string.
+     * @param idempotencyKey A unique string value to identify API call. This should be a unique
+     *   string value per API call and can be a randomly generated.
      */
     suspend fun createCallsUserDefinedMessages(
         clientConfig: ClientConfig,
@@ -29,21 +27,22 @@ object CallsUserDefinedMessages {
         callSid: String,
         content: String,
         idempotencyKey: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountCallUserDefinedMessage {
         return createCallsUserDefinedMessagesWithRawResponse(
-            clientConfig,
-            accountSid,
-            callSid,
-            content,
-            idempotencyKey,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                callSid,
+                content,
+                idempotencyKey,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createCallsUserDefinedMessages], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createCallsUserDefinedMessages], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createCallsUserDefinedMessagesWithRawResponse(
         clientConfig: ClientConfig,
@@ -51,9 +50,13 @@ object CallsUserDefinedMessages {
         callSid: String,
         content: String,
         idempotencyKey: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountCallUserDefinedMessage> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("CallSid", callSid, Validation.LengthOpts(min = 34, max = 34))
@@ -67,15 +70,15 @@ object CallsUserDefinedMessages {
                     "/${SdkClient.encodePathSegment(callSid, name = "CallSid")}" +
                     "/UserDefinedMessages.json",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "Content" to content,
-                    "IdempotencyKey" to SdkClient.omitIfNull(idempotencyKey)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "Content" to content,
+                        "IdempotencyKey" to SdkClient.omitIfNull(idempotencyKey),
+                    ),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "createCallsUserDefinedMessages",
-                options = options
+                options = options,
             )
         )
     }
-
 }

@@ -34,19 +34,18 @@ object SipDomains {
         @JsonProperty("previous_page_uri") val previousPageUri: String? = null,
         val start: Long? = null,
         val uri: String? = null,
-        val domains: List<ApiV2010AccountSipSipDomain>? = null
+        val domains: List<ApiV2010AccountSipSipDomain>? = null,
     ) : SdkResource()
 
     /**
-     * Lists SIP domains belonging to an account. Use the page parameters to control which results you retrieve and how
-     * many domains appear in each page.
+     * Lists SIP domains belonging to an account. Use the page parameters to control which results
+     * you retrieve and how many domains appear in each page.
      *
      * Retrieve a list of domains belonging to the account used to make the request
      *
-     * @param accountSid The SID of the Account that created the SipDomain resources
-     *   to read.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the SipDomain resources to read.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -56,25 +55,44 @@ object SipDomains {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListSipDomainsResponse {
-        return listSipDomainsWithRawResponse(clientConfig, accountSid, pageSize, page, pageToken, options).data
+        return listSipDomainsWithRawResponse(
+                clientConfig,
+                accountSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
-    /** [listSipDomains], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listSipDomains], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listSipDomainsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListSipDomainsResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -88,27 +106,27 @@ object SipDomains {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/SIP" +
                     "/Domains.json",
                 config = clientConfig,
-                query = mapOf(
-                    "PageSize" to SdkClient.queryValue(pageSize),
-                    "Page" to SdkClient.queryValue(page),
-                    "PageToken" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "PageSize" to SdkClient.queryValue(pageSize),
+                        "Page" to SdkClient.queryValue(page),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listSipDomains",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists SIP domains belonging to an account. Use the page parameters to control which results you retrieve and how
-     * many domains appear in each page.
+     * Lists SIP domains belonging to an account. Use the page parameters to control which results
+     * you retrieve and how many domains appear in each page.
      *
      * Retrieve a list of domains belonging to the account used to make the request
      *
-     * @param accountSid The SID of the Account that created the SipDomain resources
-     *   to read.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the SipDomain resources to read.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -118,7 +136,7 @@ object SipDomains {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountSipSipDomain> =
         sdkItems(listSipDomainsPages(clientConfig, accountSid, pageSize, page, pageToken, options))
 
@@ -129,69 +147,72 @@ object SipDomains {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListSipDomainsResponse, ApiV2010AccountSipSipDomain>> = sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listSipDomainsWithRawResponse(
-                clientConfig,
-                accountSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<ListSipDomainsResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listSipDomains",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.domains.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListSipDomainsResponse, ApiV2010AccountSipSipDomain>> =
+        sdkPages(null as String?) { position ->
+            val response =
+                if (position == null)
+                    listSipDomainsWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<ListSipDomainsResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listSipDomains",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.domains.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a SIP domain for an account. Supply `DomainName` and optionally configure its voice URLs, SIP
-     * registration, security, and emergency calling settings.
+     * Creates a SIP domain for an account. Supply `DomainName` and optionally configure its voice
+     * URLs, SIP registration, security, and emergency calling settings.
      *
      * Create a new Domain
      *
      * @param accountSid The SID of the Account that will create the resource.
-     * @param domainName The unique address you reserve on Twilio to which you route
-     *   your SIP traffic. Domain names can contain letters, digits, and "-" and must
-     *   end with `sip.twilio.com`.
-     * @param friendlyName A descriptive string that you created to describe the
-     *   resource. It can be up to 64 characters long.
+     * @param domainName The unique address you reserve on Twilio to which you route your SIP
+     *   traffic. Domain names can contain letters, digits, and "-" and must end with
+     *   `sip.twilio.com`.
+     * @param friendlyName A descriptive string that you created to describe the resource. It can be
+     *   up to 64 characters long.
      * @param voiceUrl The URL we should when the domain receives a call.
-     * @param voiceMethod The HTTP method we should use to call `voice_url`. Can be:
-     *   `GET` or `POST`.
-     * @param voiceFallbackUrl The URL that we should call when an error occurs while
-     *   retrieving or executing the TwiML from `voice_url`.
-     * @param voiceFallbackMethod The HTTP method we should use to call
-     *   `voice_fallback_url`. Can be: `GET` or `POST`.
-     * @param voiceStatusCallbackUrl The URL that we should call to pass status
-     *   parameters (such as call ended) to your application.
+     * @param voiceMethod The HTTP method we should use to call `voice_url`. Can be: `GET` or
+     *   `POST`.
+     * @param voiceFallbackUrl The URL that we should call when an error occurs while retrieving or
+     *   executing the TwiML from `voice_url`.
+     * @param voiceFallbackMethod The HTTP method we should use to call `voice_fallback_url`. Can
+     *   be: `GET` or `POST`.
+     * @param voiceStatusCallbackUrl The URL that we should call to pass status parameters (such as
+     *   call ended) to your application.
      * @param voiceStatusCallbackMethod The HTTP method we should use to call
      *   `voice_status_callback_url`. Can be: `GET` or `POST`.
-     * @param sipRegistration Whether to allow SIP Endpoints to register with the
-     *   domain to receive calls. Can be `true` or `false`. `true` allows SIP Endpoints
-     *   to register with the domain to receive calls, `false` does not.
-     * @param emergencyCallingEnabled Whether emergency calling is enabled for the
-     *   domain. If enabled, allows emergency calls on the domain from phone numbers
-     *   with validated addresses.
-     * @param secure Whether secure SIP is enabled for the domain. If enabled, TLS
-     *   will be enforced and SRTP will be negotiated on all incoming calls to this sip
-     *   domain.
-     * @param byocTrunkSid The SID of the BYOC Trunk(Bring Your Own Carrier) resource
-     *   that the Sip Domain will be associated with.
-     * @param emergencyCallerSid Whether an emergency caller sid is configured for
-     *   the domain. If present, this phone number will be used as the callback for the
-     *   emergency call.
+     * @param sipRegistration Whether to allow SIP Endpoints to register with the domain to receive
+     *   calls. Can be `true` or `false`. `true` allows SIP Endpoints to register with the domain to
+     *   receive calls, `false` does not.
+     * @param emergencyCallingEnabled Whether emergency calling is enabled for the domain. If
+     *   enabled, allows emergency calls on the domain from phone numbers with validated addresses.
+     * @param secure Whether secure SIP is enabled for the domain. If enabled, TLS will be enforced
+     *   and SRTP will be negotiated on all incoming calls to this sip domain.
+     * @param byocTrunkSid The SID of the BYOC Trunk(Bring Your Own Carrier) resource that the Sip
+     *   Domain will be associated with.
+     * @param emergencyCallerSid Whether an emergency caller sid is configured for the domain. If
+     *   present, this phone number will be used as the callback for the emergency call.
      */
     suspend fun createSipDomains(
         clientConfig: ClientConfig,
@@ -209,29 +230,33 @@ object SipDomains {
         secure: Boolean? = null,
         byocTrunkSid: String? = null,
         emergencyCallerSid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountSipSipDomain {
         return createSipDomainsWithRawResponse(
-            clientConfig,
-            accountSid,
-            domainName,
-            friendlyName,
-            voiceUrl,
-            voiceMethod,
-            voiceFallbackUrl,
-            voiceFallbackMethod,
-            voiceStatusCallbackUrl,
-            voiceStatusCallbackMethod,
-            sipRegistration,
-            emergencyCallingEnabled,
-            secure,
-            byocTrunkSid,
-            emergencyCallerSid,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                domainName,
+                friendlyName,
+                voiceUrl,
+                voiceMethod,
+                voiceFallbackUrl,
+                voiceFallbackMethod,
+                voiceStatusCallbackUrl,
+                voiceStatusCallbackMethod,
+                sipRegistration,
+                emergencyCallingEnabled,
+                secure,
+                byocTrunkSid,
+                emergencyCallerSid,
+                options,
+            )
+            .data
     }
 
-    /** [createSipDomains], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createSipDomains], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createSipDomainsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
@@ -248,9 +273,13 @@ object SipDomains {
         secure: Boolean? = null,
         byocTrunkSid: String? = null,
         emergencyCallerSid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountSipSipDomain> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         if (voiceUrl != null) {
@@ -266,7 +295,11 @@ object SipDomains {
         }
 
         if (byocTrunkSid != null) {
-            Validation.validateLength("ByocTrunkSid", byocTrunkSid, Validation.LengthOpts(min = 34, max = 34))
+            Validation.validateLength(
+                "ByocTrunkSid",
+                byocTrunkSid,
+                Validation.LengthOpts(min = 34, max = 34),
+            )
             Validation.validatePattern("ByocTrunkSid", byocTrunkSid, "^BY[0-9a-fA-F]{32}$")
         }
 
@@ -274,9 +307,13 @@ object SipDomains {
             Validation.validateLength(
                 "EmergencyCallerSid",
                 emergencyCallerSid,
-                Validation.LengthOpts(min = 34, max = 34)
+                Validation.LengthOpts(min = 34, max = 34),
             )
-            Validation.validatePattern("EmergencyCallerSid", emergencyCallerSid, "^PN[0-9a-fA-F]{32}$")
+            Validation.validatePattern(
+                "EmergencyCallerSid",
+                emergencyCallerSid,
+                "^PN[0-9a-fA-F]{32}$",
+            )
         }
 
         return SdkClient.request<ApiV2010AccountSipSipDomain>(
@@ -286,58 +323,64 @@ object SipDomains {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/SIP" +
                     "/Domains.json",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "DomainName" to domainName,
-                    "FriendlyName" to SdkClient.omitIfNull(friendlyName),
-                    "VoiceUrl" to SdkClient.omitIfNull(voiceUrl),
-                    "VoiceMethod" to SdkClient.omitIfNull(voiceMethod),
-                    "VoiceFallbackUrl" to SdkClient.omitIfNull(voiceFallbackUrl),
-                    "VoiceFallbackMethod" to
-                            SdkClient.omitIfNull(voiceFallbackMethod), "VoiceStatusCallbackUrl" to
-                            SdkClient.omitIfNull(voiceStatusCallbackUrl), "VoiceStatusCallbackMethod" to
+                body =
+                    SdkClient.bodyMap(
+                        "DomainName" to domainName,
+                        "FriendlyName" to SdkClient.omitIfNull(friendlyName),
+                        "VoiceUrl" to SdkClient.omitIfNull(voiceUrl),
+                        "VoiceMethod" to SdkClient.omitIfNull(voiceMethod),
+                        "VoiceFallbackUrl" to SdkClient.omitIfNull(voiceFallbackUrl),
+                        "VoiceFallbackMethod" to SdkClient.omitIfNull(voiceFallbackMethod),
+                        "VoiceStatusCallbackUrl" to SdkClient.omitIfNull(voiceStatusCallbackUrl),
+                        "VoiceStatusCallbackMethod" to
                             SdkClient.omitIfNull(voiceStatusCallbackMethod),
-                            "SipRegistration" to SdkClient.omitIfNull(sipRegistration),
-                            "EmergencyCallingEnabled" to
-                            SdkClient.omitIfNull(emergencyCallingEnabled),
-                            "Secure" to SdkClient.omitIfNull(secure),
-                            "ByocTrunkSid" to SdkClient.omitIfNull(byocTrunkSid),
-                            "EmergencyCallerSid" to
-                            SdkClient.omitIfNull(emergencyCallerSid)),
+                        "SipRegistration" to SdkClient.omitIfNull(sipRegistration),
+                        "EmergencyCallingEnabled" to SdkClient.omitIfNull(emergencyCallingEnabled),
+                        "Secure" to SdkClient.omitIfNull(secure),
+                        "ByocTrunkSid" to SdkClient.omitIfNull(byocTrunkSid),
+                        "EmergencyCallerSid" to SdkClient.omitIfNull(emergencyCallerSid),
+                    ),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "createSipDomains",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves a SIP domain from an account. Provide the account and domain identifiers to select the domain and view
-     * its configuration.
+     * Retrieves a SIP domain from an account. Provide the account and domain identifiers to select
+     * the domain and view its configuration.
      *
      * Fetch an instance of a Domain
      *
-     * @param accountSid The SID of the Account that created the SipDomain resource
-     *   to fetch.
-     * @param sid The Twilio-provided string that uniquely identifies the SipDomain
-     *   resource to fetch.
+     * @param accountSid The SID of the Account that created the SipDomain resource to fetch.
+     * @param sid The Twilio-provided string that uniquely identifies the SipDomain resource to
+     *   fetch.
      */
     suspend fun fetchSipDomains(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountSipSipDomain {
         return fetchSipDomainsWithRawResponse(clientConfig, accountSid, sid, options).data
     }
 
-    /** [fetchSipDomains], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [fetchSipDomains], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun fetchSipDomainsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountSipSipDomain> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -351,50 +394,46 @@ object SipDomains {
                     "/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
                 operationId = "fetchSipDomains",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates the configuration of a SIP domain. Supply only the attributes you want to change; method fields accept
-     * `GET` or `POST`, and URL fields must be valid URIs.
+     * Updates the configuration of a SIP domain. Supply only the attributes you want to change;
+     * method fields accept `GET` or `POST`, and URL fields must be valid URIs.
      *
      * Update the attributes of a domain
      *
-     * @param accountSid The SID of the Account that created the SipDomain resource
-     *   to update.
-     * @param sid The Twilio-provided string that uniquely identifies the SipDomain
-     *   resource to update.
-     * @param friendlyName A descriptive string that you created to describe the
-     *   resource. It can be up to 64 characters long.
-     * @param voiceFallbackMethod The HTTP method we should use to call
-     *   `voice_fallback_url`. Can be: `GET` or `POST`.
-     * @param voiceFallbackUrl The URL that we should call when an error occurs while
-     *   retrieving or executing the TwiML requested by `voice_url`.
+     * @param accountSid The SID of the Account that created the SipDomain resource to update.
+     * @param sid The Twilio-provided string that uniquely identifies the SipDomain resource to
+     *   update.
+     * @param friendlyName A descriptive string that you created to describe the resource. It can be
+     *   up to 64 characters long.
+     * @param voiceFallbackMethod The HTTP method we should use to call `voice_fallback_url`. Can
+     *   be: `GET` or `POST`.
+     * @param voiceFallbackUrl The URL that we should call when an error occurs while retrieving or
+     *   executing the TwiML requested by `voice_url`.
      * @param voiceMethod The HTTP method we should use to call `voice_url`
      * @param voiceStatusCallbackMethod The HTTP method we should use to call
      *   `voice_status_callback_url`. Can be: `GET` or `POST`.
-     * @param voiceStatusCallbackUrl The URL that we should call to pass status
-     *   parameters (such as call ended) to your application.
+     * @param voiceStatusCallbackUrl The URL that we should call to pass status parameters (such as
+     *   call ended) to your application.
      * @param voiceUrl The URL we should call when the domain receives a call.
-     * @param sipRegistration Whether to allow SIP Endpoints to register with the
-     *   domain to receive calls. Can be `true` or `false`. `true` allows SIP Endpoints
-     *   to register with the domain to receive calls, `false` does not.
-     * @param domainName The unique address you reserve on Twilio to which you route
-     *   your SIP traffic. Domain names can contain letters, digits, and "-" and must
-     *   end with `sip.twilio.com`.
-     * @param emergencyCallingEnabled Whether emergency calling is enabled for the
-     *   domain. If enabled, allows emergency calls on the domain from phone numbers
-     *   with validated addresses.
-     * @param secure Whether secure SIP is enabled for the domain. If enabled, TLS
-     *   will be enforced and SRTP will be negotiated on all incoming calls to this sip
-     *   domain.
-     * @param byocTrunkSid The SID of the BYOC Trunk(Bring Your Own Carrier) resource
-     *   that the Sip Domain will be associated with.
-     * @param emergencyCallerSid Whether an emergency caller sid is configured for
-     *   the domain. If present, this phone number will be used as the callback for the
-     *   emergency call.
+     * @param sipRegistration Whether to allow SIP Endpoints to register with the domain to receive
+     *   calls. Can be `true` or `false`. `true` allows SIP Endpoints to register with the domain to
+     *   receive calls, `false` does not.
+     * @param domainName The unique address you reserve on Twilio to which you route your SIP
+     *   traffic. Domain names can contain letters, digits, and "-" and must end with
+     *   `sip.twilio.com`.
+     * @param emergencyCallingEnabled Whether emergency calling is enabled for the domain. If
+     *   enabled, allows emergency calls on the domain from phone numbers with validated addresses.
+     * @param secure Whether secure SIP is enabled for the domain. If enabled, TLS will be enforced
+     *   and SRTP will be negotiated on all incoming calls to this sip domain.
+     * @param byocTrunkSid The SID of the BYOC Trunk(Bring Your Own Carrier) resource that the Sip
+     *   Domain will be associated with.
+     * @param emergencyCallerSid Whether an emergency caller sid is configured for the domain. If
+     *   present, this phone number will be used as the callback for the emergency call.
      */
     suspend fun updateSipDomains(
         clientConfig: ClientConfig,
@@ -413,30 +452,34 @@ object SipDomains {
         secure: Boolean? = null,
         byocTrunkSid: String? = null,
         emergencyCallerSid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountSipSipDomain {
         return updateSipDomainsWithRawResponse(
-            clientConfig,
-            accountSid,
-            sid,
-            friendlyName,
-            voiceFallbackMethod,
-            voiceFallbackUrl,
-            voiceMethod,
-            voiceStatusCallbackMethod,
-            voiceStatusCallbackUrl,
-            voiceUrl,
-            sipRegistration,
-            domainName,
-            emergencyCallingEnabled,
-            secure,
-            byocTrunkSid,
-            emergencyCallerSid,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                sid,
+                friendlyName,
+                voiceFallbackMethod,
+                voiceFallbackUrl,
+                voiceMethod,
+                voiceStatusCallbackMethod,
+                voiceStatusCallbackUrl,
+                voiceUrl,
+                sipRegistration,
+                domainName,
+                emergencyCallingEnabled,
+                secure,
+                byocTrunkSid,
+                emergencyCallerSid,
+                options,
+            )
+            .data
     }
 
-    /** [updateSipDomains], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateSipDomains], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateSipDomainsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
@@ -454,9 +497,13 @@ object SipDomains {
         secure: Boolean? = null,
         byocTrunkSid: String? = null,
         emergencyCallerSid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountSipSipDomain> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -475,7 +522,11 @@ object SipDomains {
         }
 
         if (byocTrunkSid != null) {
-            Validation.validateLength("ByocTrunkSid", byocTrunkSid, Validation.LengthOpts(min = 34, max = 34))
+            Validation.validateLength(
+                "ByocTrunkSid",
+                byocTrunkSid,
+                Validation.LengthOpts(min = 34, max = 34),
+            )
             Validation.validatePattern("ByocTrunkSid", byocTrunkSid, "^BY[0-9a-fA-F]{32}$")
         }
 
@@ -483,9 +534,13 @@ object SipDomains {
             Validation.validateLength(
                 "EmergencyCallerSid",
                 emergencyCallerSid,
-                Validation.LengthOpts(min = 34, max = 34)
+                Validation.LengthOpts(min = 34, max = 34),
             )
-            Validation.validatePattern("EmergencyCallerSid", emergencyCallerSid, "^PN[0-9a-fA-F]{32}$")
+            Validation.validatePattern(
+                "EmergencyCallerSid",
+                emergencyCallerSid,
+                "^PN[0-9a-fA-F]{32}$",
+            )
         }
 
         return SdkClient.request<ApiV2010AccountSipSipDomain>(
@@ -495,56 +550,64 @@ object SipDomains {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/SIP/Domains" +
                     "/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
-                body = SdkClient.bodyMap("FriendlyName" to SdkClient.omitIfNull(friendlyName), "VoiceFallbackMethod" to
-                        SdkClient.omitIfNull(voiceFallbackMethod),
+                body =
+                    SdkClient.bodyMap(
+                        "FriendlyName" to SdkClient.omitIfNull(friendlyName),
+                        "VoiceFallbackMethod" to SdkClient.omitIfNull(voiceFallbackMethod),
                         "VoiceFallbackUrl" to SdkClient.omitIfNull(voiceFallbackUrl),
                         "VoiceMethod" to SdkClient.omitIfNull(voiceMethod),
                         "VoiceStatusCallbackMethod" to
-                        SdkClient.omitIfNull(voiceStatusCallbackMethod), "VoiceStatusCallbackUrl" to
-                        SdkClient.omitIfNull(voiceStatusCallbackUrl),
+                            SdkClient.omitIfNull(voiceStatusCallbackMethod),
+                        "VoiceStatusCallbackUrl" to SdkClient.omitIfNull(voiceStatusCallbackUrl),
                         "VoiceUrl" to SdkClient.omitIfNull(voiceUrl),
                         "SipRegistration" to SdkClient.omitIfNull(sipRegistration),
                         "DomainName" to SdkClient.omitIfNull(domainName),
-                        "EmergencyCallingEnabled" to
-                        SdkClient.omitIfNull(emergencyCallingEnabled),
+                        "EmergencyCallingEnabled" to SdkClient.omitIfNull(emergencyCallingEnabled),
                         "Secure" to SdkClient.omitIfNull(secure),
                         "ByocTrunkSid" to SdkClient.omitIfNull(byocTrunkSid),
-                        "EmergencyCallerSid" to
-                        SdkClient.omitIfNull(emergencyCallerSid)),
+                        "EmergencyCallerSid" to SdkClient.omitIfNull(emergencyCallerSid),
+                    ),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "updateSipDomains",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes a SIP domain from an account. Specify the account and domain identifiers for the resource to remove.
+     * Deletes a SIP domain from an account. Specify the account and domain identifiers for the
+     * resource to remove.
      *
      * Delete an instance of a Domain
      *
-     * @param accountSid The SID of the Account that created the SipDomain resources
-     *   to delete.
-     * @param sid The Twilio-provided string that uniquely identifies the SipDomain
-     *   resource to delete.
+     * @param accountSid The SID of the Account that created the SipDomain resources to delete.
+     * @param sid The Twilio-provided string that uniquely identifies the SipDomain resource to
+     *   delete.
      */
     suspend fun deleteSipDomains(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteSipDomainsWithRawResponse(clientConfig, accountSid, sid, options).data
     }
 
-    /** [deleteSipDomains], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteSipDomains], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteSipDomainsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -559,9 +622,8 @@ object SipDomains {
                 config = clientConfig,
                 operationId = "deleteSipDomains",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
-
 }

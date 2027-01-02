@@ -14,26 +14,24 @@ import dev.octri.showcase.twilio.models.CreateValidationRequestsStatusCallbackMe
 object ValidationRequests {
 
     /**
-     * Creates a caller ID validation request for an account by initiating a verification call to a phone number. Supply
-     * `PhoneNumber` in E.164 format; you can also configure the call delay, extension, friendly name, and status
-     * callback. The response includes the validation code that someone must enter when the number is called.
+     * Creates a caller ID validation request for an account by initiating a verification call to a
+     * phone number. Supply `PhoneNumber` in E.164 format; you can also configure the call delay,
+     * extension, friendly name, and status callback. The response includes the validation code that
+     * someone must enter when the number is called.
      *
-     * @param accountSid The SID of the Account responsible for the new caller ID
-     *   resource.
-     * @param phoneNumber The phone number to verify in E.164 format, which consists
-     *   of a + followed by the country code and subscriber number.
-     * @param friendlyName A descriptive string that you create to describe the new
-     *   caller ID resource. It can be up to 64 characters long. The default value is a
-     *   formatted version of the phone number.
-     * @param callDelay The number of seconds to delay before initiating the
-     *   verification call. Can be an integer between `0` and `60`, inclusive. The
-     *   default is `0`.
+     * @param accountSid The SID of the Account responsible for the new caller ID resource.
+     * @param phoneNumber The phone number to verify in E.164 format, which consists of a + followed
+     *   by the country code and subscriber number.
+     * @param friendlyName A descriptive string that you create to describe the new caller ID
+     *   resource. It can be up to 64 characters long. The default value is a formatted version of
+     *   the phone number.
+     * @param callDelay The number of seconds to delay before initiating the verification call. Can
+     *   be an integer between `0` and `60`, inclusive. The default is `0`.
      * @param extension The digits to dial after connecting the verification call.
-     * @param statusCallback The URL we should call using the
-     *   `status_callback_method` to send status information about the verification
-     *   process to your application.
-     * @param statusCallbackMethod The HTTP method we should use to call
-     *   `status_callback`. Can be: `GET` or `POST`, and the default is `POST`.
+     * @param statusCallback The URL we should call using the `status_callback_method` to send
+     *   status information about the verification process to your application.
+     * @param statusCallbackMethod The HTTP method we should use to call `status_callback`. Can be:
+     *   `GET` or `POST`, and the default is `POST`.
      */
     suspend fun createValidationRequests(
         clientConfig: ClientConfig,
@@ -44,23 +42,25 @@ object ValidationRequests {
         extension: String? = null,
         statusCallback: String? = null,
         statusCallbackMethod: CreateValidationRequestsStatusCallbackMethodEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountValidationRequest {
         return createValidationRequestsWithRawResponse(
-            clientConfig,
-            accountSid,
-            phoneNumber,
-            friendlyName,
-            callDelay,
-            extension,
-            statusCallback,
-            statusCallbackMethod,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                phoneNumber,
+                friendlyName,
+                callDelay,
+                extension,
+                statusCallback,
+                statusCallbackMethod,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createValidationRequests], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createValidationRequests], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createValidationRequestsWithRawResponse(
         clientConfig: ClientConfig,
@@ -71,9 +71,13 @@ object ValidationRequests {
         extension: String? = null,
         statusCallback: String? = null,
         statusCallbackMethod: CreateValidationRequestsStatusCallbackMethodEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountValidationRequest> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         if (statusCallback != null) {
@@ -87,19 +91,19 @@ object ValidationRequests {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}" +
                     "/OutgoingCallerIds.json",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "PhoneNumber" to phoneNumber,
-                    "FriendlyName" to SdkClient.omitIfNull(friendlyName),
-                    "CallDelay" to SdkClient.omitIfNull(callDelay),
-                    "Extension" to SdkClient.omitIfNull(extension),
-                    "StatusCallback" to SdkClient.omitIfNull(statusCallback),
-                    "StatusCallbackMethod" to
-                            SdkClient.omitIfNull(statusCallbackMethod)),
+                body =
+                    SdkClient.bodyMap(
+                        "PhoneNumber" to phoneNumber,
+                        "FriendlyName" to SdkClient.omitIfNull(friendlyName),
+                        "CallDelay" to SdkClient.omitIfNull(callDelay),
+                        "Extension" to SdkClient.omitIfNull(extension),
+                        "StatusCallback" to SdkClient.omitIfNull(statusCallback),
+                        "StatusCallbackMethod" to SdkClient.omitIfNull(statusCallbackMethod),
+                    ),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "createValidationRequests",
-                options = options
+                options = options,
             )
         )
     }
-
 }

@@ -11,9 +11,9 @@ import kotlinx.coroutines.flow.Flow
 
 class ConferencesParticipantsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves a participant in a specific conference. Use `AccountSid`, `ConferenceSid`, and `CallSid` to identify
-     * the account, conference, and participant. You can identify the participant by call SID or label; percent-encode
-     * characters in a label that are not URL-safe.
+     * Retrieves a participant in a specific conference. Use `AccountSid`, `ConferenceSid`, and
+     * `CallSid` to identify the account, conference, and participant. You can identify the
+     * participant by call SID or label; percent-encode characters in a label that are not URL-safe.
      *
      * Fetch an instance of a participant
      */
@@ -21,21 +21,22 @@ class ConferencesParticipantsNamespace(private val clientConfig: ClientConfig) {
         accountSid: String,
         conferenceSid: String,
         callSid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountConferenceParticipant {
-        return dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants.fetchConferencesParticipants(
-            clientConfig,
-            accountSid,
-            conferenceSid,
-            callSid,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants
+            .fetchConferencesParticipants(
+                clientConfig,
+                accountSid,
+                conferenceSid,
+                callSid,
+                options,
+            )
     }
 
     /**
-     * Updates configurable properties of a participant in a conference. Use `AccountSid`, `ConferenceSid`, and
-     * `CallSid` to identify the participant, then supply the form fields for the settings you want to change. If
-     * `Coaching` is true, provide `CallSidToCoach`.
+     * Updates configurable properties of a participant in a conference. Use `AccountSid`,
+     * `ConferenceSid`, and `CallSid` to identify the participant, then supply the form fields for
+     * the settings you want to change. If `Coaching` is true, provide `CallSidToCoach`.
      *
      * Update the properties of the participant
      */
@@ -55,33 +56,34 @@ class ConferencesParticipantsNamespace(private val clientConfig: ClientConfig) {
         endConferenceOnExit: Boolean? = null,
         coaching: Boolean? = null,
         callSidToCoach: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountConferenceParticipant {
-        return dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants.updateConferencesParticipants(
-            clientConfig,
-            accountSid,
-            conferenceSid,
-            callSid,
-            muted,
-            hold,
-            holdUrl,
-            holdMethod,
-            announceUrl,
-            announceMethod,
-            waitUrl,
-            waitMethod,
-            beepOnExit,
-            endConferenceOnExit,
-            coaching,
-            callSidToCoach,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants
+            .updateConferencesParticipants(
+                clientConfig,
+                accountSid,
+                conferenceSid,
+                callSid,
+                muted,
+                hold,
+                holdUrl,
+                holdMethod,
+                announceUrl,
+                announceMethod,
+                waitUrl,
+                waitMethod,
+                beepOnExit,
+                endConferenceOnExit,
+                coaching,
+                callSidToCoach,
+                options,
+            )
     }
 
     /**
-     * Removes a participant from a conference. Use `AccountSid`, `ConferenceSid`, and `CallSid` to identify the
-     * account, conference, and participant. You can identify the participant by call SID or label; percent-encode
-     * characters in a label that are not URL-safe.
+     * Removes a participant from a conference. Use `AccountSid`, `ConferenceSid`, and `CallSid` to
+     * identify the account, conference, and participant. You can identify the participant by call
+     * SID or label; percent-encode characters in a label that are not URL-safe.
      *
      * Kick a participant from a given conference
      */
@@ -89,36 +91,40 @@ class ConferencesParticipantsNamespace(private val clientConfig: ClientConfig) {
         accountSid: String,
         conferenceSid: String,
         callSid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants.deleteConferencesParticipants(
-            clientConfig,
-            accountSid,
-            conferenceSid,
-            callSid,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants
+            .deleteConferencesParticipants(
+                clientConfig,
+                accountSid,
+                conferenceSid,
+                callSid,
+                options,
+            )
     }
 
     /**
-     * Creates a participant in a conference by placing a call from `From` to `To`. Provide both endpoints and
-     * optionally configure call behavior, conference settings, and status callbacks. The response includes the
-     * participant and associated call identifiers.
+     * Creates a participant in a conference by placing a call from `From` to `To`. Provide both
+     * endpoints and optionally configure call behavior, conference settings, and status callbacks.
+     * The response includes the participant and associated call identifiers.
      */
     suspend fun create(
-        request: dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants.CreateConferencesParticipantsRequest,
-        options: RequestOptions? = null
+        request:
+            dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants.CreateConferencesParticipantsRequest,
+        options: RequestOptions? = null,
     ): ApiV2010AccountConferenceParticipant {
-        return dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants.createConferencesParticipants(
-            clientConfig,
-            request,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants
+            .createConferencesParticipants(
+                clientConfig,
+                request,
+                options,
+            )
     }
 
     /**
-     * Lists participants in a specific conference. Use `Muted`, `Hold`, and `Coaching` to filter participants by their
-     * current settings. Use `PageSize`, `Page`, and `PageToken` to paginate the results.
+     * Lists participants in a specific conference. Use `Muted`, `Hold`, and `Coaching` to filter
+     * participants by their current settings. Use `PageSize`, `Page`, and `PageToken` to paginate
+     * the results.
      *
      * Retrieve a list of participants belonging to the account used to make the request
      */
@@ -131,25 +137,27 @@ class ConferencesParticipantsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants.ListConferencesParticipantsResponse {
-        return dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants.listConferencesParticipants(
-            clientConfig,
-            accountSid,
-            conferenceSid,
-            muted,
-            hold,
-            coaching,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants
+            .listConferencesParticipants(
+                clientConfig,
+                accountSid,
+                conferenceSid,
+                muted,
+                hold,
+                coaching,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists participants in a specific conference. Use `Muted`, `Hold`, and `Coaching` to filter participants by their
-     * current settings. Use `PageSize`, `Page`, and `PageToken` to paginate the results.
+     * Lists participants in a specific conference. Use `Muted`, `Hold`, and `Coaching` to filter
+     * participants by their current settings. Use `PageSize`, `Page`, and `PageToken` to paginate
+     * the results.
      *
      * Retrieve a list of participants belonging to the account used to make the request
      */
@@ -162,25 +170,27 @@ class ConferencesParticipantsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountConferenceParticipant> {
-        return dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants.listConferencesParticipantsPaginated(
-            clientConfig,
-            accountSid,
-            conferenceSid,
-            muted,
-            hold,
-            coaching,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants
+            .listConferencesParticipantsPaginated(
+                clientConfig,
+                accountSid,
+                conferenceSid,
+                muted,
+                hold,
+                coaching,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists participants in a specific conference. Use `Muted`, `Hold`, and `Coaching` to filter participants by their
-     * current settings. Use `PageSize`, `Page`, and `PageToken` to paginate the results.
+     * Lists participants in a specific conference. Use `Muted`, `Hold`, and `Coaching` to filter
+     * participants by their current settings. Use `PageSize`, `Page`, and `PageToken` to paginate
+     * the results.
      *
      * Retrieve a list of participants belonging to the account used to make the request
      */
@@ -193,33 +203,44 @@ class ConferencesParticipantsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants.ListConferencesParticipantsResponse, ApiV2010AccountConferenceParticipant>> {
-        return dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants.listConferencesParticipantsPages(
-            clientConfig,
-            accountSid,
-            conferenceSid,
-            muted,
-            hold,
-            coaching,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants.ListConferencesParticipantsResponse,
+            ApiV2010AccountConferenceParticipant,
+        >
+    > {
+        return dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants
+            .listConferencesParticipantsPages(
+                clientConfig,
+                accountSid,
+                conferenceSid,
+                muted,
+                hold,
+                coaching,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [ConferencesParticipantsNamespace], returning the [SdkResponse] envelope around each result.
+     * The operations of [ConferencesParticipantsNamespace], returning the [SdkResponse] envelope
+     * around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves a participant in a specific conference. Use `AccountSid`, `ConferenceSid`, and `CallSid` to
-         * identify the account, conference, and participant. You can identify the participant by call SID or label;
-         * percent-encode characters in a label that are not URL-safe.
+         * Retrieves a participant in a specific conference. Use `AccountSid`, `ConferenceSid`, and
+         * `CallSid` to identify the account, conference, and participant. You can identify the
+         * participant by call SID or label; percent-encode characters in a label that are not
+         * URL-safe.
          *
          * Fetch an instance of a participant
          */
@@ -227,21 +248,22 @@ class ConferencesParticipantsNamespace(private val clientConfig: ClientConfig) {
             accountSid: String,
             conferenceSid: String,
             callSid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountConferenceParticipant> {
-            return dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants.fetchConferencesParticipantsWithRawResponse(
-                clientConfig,
-                accountSid,
-                conferenceSid,
-                callSid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants
+                .fetchConferencesParticipantsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    conferenceSid,
+                    callSid,
+                    options,
+                )
         }
 
         /**
-         * Updates configurable properties of a participant in a conference. Use `AccountSid`, `ConferenceSid`, and
-         * `CallSid` to identify the participant, then supply the form fields for the settings you want to change. If
-         * `Coaching` is true, provide `CallSidToCoach`.
+         * Updates configurable properties of a participant in a conference. Use `AccountSid`,
+         * `ConferenceSid`, and `CallSid` to identify the participant, then supply the form fields
+         * for the settings you want to change. If `Coaching` is true, provide `CallSidToCoach`.
          *
          * Update the properties of the participant
          */
@@ -261,33 +283,34 @@ class ConferencesParticipantsNamespace(private val clientConfig: ClientConfig) {
             endConferenceOnExit: Boolean? = null,
             coaching: Boolean? = null,
             callSidToCoach: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountConferenceParticipant> {
-            return dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants.updateConferencesParticipantsWithRawResponse(
-                clientConfig,
-                accountSid,
-                conferenceSid,
-                callSid,
-                muted,
-                hold,
-                holdUrl,
-                holdMethod,
-                announceUrl,
-                announceMethod,
-                waitUrl,
-                waitMethod,
-                beepOnExit,
-                endConferenceOnExit,
-                coaching,
-                callSidToCoach,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants
+                .updateConferencesParticipantsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    conferenceSid,
+                    callSid,
+                    muted,
+                    hold,
+                    holdUrl,
+                    holdMethod,
+                    announceUrl,
+                    announceMethod,
+                    waitUrl,
+                    waitMethod,
+                    beepOnExit,
+                    endConferenceOnExit,
+                    coaching,
+                    callSidToCoach,
+                    options,
+                )
         }
 
         /**
-         * Removes a participant from a conference. Use `AccountSid`, `ConferenceSid`, and `CallSid` to identify the
-         * account, conference, and participant. You can identify the participant by call SID or label; percent-encode
-         * characters in a label that are not URL-safe.
+         * Removes a participant from a conference. Use `AccountSid`, `ConferenceSid`, and `CallSid`
+         * to identify the account, conference, and participant. You can identify the participant by
+         * call SID or label; percent-encode characters in a label that are not URL-safe.
          *
          * Kick a participant from a given conference
          */
@@ -295,36 +318,40 @@ class ConferencesParticipantsNamespace(private val clientConfig: ClientConfig) {
             accountSid: String,
             conferenceSid: String,
             callSid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants.deleteConferencesParticipantsWithRawResponse(
-                clientConfig,
-                accountSid,
-                conferenceSid,
-                callSid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants
+                .deleteConferencesParticipantsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    conferenceSid,
+                    callSid,
+                    options,
+                )
         }
 
         /**
-         * Creates a participant in a conference by placing a call from `From` to `To`. Provide both endpoints and
-         * optionally configure call behavior, conference settings, and status callbacks. The response includes the
-         * participant and associated call identifiers.
+         * Creates a participant in a conference by placing a call from `From` to `To`. Provide both
+         * endpoints and optionally configure call behavior, conference settings, and status
+         * callbacks. The response includes the participant and associated call identifiers.
          */
         suspend fun create(
-            request: dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants.CreateConferencesParticipantsRequest,
-            options: RequestOptions? = null
+            request:
+                dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants.CreateConferencesParticipantsRequest,
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountConferenceParticipant> {
-            return dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants.createConferencesParticipantsWithRawResponse(
-                clientConfig,
-                request,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants
+                .createConferencesParticipantsWithRawResponse(
+                    clientConfig,
+                    request,
+                    options,
+                )
         }
 
         /**
-         * Lists participants in a specific conference. Use `Muted`, `Hold`, and `Coaching` to filter participants by
-         * their current settings. Use `PageSize`, `Page`, and `PageToken` to paginate the results.
+         * Lists participants in a specific conference. Use `Muted`, `Hold`, and `Coaching` to
+         * filter participants by their current settings. Use `PageSize`, `Page`, and `PageToken` to
+         * paginate the results.
          *
          * Retrieve a list of participants belonging to the account used to make the request
          */
@@ -337,21 +364,23 @@ class ConferencesParticipantsNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants.ListConferencesParticipantsResponse> {
-            return dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants.listConferencesParticipantsWithRawResponse(
-                clientConfig,
-                accountSid,
-                conferenceSid,
-                muted,
-                hold,
-                coaching,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants.ListConferencesParticipantsResponse
+        > {
+            return dev.octri.showcase.twilio.methods.conferences.ConferencesParticipants
+                .listConferencesParticipantsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    conferenceSid,
+                    muted,
+                    hold,
+                    coaching,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
-
     }
 }

@@ -9,11 +9,12 @@ import com.fasterxml.jackson.annotation.JsonValue
 /**
  * The HTTP method used to call `announce_url`. Can be: `GET` or `POST` and the default is `POST`
  */
-class UpdateConferencesAnnounceMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateConferencesAnnounceMethodEnum && value == other.value
+class UpdateConferencesAnnounceMethodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateConferencesAnnounceMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -22,6 +23,7 @@ class UpdateConferencesAnnounceMethodEnum private constructor(
         @JvmField val POST = UpdateConferencesAnnounceMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateConferencesAnnounceMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateConferencesAnnounceMethodEnum(value)
     }
 }

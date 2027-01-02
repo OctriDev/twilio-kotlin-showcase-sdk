@@ -30,37 +30,43 @@ object ConnectApps {
         @JsonProperty("previous_page_uri") val previousPageUri: String? = null,
         val start: Long? = null,
         val uri: String? = null,
-        @JsonProperty("connect_apps") val connectApps: List<ApiV2010AccountConnectApp>? = null
+        @JsonProperty("connect_apps") val connectApps: List<ApiV2010AccountConnectApp>? = null,
     ) : SdkResource()
 
     /**
-     * Retrieves a specific Connect App belonging to an account. Supply the account and Connect App identifiers to read
-     * its configuration and requested permissions.
+     * Retrieves a specific Connect App belonging to an account. Supply the account and Connect App
+     * identifiers to read its configuration and requested permissions.
      *
      * Fetch an instance of a connect-app
      *
-     * @param accountSid The SID of the Account that created the ConnectApp resource
-     *   to fetch.
-     * @param sid The Twilio-provided string that uniquely identifies the ConnectApp
-     *   resource to fetch.
+     * @param accountSid The SID of the Account that created the ConnectApp resource to fetch.
+     * @param sid The Twilio-provided string that uniquely identifies the ConnectApp resource to
+     *   fetch.
      */
     suspend fun fetchConnectApps(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountConnectApp {
         return fetchConnectAppsWithRawResponse(clientConfig, accountSid, sid, options).data
     }
 
-    /** [fetchConnectApps], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [fetchConnectApps], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun fetchConnectAppsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountConnectApp> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -74,35 +80,34 @@ object ConnectApps {
                     "/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
                 operationId = "fetchConnectApps",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates the configuration of a Connect App belonging to an account. Provide the fields to change, such as its
-     * redirect URLs, descriptive details, or requested permissions.
+     * Updates the configuration of a Connect App belonging to an account. Provide the fields to
+     * change, such as its redirect URLs, descriptive details, or requested permissions.
      *
      * Update a connect-app with the specified parameters
      *
-     * @param accountSid The SID of the Account that created the ConnectApp resources
-     *   to update.
-     * @param sid The Twilio-provided string that uniquely identifies the ConnectApp
-     *   resource to update.
-     * @param authorizeRedirectUrl The URL to redirect the user to after we
-     *   authenticate the user and obtain authorization to access the Connect App.
+     * @param accountSid The SID of the Account that created the ConnectApp resources to update.
+     * @param sid The Twilio-provided string that uniquely identifies the ConnectApp resource to
+     *   update.
+     * @param authorizeRedirectUrl The URL to redirect the user to after we authenticate the user
+     *   and obtain authorization to access the Connect App.
      * @param companyName The company name to set for the Connect App.
      * @param deauthorizeCallbackMethod The HTTP method to use when calling
      *   `deauthorize_callback_url`.
-     * @param deauthorizeCallbackUrl The URL to call using the
-     *   `deauthorize_callback_method` to de-authorize the Connect App.
+     * @param deauthorizeCallbackUrl The URL to call using the `deauthorize_callback_method` to
+     *   de-authorize the Connect App.
      * @param description A description of the Connect App.
-     * @param friendlyName A descriptive string that you create to describe the
-     *   resource. It can be up to 64 characters long.
-     * @param homepageUrl A public URL where users can obtain more information about
-     *   this Connect App.
-     * @param permissions A comma-separated list of the permissions you will request
-     *   from the users of this ConnectApp. Can include: `get-all` and `post-all`.
+     * @param friendlyName A descriptive string that you create to describe the resource. It can be
+     *   up to 64 characters long.
+     * @param homepageUrl A public URL where users can obtain more information about this Connect
+     *   App.
+     * @param permissions A comma-separated list of the permissions you will request from the users
+     *   of this ConnectApp. Can include: `get-all` and `post-all`.
      */
     suspend fun updateConnectApps(
         clientConfig: ClientConfig,
@@ -116,25 +121,29 @@ object ConnectApps {
         friendlyName: String? = null,
         homepageUrl: String? = null,
         permissions: List<ConnectAppEnumPermission>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountConnectApp {
         return updateConnectAppsWithRawResponse(
-            clientConfig,
-            accountSid,
-            sid,
-            authorizeRedirectUrl,
-            companyName,
-            deauthorizeCallbackMethod,
-            deauthorizeCallbackUrl,
-            description,
-            friendlyName,
-            homepageUrl,
-            permissions,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                sid,
+                authorizeRedirectUrl,
+                companyName,
+                deauthorizeCallbackMethod,
+                deauthorizeCallbackUrl,
+                description,
+                friendlyName,
+                homepageUrl,
+                permissions,
+                options,
+            )
+            .data
     }
 
-    /** [updateConnectApps], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateConnectApps], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateConnectAppsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
@@ -147,9 +156,13 @@ object ConnectApps {
         friendlyName: String? = null,
         homepageUrl: String? = null,
         permissions: List<ConnectAppEnumPermission>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountConnectApp> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -174,51 +187,59 @@ object ConnectApps {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/ConnectApps" +
                     "/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
-                body = SdkClient.bodyMap("AuthorizeRedirectUrl" to
-                        SdkClient.omitIfNull(authorizeRedirectUrl),
+                body =
+                    SdkClient.bodyMap(
+                        "AuthorizeRedirectUrl" to SdkClient.omitIfNull(authorizeRedirectUrl),
                         "CompanyName" to SdkClient.omitIfNull(companyName),
                         "DeauthorizeCallbackMethod" to
-                        SdkClient.omitIfNull(deauthorizeCallbackMethod), "DeauthorizeCallbackUrl" to
-                        SdkClient.omitIfNull(deauthorizeCallbackUrl),
+                            SdkClient.omitIfNull(deauthorizeCallbackMethod),
+                        "DeauthorizeCallbackUrl" to SdkClient.omitIfNull(deauthorizeCallbackUrl),
                         "Description" to SdkClient.omitIfNull(description),
                         "FriendlyName" to SdkClient.omitIfNull(friendlyName),
                         "HomepageUrl" to SdkClient.omitIfNull(homepageUrl),
-                        "Permissions" to SdkClient.omitIfNull(permissions)),
+                        "Permissions" to SdkClient.omitIfNull(permissions),
+                    ),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "updateConnectApps",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes a Connect App belonging to an account. Provide the account and Connect App identifiers to specify the
-     * resource to remove.
+     * Deletes a Connect App belonging to an account. Provide the account and Connect App
+     * identifiers to specify the resource to remove.
      *
      * Delete an instance of a connect-app
      *
-     * @param accountSid The SID of the Account that created the ConnectApp resource
-     *   to fetch.
-     * @param sid The Twilio-provided string that uniquely identifies the ConnectApp
-     *   resource to fetch.
+     * @param accountSid The SID of the Account that created the ConnectApp resource to fetch.
+     * @param sid The Twilio-provided string that uniquely identifies the ConnectApp resource to
+     *   fetch.
      */
     suspend fun deleteConnectApps(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteConnectAppsWithRawResponse(clientConfig, accountSid, sid, options).data
     }
 
-    /** [deleteConnectApps], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteConnectApps], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteConnectAppsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -233,21 +254,20 @@ object ConnectApps {
                 config = clientConfig,
                 operationId = "deleteConnectApps",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists Connect Apps belonging to the specified account. Use the page parameters to navigate through the account's
-     * Connect Apps.
+     * Lists Connect Apps belonging to the specified account. Use the page parameters to navigate
+     * through the account's Connect Apps.
      *
      * Retrieve a list of connect-apps belonging to the account used to make the request
      *
-     * @param accountSid The SID of the Account that created the ConnectApp resources
-     *   to read.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the ConnectApp resources to read.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -257,25 +277,44 @@ object ConnectApps {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListConnectAppsResponse {
-        return listConnectAppsWithRawResponse(clientConfig, accountSid, pageSize, page, pageToken, options).data
+        return listConnectAppsWithRawResponse(
+                clientConfig,
+                accountSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
-    /** [listConnectApps], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listConnectApps], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listConnectAppsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListConnectAppsResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -289,27 +328,27 @@ object ConnectApps {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}" +
                     "/ConnectApps.json",
                 config = clientConfig,
-                query = mapOf(
-                    "PageSize" to SdkClient.queryValue(pageSize),
-                    "Page" to SdkClient.queryValue(page),
-                    "PageToken" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "PageSize" to SdkClient.queryValue(pageSize),
+                        "Page" to SdkClient.queryValue(page),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listConnectApps",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists Connect Apps belonging to the specified account. Use the page parameters to navigate through the account's
-     * Connect Apps.
+     * Lists Connect Apps belonging to the specified account. Use the page parameters to navigate
+     * through the account's Connect Apps.
      *
      * Retrieve a list of connect-apps belonging to the account used to make the request
      *
-     * @param accountSid The SID of the Account that created the ConnectApp resources
-     *   to read.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the ConnectApp resources to read.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -319,7 +358,7 @@ object ConnectApps {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountConnectApp> =
         sdkItems(listConnectAppsPages(clientConfig, accountSid, pageSize, page, pageToken, options))
 
@@ -330,30 +369,35 @@ object ConnectApps {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListConnectAppsResponse, ApiV2010AccountConnectApp>> = sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listConnectAppsWithRawResponse(
-                clientConfig,
-                accountSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<ListConnectAppsResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listConnectApps",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.connectApps.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListConnectAppsResponse, ApiV2010AccountConnectApp>> =
+        sdkPages(null as String?) { position ->
+            val response =
+                if (position == null)
+                    listConnectAppsWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<ListConnectAppsResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listConnectApps",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.connectApps.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 }

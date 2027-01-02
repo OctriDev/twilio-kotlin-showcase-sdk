@@ -218,42 +218,44 @@ object CallsSiprec {
         val parameter98Name: String? = null,
         val parameter98Value: String? = null,
         val parameter99Name: String? = null,
-        val parameter99Value: String? = null
+        val parameter99Value: String? = null,
     )
 
     /**
-     * Creates a SIPREC resource associated with a call. Use `Track` to choose which audio tracks to record, and
-     * optionally provide a connector name and status callback settings.
+     * Creates a SIPREC resource associated with a call. Use `Track` to choose which audio tracks to
+     * record, and optionally provide a connector name and status callback settings.
      */
     suspend fun createCallsSiprec(
         clientConfig: ClientConfig,
         request: CreateCallsSiprecRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountCallSiprec =
-        dev.octri.showcase.twilio.methods.calls.CallsSiprecCreateCallsSiprecOperation.createCallsSiprec(
-            clientConfig,
-            request,
-            options,
-        )
+        dev.octri.showcase.twilio.methods.calls.CallsSiprecCreateCallsSiprecOperation
+            .createCallsSiprec(
+                clientConfig,
+                request,
+                options,
+            )
 
     /**
-     * Creates a SIPREC resource associated with a call. Use `Track` to choose which audio tracks to record, and
-     * optionally provide a connector name and status callback settings.
+     * Creates a SIPREC resource associated with a call. Use `Track` to choose which audio tracks to
+     * record, and optionally provide a connector name and status callback settings.
      */
     suspend fun createCallsSiprecWithRawResponse(
         clientConfig: ClientConfig,
         request: CreateCallsSiprecRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountCallSiprec> =
-        dev.octri.showcase.twilio.methods.calls.CallsSiprecCreateCallsSiprecOperation.createCallsSiprecWithRawResponse(
-            clientConfig,
-            request,
-            options,
-        )
+        dev.octri.showcase.twilio.methods.calls.CallsSiprecCreateCallsSiprecOperation
+            .createCallsSiprecWithRawResponse(
+                clientConfig,
+                request,
+                options,
+            )
 
     /**
-     * Stops a SIPREC resource associated with a call. Set `Status` to `stopped`, and identify the resource by its SID
-     * or the name used when it was created.
+     * Stops a SIPREC resource associated with a call. Set `Status` to `stopped`, and identify the
+     * resource by its SID or the name used when it was created.
      */
     suspend fun updateCallsSiprec(
         clientConfig: ClientConfig,
@@ -261,20 +263,21 @@ object CallsSiprec {
         callSid: String,
         sid: String,
         status: SiprecEnumUpdateStatus,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountCallSiprec =
-        dev.octri.showcase.twilio.methods.calls.CallsSiprecUpdateCallsSiprecOperation.updateCallsSiprec(
-            clientConfig,
-            accountSid,
-            callSid,
-            sid,
-            status,
-            options,
-        )
+        dev.octri.showcase.twilio.methods.calls.CallsSiprecUpdateCallsSiprecOperation
+            .updateCallsSiprec(
+                clientConfig,
+                accountSid,
+                callSid,
+                sid,
+                status,
+                options,
+            )
 
     /**
-     * Stops a SIPREC resource associated with a call. Set `Status` to `stopped`, and identify the resource by its SID
-     * or the name used when it was created.
+     * Stops a SIPREC resource associated with a call. Set `Status` to `stopped`, and identify the
+     * resource by its SID or the name used when it was created.
      */
     suspend fun updateCallsSiprecWithRawResponse(
         clientConfig: ClientConfig,
@@ -282,14 +285,15 @@ object CallsSiprec {
         callSid: String,
         sid: String,
         status: SiprecEnumUpdateStatus,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountCallSiprec> =
-        dev.octri.showcase.twilio.methods.calls.CallsSiprecUpdateCallsSiprecOperation.updateCallsSiprecWithRawResponse(
-            clientConfig,
-            accountSid,
-            callSid,
-            sid,
-            status,
-            options,
-        )
+        dev.octri.showcase.twilio.methods.calls.CallsSiprecUpdateCallsSiprecOperation
+            .updateCallsSiprecWithRawResponse(
+                clientConfig,
+                accountSid,
+                callSid,
+                sid,
+                status,
+                options,
+            )
 }

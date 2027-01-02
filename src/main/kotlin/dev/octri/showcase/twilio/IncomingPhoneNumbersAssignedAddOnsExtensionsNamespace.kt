@@ -6,10 +6,12 @@ package dev.octri.showcase.twilio
 import dev.octri.showcase.twilio.models.ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension
 import kotlinx.coroutines.flow.Flow
 
-class IncomingPhoneNumbersAssignedAddOnsExtensionsNamespace(private val clientConfig: ClientConfig) {
+class IncomingPhoneNumbersAssignedAddOnsExtensionsNamespace(
+    private val clientConfig: ClientConfig
+) {
     /**
-     * Retrieves an Extension for an assigned Add-on on an incoming phone number. Use the account, phone number,
-     * assigned Add-on, and Extension SIDs to identify the resource.
+     * Retrieves an Extension for an assigned Add-on on an incoming phone number. Use the account,
+     * phone number, assigned Add-on, and Extension SIDs to identify the resource.
      *
      * Fetch an instance of an Extension for the Assigned Add-on.
      */
@@ -18,21 +20,24 @@ class IncomingPhoneNumbersAssignedAddOnsExtensionsNamespace(private val clientCo
         resourceSid: String,
         assignedAddOnSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension {
-        return dev.octri.showcase.twilio.methods.incomingPhoneNumbers.assignedAddOns.IncomingPhoneNumbersAssignedAddOnsExtensions.fetchIncomingPhoneNumbersAssignedAddOnsExtensions(
-            clientConfig,
-            accountSid,
-            resourceSid,
-            assignedAddOnSid,
-            sid,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.incomingPhoneNumbers.assignedAddOns
+            .IncomingPhoneNumbersAssignedAddOnsExtensions
+            .fetchIncomingPhoneNumbersAssignedAddOnsExtensions(
+                clientConfig,
+                accountSid,
+                resourceSid,
+                assignedAddOnSid,
+                sid,
+                options,
+            )
     }
 
     /**
-     * Lists Extensions for an assigned Add-on on an incoming phone number. Use the account, phone number, and assigned
-     * Add-on SIDs to scope the list, and the paging parameters to select a page of results.
+     * Lists Extensions for an assigned Add-on on an incoming phone number. Use the account, phone
+     * number, and assigned Add-on SIDs to scope the list, and the paging parameters to select a
+     * page of results.
      *
      * Retrieve a list of Extensions for the Assigned Add-on.
      */
@@ -43,23 +48,26 @@ class IncomingPhoneNumbersAssignedAddOnsExtensionsNamespace(private val clientCo
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.incomingPhoneNumbers.assignedAddOns.IncomingPhoneNumbersAssignedAddOnsExtensions.ListIncomingPhoneNumbersAssignedAddOnsExtensionsResponse {
-        return dev.octri.showcase.twilio.methods.incomingPhoneNumbers.assignedAddOns.IncomingPhoneNumbersAssignedAddOnsExtensions.listIncomingPhoneNumbersAssignedAddOnsExtensions(
-            clientConfig,
-            accountSid,
-            resourceSid,
-            assignedAddOnSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.incomingPhoneNumbers.assignedAddOns
+            .IncomingPhoneNumbersAssignedAddOnsExtensions
+            .listIncomingPhoneNumbersAssignedAddOnsExtensions(
+                clientConfig,
+                accountSid,
+                resourceSid,
+                assignedAddOnSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists Extensions for an assigned Add-on on an incoming phone number. Use the account, phone number, and assigned
-     * Add-on SIDs to scope the list, and the paging parameters to select a page of results.
+     * Lists Extensions for an assigned Add-on on an incoming phone number. Use the account, phone
+     * number, and assigned Add-on SIDs to scope the list, and the paging parameters to select a
+     * page of results.
      *
      * Retrieve a list of Extensions for the Assigned Add-on.
      */
@@ -70,23 +78,28 @@ class IncomingPhoneNumbersAssignedAddOnsExtensionsNamespace(private val clientCo
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension> {
-        return dev.octri.showcase.twilio.methods.incomingPhoneNumbers.assignedAddOns.IncomingPhoneNumbersAssignedAddOnsExtensions.listIncomingPhoneNumbersAssignedAddOnsExtensionsPaginated(
-            clientConfig,
-            accountSid,
-            resourceSid,
-            assignedAddOnSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension
+    > {
+        return dev.octri.showcase.twilio.methods.incomingPhoneNumbers.assignedAddOns
+            .IncomingPhoneNumbersAssignedAddOnsExtensions
+            .listIncomingPhoneNumbersAssignedAddOnsExtensionsPaginated(
+                clientConfig,
+                accountSid,
+                resourceSid,
+                assignedAddOnSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists Extensions for an assigned Add-on on an incoming phone number. Use the account, phone number, and assigned
-     * Add-on SIDs to scope the list, and the paging parameters to select a page of results.
+     * Lists Extensions for an assigned Add-on on an incoming phone number. Use the account, phone
+     * number, and assigned Add-on SIDs to scope the list, and the paging parameters to select a
+     * page of results.
      *
      * Retrieve a list of Extensions for the Assigned Add-on.
      */
@@ -97,31 +110,41 @@ class IncomingPhoneNumbersAssignedAddOnsExtensionsNamespace(private val clientCo
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.incomingPhoneNumbers.assignedAddOns.IncomingPhoneNumbersAssignedAddOnsExtensions.ListIncomingPhoneNumbersAssignedAddOnsExtensionsResponse, ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension>> {
-        return dev.octri.showcase.twilio.methods.incomingPhoneNumbers.assignedAddOns.IncomingPhoneNumbersAssignedAddOnsExtensions.listIncomingPhoneNumbersAssignedAddOnsExtensionsPages(
-            clientConfig,
-            accountSid,
-            resourceSid,
-            assignedAddOnSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.incomingPhoneNumbers.assignedAddOns.IncomingPhoneNumbersAssignedAddOnsExtensions.ListIncomingPhoneNumbersAssignedAddOnsExtensionsResponse,
+            ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension,
+        >
+    > {
+        return dev.octri.showcase.twilio.methods.incomingPhoneNumbers.assignedAddOns
+            .IncomingPhoneNumbersAssignedAddOnsExtensions
+            .listIncomingPhoneNumbersAssignedAddOnsExtensionsPages(
+                clientConfig,
+                accountSid,
+                resourceSid,
+                assignedAddOnSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [IncomingPhoneNumbersAssignedAddOnsExtensionsNamespace], returning the [SdkResponse] envelope
-     * around each result.
+     * The operations of [IncomingPhoneNumbersAssignedAddOnsExtensionsNamespace], returning the
+     * [SdkResponse] envelope around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves an Extension for an assigned Add-on on an incoming phone number. Use the account, phone number,
-         * assigned Add-on, and Extension SIDs to identify the resource.
+         * Retrieves an Extension for an assigned Add-on on an incoming phone number. Use the
+         * account, phone number, assigned Add-on, and Extension SIDs to identify the resource.
          *
          * Fetch an instance of an Extension for the Assigned Add-on.
          */
@@ -130,21 +153,26 @@ class IncomingPhoneNumbersAssignedAddOnsExtensionsNamespace(private val clientCo
             resourceSid: String,
             assignedAddOnSid: String,
             sid: String,
-            options: RequestOptions? = null
-        ): SdkResponse<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension> {
-            return dev.octri.showcase.twilio.methods.incomingPhoneNumbers.assignedAddOns.IncomingPhoneNumbersAssignedAddOnsExtensions.fetchIncomingPhoneNumbersAssignedAddOnsExtensionsWithRawResponse(
-                clientConfig,
-                accountSid,
-                resourceSid,
-                assignedAddOnSid,
-                sid,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension
+        > {
+            return dev.octri.showcase.twilio.methods.incomingPhoneNumbers.assignedAddOns
+                .IncomingPhoneNumbersAssignedAddOnsExtensions
+                .fetchIncomingPhoneNumbersAssignedAddOnsExtensionsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    resourceSid,
+                    assignedAddOnSid,
+                    sid,
+                    options,
+                )
         }
 
         /**
-         * Lists Extensions for an assigned Add-on on an incoming phone number. Use the account, phone number, and
-         * assigned Add-on SIDs to scope the list, and the paging parameters to select a page of results.
+         * Lists Extensions for an assigned Add-on on an incoming phone number. Use the account,
+         * phone number, and assigned Add-on SIDs to scope the list, and the paging parameters to
+         * select a page of results.
          *
          * Retrieve a list of Extensions for the Assigned Add-on.
          */
@@ -155,19 +183,22 @@ class IncomingPhoneNumbersAssignedAddOnsExtensionsNamespace(private val clientCo
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.incomingPhoneNumbers.assignedAddOns.IncomingPhoneNumbersAssignedAddOnsExtensions.ListIncomingPhoneNumbersAssignedAddOnsExtensionsResponse> {
-            return dev.octri.showcase.twilio.methods.incomingPhoneNumbers.assignedAddOns.IncomingPhoneNumbersAssignedAddOnsExtensions.listIncomingPhoneNumbersAssignedAddOnsExtensionsWithRawResponse(
-                clientConfig,
-                accountSid,
-                resourceSid,
-                assignedAddOnSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.incomingPhoneNumbers.assignedAddOns.IncomingPhoneNumbersAssignedAddOnsExtensions.ListIncomingPhoneNumbersAssignedAddOnsExtensionsResponse
+        > {
+            return dev.octri.showcase.twilio.methods.incomingPhoneNumbers.assignedAddOns
+                .IncomingPhoneNumbersAssignedAddOnsExtensions
+                .listIncomingPhoneNumbersAssignedAddOnsExtensionsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    resourceSid,
+                    assignedAddOnSid,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
-
     }
 }

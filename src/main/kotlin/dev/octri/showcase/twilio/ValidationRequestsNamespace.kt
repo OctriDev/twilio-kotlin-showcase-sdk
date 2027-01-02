@@ -8,9 +8,10 @@ import dev.octri.showcase.twilio.models.CreateValidationRequestsStatusCallbackMe
 
 class ValidationRequestsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a caller ID validation request for an account by initiating a verification call to a phone number. Supply
-     * `PhoneNumber` in E.164 format; you can also configure the call delay, extension, friendly name, and status
-     * callback. The response includes the validation code that someone must enter when the number is called.
+     * Creates a caller ID validation request for an account by initiating a verification call to a
+     * phone number. Supply `PhoneNumber` in E.164 format; you can also configure the call delay,
+     * extension, friendly name, and status callback. The response includes the validation code that
+     * someone must enter when the number is called.
      */
     suspend fun create(
         accountSid: String,
@@ -20,7 +21,7 @@ class ValidationRequestsNamespace(private val clientConfig: ClientConfig) {
         extension: String? = null,
         statusCallback: String? = null,
         statusCallbackMethod: CreateValidationRequestsStatusCallbackMethodEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountValidationRequest {
         return dev.octri.showcase.twilio.methods.ValidationRequests.createValidationRequests(
             clientConfig,
@@ -31,19 +32,26 @@ class ValidationRequestsNamespace(private val clientConfig: ClientConfig) {
             extension,
             statusCallback,
             statusCallbackMethod,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ValidationRequestsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ValidationRequestsNamespace], returning the [SdkResponse] envelope around
+     * each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a caller ID validation request for an account by initiating a verification call to a phone number.
-         * Supply `PhoneNumber` in E.164 format; you can also configure the call delay, extension, friendly name, and
-         * status callback. The response includes the validation code that someone must enter when the number is called.
+         * Creates a caller ID validation request for an account by initiating a verification call
+         * to a phone number. Supply `PhoneNumber` in E.164 format; you can also configure the call
+         * delay, extension, friendly name, and status callback. The response includes the
+         * validation code that someone must enter when the number is called.
          */
         suspend fun create(
             accountSid: String,
@@ -53,20 +61,20 @@ class ValidationRequestsNamespace(private val clientConfig: ClientConfig) {
             extension: String? = null,
             statusCallback: String? = null,
             statusCallbackMethod: CreateValidationRequestsStatusCallbackMethodEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountValidationRequest> {
-            return dev.octri.showcase.twilio.methods.ValidationRequests.createValidationRequestsWithRawResponse(
-                clientConfig,
-                accountSid,
-                phoneNumber,
-                friendlyName,
-                callDelay,
-                extension,
-                statusCallback,
-                statusCallbackMethod,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.ValidationRequests
+                .createValidationRequestsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    phoneNumber,
+                    friendlyName,
+                    callDelay,
+                    extension,
+                    statusCallback,
+                    statusCallbackMethod,
+                    options,
+                )
         }
-
     }
 }

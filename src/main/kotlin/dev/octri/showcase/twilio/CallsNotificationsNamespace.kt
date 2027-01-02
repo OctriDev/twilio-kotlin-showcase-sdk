@@ -10,27 +10,28 @@ import kotlinx.coroutines.flow.Flow
 
 class CallsNotificationsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves a notification associated with a specific call. Use the account, call, and notification SIDs to
-     * identify the resource and inspect its error details, request, and response information.
+     * Retrieves a notification associated with a specific call. Use the account, call, and
+     * notification SIDs to identify the resource and inspect its error details, request, and
+     * response information.
      */
     suspend fun fetch(
         accountSid: String,
         callSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountCallCallNotificationInstance {
         return dev.octri.showcase.twilio.methods.calls.CallsNotifications.fetchCallsNotifications(
             clientConfig,
             accountSid,
             callSid,
             sid,
-            options
+            options,
         )
     }
 
     /**
-     * Lists notifications associated with a specific call. Filter by log level or message date, and use the page
-     * parameters to navigate the results.
+     * Lists notifications associated with a specific call. Filter by log level or message date, and
+     * use the page parameters to navigate the results.
      */
     suspend fun list(
         accountSid: String,
@@ -42,7 +43,7 @@ class CallsNotificationsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.calls.CallsNotifications.ListCallsNotificationsResponse {
         return dev.octri.showcase.twilio.methods.calls.CallsNotifications.listCallsNotifications(
             clientConfig,
@@ -55,13 +56,13 @@ class CallsNotificationsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists notifications associated with a specific call. Filter by log level or message date, and use the page
-     * parameters to navigate the results.
+     * Lists notifications associated with a specific call. Filter by log level or message date, and
+     * use the page parameters to navigate the results.
      */
     fun listPaginated(
         accountSid: String,
@@ -73,26 +74,27 @@ class CallsNotificationsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountCallCallNotification> {
-        return dev.octri.showcase.twilio.methods.calls.CallsNotifications.listCallsNotificationsPaginated(
-            clientConfig,
-            accountSid,
-            callSid,
-            log,
-            messageDate,
-            messageDate2,
-            messageDate3,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.calls.CallsNotifications
+            .listCallsNotificationsPaginated(
+                clientConfig,
+                accountSid,
+                callSid,
+                log,
+                messageDate,
+                messageDate2,
+                messageDate3,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists notifications associated with a specific call. Filter by log level or message date, and use the page
-     * parameters to navigate the results.
+     * Lists notifications associated with a specific call. Filter by log level or message date, and
+     * use the page parameters to navigate the results.
      */
     fun listPages(
         accountSid: String,
@@ -104,50 +106,64 @@ class CallsNotificationsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.calls.CallsNotifications.ListCallsNotificationsResponse, ApiV2010AccountCallCallNotification>> {
-        return dev.octri.showcase.twilio.methods.calls.CallsNotifications.listCallsNotificationsPages(
-            clientConfig,
-            accountSid,
-            callSid,
-            log,
-            messageDate,
-            messageDate2,
-            messageDate3,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.calls.CallsNotifications.ListCallsNotificationsResponse,
+            ApiV2010AccountCallCallNotification,
+        >
+    > {
+        return dev.octri.showcase.twilio.methods.calls.CallsNotifications
+            .listCallsNotificationsPages(
+                clientConfig,
+                accountSid,
+                callSid,
+                log,
+                messageDate,
+                messageDate2,
+                messageDate3,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [CallsNotificationsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [CallsNotificationsNamespace], returning the [SdkResponse] envelope around
+     * each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves a notification associated with a specific call. Use the account, call, and notification SIDs to
-         * identify the resource and inspect its error details, request, and response information.
+         * Retrieves a notification associated with a specific call. Use the account, call, and
+         * notification SIDs to identify the resource and inspect its error details, request, and
+         * response information.
          */
         suspend fun fetch(
             accountSid: String,
             callSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountCallCallNotificationInstance> {
-            return dev.octri.showcase.twilio.methods.calls.CallsNotifications.fetchCallsNotificationsWithRawResponse(
-                clientConfig,
-                accountSid,
-                callSid,
-                sid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.calls.CallsNotifications
+                .fetchCallsNotificationsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    callSid,
+                    sid,
+                    options,
+                )
         }
 
         /**
-         * Lists notifications associated with a specific call. Filter by log level or message date, and use the page
-         * parameters to navigate the results.
+         * Lists notifications associated with a specific call. Filter by log level or message date,
+         * and use the page parameters to navigate the results.
          */
         suspend fun list(
             accountSid: String,
@@ -159,22 +175,24 @@ class CallsNotificationsNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.calls.CallsNotifications.ListCallsNotificationsResponse> {
-            return dev.octri.showcase.twilio.methods.calls.CallsNotifications.listCallsNotificationsWithRawResponse(
-                clientConfig,
-                accountSid,
-                callSid,
-                log,
-                messageDate,
-                messageDate2,
-                messageDate3,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.calls.CallsNotifications.ListCallsNotificationsResponse
+        > {
+            return dev.octri.showcase.twilio.methods.calls.CallsNotifications
+                .listCallsNotificationsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    callSid,
+                    log,
+                    messageDate,
+                    messageDate2,
+                    messageDate3,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
-
     }
 }

@@ -7,14 +7,16 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * The HTTP method Twilio will use when requesting the above `Url`. Either `GET` or `POST`. Default is `POST`.
+ * The HTTP method Twilio will use when requesting the above `Url`. Either `GET` or `POST`. Default
+ * is `POST`.
  */
-class CreateCallUserDefinedMessageSubscriptionMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateCallUserDefinedMessageSubscriptionMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateCallUserDefinedMessageSubscriptionMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -23,6 +25,7 @@ class CreateCallUserDefinedMessageSubscriptionMethodEnum private constructor(
         @JvmField val POST = CreateCallUserDefinedMessageSubscriptionMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateCallUserDefinedMessageSubscriptionMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateCallUserDefinedMessageSubscriptionMethodEnum(value)
     }
 }

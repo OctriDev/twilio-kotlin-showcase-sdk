@@ -7,15 +7,16 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * The HTTP method we should use when calling the `amd_status_callback` URL. Can be: `GET` or `POST` and the default is
- * `POST`.
+ * The HTTP method we should use when calling the `amd_status_callback` URL. Can be: `GET` or `POST`
+ * and the default is `POST`.
  */
-class CreateConferencesParticipantsAmdStatusCallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateConferencesParticipantsAmdStatusCallbackMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateConferencesParticipantsAmdStatusCallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -24,42 +25,52 @@ class CreateConferencesParticipantsAmdStatusCallbackMethodEnum private construct
         @JvmField val POST = CreateConferencesParticipantsAmdStatusCallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateConferencesParticipantsAmdStatusCallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateConferencesParticipantsAmdStatusCallbackMethodEnum(value)
     }
 }
 
 /**
- * The HTTP method we should use to call `conference_recording_status_callback`. Can be: `GET` or `POST` and defaults to
- * `POST`.
+ * The HTTP method we should use to call `conference_recording_status_callback`. Can be: `GET` or
+ * `POST` and defaults to `POST`.
  */
-class CreateConferencesParticipantsConferenceRecordingStatusCallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateConferencesParticipantsConferenceRecordingStatusCallbackMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateConferencesParticipantsConferenceRecordingStatusCallbackMethodEnum && value == other.value
+        other is CreateConferencesParticipantsConferenceRecordingStatusCallbackMethodEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val GET = CreateConferencesParticipantsConferenceRecordingStatusCallbackMethodEnum("GET")
-        @JvmField val POST = CreateConferencesParticipantsConferenceRecordingStatusCallbackMethodEnum("POST")
+        @JvmField
+        val GET = CreateConferencesParticipantsConferenceRecordingStatusCallbackMethodEnum("GET")
+        @JvmField
+        val POST = CreateConferencesParticipantsConferenceRecordingStatusCallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateConferencesParticipantsConferenceRecordingStatusCallbackMethodEnum(value)
+        fun fromValue(value: String) =
+            CreateConferencesParticipantsConferenceRecordingStatusCallbackMethodEnum(value)
     }
 }
 
 /**
- * The HTTP method we should use to call `conference_status_callback`. Can be: `GET` or `POST` and defaults to `POST`.
+ * The HTTP method we should use to call `conference_status_callback`. Can be: `GET` or `POST` and
+ * defaults to `POST`.
  */
-class CreateConferencesParticipantsConferenceStatusCallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateConferencesParticipantsConferenceStatusCallbackMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateConferencesParticipantsConferenceStatusCallbackMethodEnum && value == other.value
+        other is CreateConferencesParticipantsConferenceStatusCallbackMethodEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -68,20 +79,24 @@ class CreateConferencesParticipantsConferenceStatusCallbackMethodEnum private co
         @JvmField val POST = CreateConferencesParticipantsConferenceStatusCallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateConferencesParticipantsConferenceStatusCallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateConferencesParticipantsConferenceStatusCallbackMethodEnum(value)
     }
 }
 
 /**
- * The HTTP method we should use when we call `recording_status_callback`. Can be: `GET` or `POST` and defaults to
- * `POST`.
+ * The HTTP method we should use when we call `recording_status_callback`. Can be: `GET` or `POST`
+ * and defaults to `POST`.
  */
-class CreateConferencesParticipantsRecordingStatusCallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateConferencesParticipantsRecordingStatusCallbackMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateConferencesParticipantsRecordingStatusCallbackMethodEnum && value == other.value
+        other is CreateConferencesParticipantsRecordingStatusCallbackMethodEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -90,19 +105,23 @@ class CreateConferencesParticipantsRecordingStatusCallbackMethodEnum private con
         @JvmField val POST = CreateConferencesParticipantsRecordingStatusCallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateConferencesParticipantsRecordingStatusCallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateConferencesParticipantsRecordingStatusCallbackMethodEnum(value)
     }
 }
 
 /**
- * The HTTP method we should use to call `status_callback`. Can be: `GET` and `POST` and defaults to `POST`.
+ * The HTTP method we should use to call `status_callback`. Can be: `GET` and `POST` and defaults to
+ * `POST`.
  */
-class CreateConferencesParticipantsStatusCallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateConferencesParticipantsStatusCallbackMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateConferencesParticipantsStatusCallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -111,20 +130,22 @@ class CreateConferencesParticipantsStatusCallbackMethodEnum private constructor(
         @JvmField val POST = CreateConferencesParticipantsStatusCallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateConferencesParticipantsStatusCallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateConferencesParticipantsStatusCallbackMethodEnum(value)
     }
 }
 
 /**
- * The HTTP method we should use to call `wait_url`. Can be `GET` or `POST` and the default is `POST`. When using a
- * static audio file, this should be `GET` so that we can cache the file.
+ * The HTTP method we should use to call `wait_url`. Can be `GET` or `POST` and the default is
+ * `POST`. When using a static audio file, this should be `GET` so that we can cache the file.
  */
-class CreateConferencesParticipantsWaitMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateConferencesParticipantsWaitMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateConferencesParticipantsWaitMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -133,19 +154,22 @@ class CreateConferencesParticipantsWaitMethodEnum private constructor(
         @JvmField val POST = CreateConferencesParticipantsWaitMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateConferencesParticipantsWaitMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateConferencesParticipantsWaitMethodEnum(value)
     }
 }
 
 /**
- * The HTTP method we should use to call `announce_url`. Can be: `GET` or `POST` and defaults to `POST`.
+ * The HTTP method we should use to call `announce_url`. Can be: `GET` or `POST` and defaults to
+ * `POST`.
  */
-class UpdateConferencesParticipantsAnnounceMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateConferencesParticipantsAnnounceMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateConferencesParticipantsAnnounceMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -154,19 +178,22 @@ class UpdateConferencesParticipantsAnnounceMethodEnum private constructor(
         @JvmField val POST = UpdateConferencesParticipantsAnnounceMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateConferencesParticipantsAnnounceMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateConferencesParticipantsAnnounceMethodEnum(value)
     }
 }
 
 /**
- * The HTTP method we should use to call `hold_url`. Can be: `GET` or `POST` and the default is `GET`.
+ * The HTTP method we should use to call `hold_url`. Can be: `GET` or `POST` and the default is
+ * `GET`.
  */
-class UpdateConferencesParticipantsHoldMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateConferencesParticipantsHoldMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateConferencesParticipantsHoldMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -175,20 +202,22 @@ class UpdateConferencesParticipantsHoldMethodEnum private constructor(
         @JvmField val POST = UpdateConferencesParticipantsHoldMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateConferencesParticipantsHoldMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateConferencesParticipantsHoldMethodEnum(value)
     }
 }
 
 /**
- * The HTTP method we should use to call `wait_url`. Can be `GET` or `POST` and the default is `POST`. When using a
- * static audio file, this should be `GET` so that we can cache the file.
+ * The HTTP method we should use to call `wait_url`. Can be `GET` or `POST` and the default is
+ * `POST`. When using a static audio file, this should be `GET` so that we can cache the file.
  */
-class UpdateConferencesParticipantsWaitMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateConferencesParticipantsWaitMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateConferencesParticipantsWaitMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -197,6 +226,7 @@ class UpdateConferencesParticipantsWaitMethodEnum private constructor(
         @JvmField val POST = UpdateConferencesParticipantsWaitMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateConferencesParticipantsWaitMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateConferencesParticipantsWaitMethodEnum(value)
     }
 }

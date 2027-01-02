@@ -7,13 +7,15 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * The HTTP method we should use to call `callback_url`. Can be: `GET` or `POST` and the default is `POST`.
+ * The HTTP method we should use to call `callback_url`. Can be: `GET` or `POST` and the default is
+ * `POST`.
  */
-class CreateUsageTriggersCallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateUsageTriggersCallbackMethodEnum && value == other.value
+class CreateUsageTriggersCallbackMethodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateUsageTriggersCallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -22,18 +24,21 @@ class CreateUsageTriggersCallbackMethodEnum private constructor(
         @JvmField val POST = CreateUsageTriggersCallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateUsageTriggersCallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateUsageTriggersCallbackMethodEnum(value)
     }
 }
 
 /**
- * The HTTP method we should use to call `callback_url`. Can be: `GET` or `POST` and the default is `POST`.
+ * The HTTP method we should use to call `callback_url`. Can be: `GET` or `POST` and the default is
+ * `POST`.
  */
-class UpdateUsageTriggersCallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateUsageTriggersCallbackMethodEnum && value == other.value
+class UpdateUsageTriggersCallbackMethodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateUsageTriggersCallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -42,6 +47,7 @@ class UpdateUsageTriggersCallbackMethodEnum private constructor(
         @JvmField val POST = UpdateUsageTriggersCallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateUsageTriggersCallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateUsageTriggersCallbackMethodEnum(value)
     }
 }

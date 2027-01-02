@@ -8,13 +8,15 @@ import kotlinx.coroutines.flow.Flow
 
 class AddressesNamespace(private val clientConfig: ClientConfig) {
     val dependentPhoneNumbers: AddressesDependentPhoneNumbersNamespace
+
     init {
         dependentPhoneNumbers = AddressesDependentPhoneNumbersNamespace(clientConfig)
     }
+
     /**
-     * Creates an address resource for a specific account. Provide `CustomerName`, `Street`, `City`, `Region`,
-     * `PostalCode`, and `IsoCountry`; `AutoCorrectAddress` defaults to true when omitted. A 201 response returns the
-     * created address.
+     * Creates an address resource for a specific account. Provide `CustomerName`, `Street`, `City`,
+     * `Region`, `PostalCode`, and `IsoCountry`; `AutoCorrectAddress` defaults to true when omitted.
+     * A 201 response returns the created address.
      */
     suspend fun create(
         accountSid: String,
@@ -28,7 +30,7 @@ class AddressesNamespace(private val clientConfig: ClientConfig) {
         emergencyEnabled: Boolean? = null,
         autoCorrectAddress: Boolean? = null,
         streetSecondary: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountAddress {
         return dev.octri.showcase.twilio.methods.Addresses.createAddresses(
             clientConfig,
@@ -43,13 +45,14 @@ class AddressesNamespace(private val clientConfig: ClientConfig) {
             emergencyEnabled,
             autoCorrectAddress,
             streetSecondary,
-            options
+            options,
         )
     }
 
     /**
-     * Lists address resources associated with a specific account. Filter the results by customer name, friendly name,
-     * emergency-calling status, or ISO country code, and use the pagination parameters to navigate the results.
+     * Lists address resources associated with a specific account. Filter the results by customer
+     * name, friendly name, emergency-calling status, or ISO country code, and use the pagination
+     * parameters to navigate the results.
      */
     suspend fun list(
         accountSid: String,
@@ -60,7 +63,7 @@ class AddressesNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.Addresses.ListAddressesResponse {
         return dev.octri.showcase.twilio.methods.Addresses.listAddresses(
             clientConfig,
@@ -72,13 +75,14 @@ class AddressesNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists address resources associated with a specific account. Filter the results by customer name, friendly name,
-     * emergency-calling status, or ISO country code, and use the pagination parameters to navigate the results.
+     * Lists address resources associated with a specific account. Filter the results by customer
+     * name, friendly name, emergency-calling status, or ISO country code, and use the pagination
+     * parameters to navigate the results.
      */
     fun listPaginated(
         accountSid: String,
@@ -89,7 +93,7 @@ class AddressesNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountAddress> {
         return dev.octri.showcase.twilio.methods.Addresses.listAddressesPaginated(
             clientConfig,
@@ -101,13 +105,14 @@ class AddressesNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists address resources associated with a specific account. Filter the results by customer name, friendly name,
-     * emergency-calling status, or ISO country code, and use the pagination parameters to navigate the results.
+     * Lists address resources associated with a specific account. Filter the results by customer
+     * name, friendly name, emergency-calling status, or ISO country code, and use the pagination
+     * parameters to navigate the results.
      */
     fun listPages(
         accountSid: String,
@@ -118,8 +123,13 @@ class AddressesNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.Addresses.ListAddressesResponse, ApiV2010AccountAddress>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.Addresses.ListAddressesResponse,
+            ApiV2010AccountAddress,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.Addresses.listAddressesPages(
             clientConfig,
             accountSid,
@@ -130,29 +140,43 @@ class AddressesNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a specific address resource associated with an account. Supply the account SID and address SID to
-     * identify the address to remove.
+     * Deletes a specific address resource associated with an account. Supply the account SID and
+     * address SID to identify the address to remove.
      */
     suspend fun delete(accountSid: String, sid: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.twilio.methods.Addresses.deleteAddresses(clientConfig, accountSid, sid, options)
+        return dev.octri.showcase.twilio.methods.Addresses.deleteAddresses(
+            clientConfig,
+            accountSid,
+            sid,
+            options,
+        )
     }
 
     /**
-     * Retrieves a specific address resource associated with an account. Supply the account SID and address SID to
-     * identify the resource.
+     * Retrieves a specific address resource associated with an account. Supply the account SID and
+     * address SID to identify the resource.
      */
-    suspend fun fetch(accountSid: String, sid: String, options: RequestOptions? = null): ApiV2010AccountAddress {
-        return dev.octri.showcase.twilio.methods.Addresses.fetchAddresses(clientConfig, accountSid, sid, options)
+    suspend fun fetch(
+        accountSid: String,
+        sid: String,
+        options: RequestOptions? = null,
+    ): ApiV2010AccountAddress {
+        return dev.octri.showcase.twilio.methods.Addresses.fetchAddresses(
+            clientConfig,
+            accountSid,
+            sid,
+            options,
+        )
     }
 
     /**
-     * Updates properties of a specific address resource. Submit only the address fields you want to change;
-     * `AutoCorrectAddress` defaults to true when omitted.
+     * Updates properties of a specific address resource. Submit only the address fields you want to
+     * change; `AutoCorrectAddress` defaults to true when omitted.
      */
     suspend fun update(
         accountSid: String,
@@ -166,7 +190,7 @@ class AddressesNamespace(private val clientConfig: ClientConfig) {
         emergencyEnabled: Boolean? = null,
         autoCorrectAddress: Boolean? = null,
         streetSecondary: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountAddress {
         return dev.octri.showcase.twilio.methods.Addresses.updateAddresses(
             clientConfig,
@@ -181,19 +205,25 @@ class AddressesNamespace(private val clientConfig: ClientConfig) {
             emergencyEnabled,
             autoCorrectAddress,
             streetSecondary,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [AddressesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [AddressesNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates an address resource for a specific account. Provide `CustomerName`, `Street`, `City`, `Region`,
-         * `PostalCode`, and `IsoCountry`; `AutoCorrectAddress` defaults to true when omitted. A 201 response returns
-         * the created address.
+         * Creates an address resource for a specific account. Provide `CustomerName`, `Street`,
+         * `City`, `Region`, `PostalCode`, and `IsoCountry`; `AutoCorrectAddress` defaults to true
+         * when omitted. A 201 response returns the created address.
          */
         suspend fun create(
             accountSid: String,
@@ -207,7 +237,7 @@ class AddressesNamespace(private val clientConfig: ClientConfig) {
             emergencyEnabled: Boolean? = null,
             autoCorrectAddress: Boolean? = null,
             streetSecondary: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountAddress> {
             return dev.octri.showcase.twilio.methods.Addresses.createAddressesWithRawResponse(
                 clientConfig,
@@ -222,14 +252,14 @@ class AddressesNamespace(private val clientConfig: ClientConfig) {
                 emergencyEnabled,
                 autoCorrectAddress,
                 streetSecondary,
-                options
+                options,
             )
         }
 
         /**
-         * Lists address resources associated with a specific account. Filter the results by customer name, friendly
-         * name, emergency-calling status, or ISO country code, and use the pagination parameters to navigate the
-         * results.
+         * Lists address resources associated with a specific account. Filter the results by
+         * customer name, friendly name, emergency-calling status, or ISO country code, and use the
+         * pagination parameters to navigate the results.
          */
         suspend fun list(
             accountSid: String,
@@ -240,7 +270,7 @@ class AddressesNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.twilio.methods.Addresses.ListAddressesResponse> {
             return dev.octri.showcase.twilio.methods.Addresses.listAddressesWithRawResponse(
                 clientConfig,
@@ -252,43 +282,47 @@ class AddressesNamespace(private val clientConfig: ClientConfig) {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a specific address resource associated with an account. Supply the account SID and address SID to
-         * identify the address to remove.
+         * Deletes a specific address resource associated with an account. Supply the account SID
+         * and address SID to identify the address to remove.
          */
-        suspend fun delete(accountSid: String, sid: String, options: RequestOptions? = null): SdkResponse<Unit> {
+        suspend fun delete(
+            accountSid: String,
+            sid: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
             return dev.octri.showcase.twilio.methods.Addresses.deleteAddressesWithRawResponse(
                 clientConfig,
                 accountSid,
                 sid,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a specific address resource associated with an account. Supply the account SID and address SID to
-         * identify the resource.
+         * Retrieves a specific address resource associated with an account. Supply the account SID
+         * and address SID to identify the resource.
          */
         suspend fun fetch(
             accountSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountAddress> {
             return dev.octri.showcase.twilio.methods.Addresses.fetchAddressesWithRawResponse(
                 clientConfig,
                 accountSid,
                 sid,
-                options
+                options,
             )
         }
 
         /**
-         * Updates properties of a specific address resource. Submit only the address fields you want to change;
-         * `AutoCorrectAddress` defaults to true when omitted.
+         * Updates properties of a specific address resource. Submit only the address fields you
+         * want to change; `AutoCorrectAddress` defaults to true when omitted.
          */
         suspend fun update(
             accountSid: String,
@@ -302,7 +336,7 @@ class AddressesNamespace(private val clientConfig: ClientConfig) {
             emergencyEnabled: Boolean? = null,
             autoCorrectAddress: Boolean? = null,
             streetSecondary: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountAddress> {
             return dev.octri.showcase.twilio.methods.Addresses.updateAddressesWithRawResponse(
                 clientConfig,
@@ -317,9 +351,8 @@ class AddressesNamespace(private val clientConfig: ClientConfig) {
                 emergencyEnabled,
                 autoCorrectAddress,
                 streetSecondary,
-                options
+                options,
             )
         }
-
     }
 }

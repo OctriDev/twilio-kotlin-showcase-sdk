@@ -9,24 +9,29 @@ import kotlinx.coroutines.flow.Flow
 
 class MessagesMediaNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Deletes a specific media resource associated with a message. Supply the account SID, message SID, and media SID
-     * for the resource you want to remove.
+     * Deletes a specific media resource associated with a message. Supply the account SID, message
+     * SID, and media SID for the resource you want to remove.
      *
      * Delete the Media resource.
      */
-    suspend fun delete(accountSid: String, messageSid: String, sid: String, options: RequestOptions? = null): Unit {
+    suspend fun delete(
+        accountSid: String,
+        messageSid: String,
+        sid: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.twilio.methods.messages.MessagesMedia.deleteMessagesMedia(
             clientConfig,
             accountSid,
             messageSid,
             sid,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a specific media resource associated with a message. Supply the account SID, message SID, and media SID
-     * to identify the resource.
+     * Retrieves a specific media resource associated with a message. Supply the account SID,
+     * message SID, and media SID to identify the resource.
      *
      * Fetch a single Media resource associated with a specific Message resource
      */
@@ -34,20 +39,20 @@ class MessagesMediaNamespace(private val clientConfig: ClientConfig) {
         accountSid: String,
         messageSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountMessageMedia {
         return dev.octri.showcase.twilio.methods.messages.MessagesMedia.fetchMessagesMedia(
             clientConfig,
             accountSid,
             messageSid,
             sid,
-            options
+            options,
         )
     }
 
     /**
-     * Lists media resources associated with a specific message. Filter the results by creation date and use the page
-     * parameters to navigate the list.
+     * Lists media resources associated with a specific message. Filter the results by creation date
+     * and use the page parameters to navigate the list.
      *
      * Read a list of Media resources associated with a specific Message resource
      */
@@ -60,7 +65,7 @@ class MessagesMediaNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.messages.MessagesMedia.ListMessagesMediaResponse {
         return dev.octri.showcase.twilio.methods.messages.MessagesMedia.listMessagesMedia(
             clientConfig,
@@ -72,13 +77,13 @@ class MessagesMediaNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists media resources associated with a specific message. Filter the results by creation date and use the page
-     * parameters to navigate the list.
+     * Lists media resources associated with a specific message. Filter the results by creation date
+     * and use the page parameters to navigate the list.
      *
      * Read a list of Media resources associated with a specific Message resource
      */
@@ -91,7 +96,7 @@ class MessagesMediaNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountMessageMedia> {
         return dev.octri.showcase.twilio.methods.messages.MessagesMedia.listMessagesMediaPaginated(
             clientConfig,
@@ -103,13 +108,13 @@ class MessagesMediaNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists media resources associated with a specific message. Filter the results by creation date and use the page
-     * parameters to navigate the list.
+     * Lists media resources associated with a specific message. Filter the results by creation date
+     * and use the page parameters to navigate the list.
      *
      * Read a list of Media resources associated with a specific Message resource
      */
@@ -122,8 +127,13 @@ class MessagesMediaNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.messages.MessagesMedia.ListMessagesMediaResponse, ApiV2010AccountMessageMedia>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.messages.MessagesMedia.ListMessagesMediaResponse,
+            ApiV2010AccountMessageMedia,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.messages.MessagesMedia.listMessagesMediaPages(
             clientConfig,
             accountSid,
@@ -134,18 +144,24 @@ class MessagesMediaNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [MessagesMediaNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [MessagesMediaNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Deletes a specific media resource associated with a message. Supply the account SID, message SID, and media
-         * SID for the resource you want to remove.
+         * Deletes a specific media resource associated with a message. Supply the account SID,
+         * message SID, and media SID for the resource you want to remove.
          *
          * Delete the Media resource.
          */
@@ -153,20 +169,21 @@ class MessagesMediaNamespace(private val clientConfig: ClientConfig) {
             accountSid: String,
             messageSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.twilio.methods.messages.MessagesMedia.deleteMessagesMediaWithRawResponse(
-                clientConfig,
-                accountSid,
-                messageSid,
-                sid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.messages.MessagesMedia
+                .deleteMessagesMediaWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    messageSid,
+                    sid,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a specific media resource associated with a message. Supply the account SID, message SID, and media
-         * SID to identify the resource.
+         * Retrieves a specific media resource associated with a message. Supply the account SID,
+         * message SID, and media SID to identify the resource.
          *
          * Fetch a single Media resource associated with a specific Message resource
          */
@@ -174,20 +191,21 @@ class MessagesMediaNamespace(private val clientConfig: ClientConfig) {
             accountSid: String,
             messageSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountMessageMedia> {
-            return dev.octri.showcase.twilio.methods.messages.MessagesMedia.fetchMessagesMediaWithRawResponse(
-                clientConfig,
-                accountSid,
-                messageSid,
-                sid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.messages.MessagesMedia
+                .fetchMessagesMediaWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    messageSid,
+                    sid,
+                    options,
+                )
         }
 
         /**
-         * Lists media resources associated with a specific message. Filter the results by creation date and use the
-         * page parameters to navigate the list.
+         * Lists media resources associated with a specific message. Filter the results by creation
+         * date and use the page parameters to navigate the list.
          *
          * Read a list of Media resources associated with a specific Message resource
          */
@@ -200,21 +218,23 @@ class MessagesMediaNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.messages.MessagesMedia.ListMessagesMediaResponse> {
-            return dev.octri.showcase.twilio.methods.messages.MessagesMedia.listMessagesMediaWithRawResponse(
-                clientConfig,
-                accountSid,
-                messageSid,
-                dateCreated,
-                dateCreated2,
-                dateCreated3,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.messages.MessagesMedia.ListMessagesMediaResponse
+        > {
+            return dev.octri.showcase.twilio.methods.messages.MessagesMedia
+                .listMessagesMediaWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    messageSid,
+                    dateCreated,
+                    dateCreated2,
+                    dateCreated3,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
-
     }
 }

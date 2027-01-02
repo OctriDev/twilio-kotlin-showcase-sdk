@@ -6,10 +6,12 @@ package dev.octri.showcase.twilio
 import dev.octri.showcase.twilio.models.ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrationsSipAuthRegistrationsCredentialListMapping
 import kotlinx.coroutines.flow.Flow
 
-class SipDomainsAuthRegistrationsCredentialListMappingsNamespace(private val clientConfig: ClientConfig) {
+class SipDomainsAuthRegistrationsCredentialListMappingsNamespace(
+    private val clientConfig: ClientConfig
+) {
     /**
-     * Creates a credential list mapping for a SIP domain. Submit the `CredentialListSid` of the credential list to
-     * associate with the domain, using form-encoded request data.
+     * Creates a credential list mapping for a SIP domain. Submit the `CredentialListSid` of the
+     * credential list to associate with the domain, using form-encoded request data.
      *
      * Create a new credential list mapping resource
      */
@@ -17,20 +19,22 @@ class SipDomainsAuthRegistrationsCredentialListMappingsNamespace(private val cli
         accountSid: String,
         domainSid: String,
         credentialListSid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrationsSipAuthRegistrationsCredentialListMapping {
-        return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthRegistrationsCredentialListMappings.createSipDomainsAuthRegistrationsCredentialListMappings(
-            clientConfig,
-            accountSid,
-            domainSid,
-            credentialListSid,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.sip.domains
+            .SipDomainsAuthRegistrationsCredentialListMappings
+            .createSipDomainsAuthRegistrationsCredentialListMappings(
+                clientConfig,
+                accountSid,
+                domainSid,
+                credentialListSid,
+                options,
+            )
     }
 
     /**
-     * Lists credential list mappings associated with a SIP domain. Use `PageSize`, `Page`, and `PageToken` to control
-     * pagination through the results.
+     * Lists credential list mappings associated with a SIP domain. Use `PageSize`, `Page`, and
+     * `PageToken` to control pagination through the results.
      *
      * Retrieve a list of credential list mappings belonging to the domain used in the request
      */
@@ -40,22 +44,24 @@ class SipDomainsAuthRegistrationsCredentialListMappingsNamespace(private val cli
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthRegistrationsCredentialListMappings.ListSipDomainsAuthRegistrationsCredentialListMappingsResponse {
-        return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthRegistrationsCredentialListMappings.listSipDomainsAuthRegistrationsCredentialListMappings(
-            clientConfig,
-            accountSid,
-            domainSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.sip.domains
+            .SipDomainsAuthRegistrationsCredentialListMappings
+            .listSipDomainsAuthRegistrationsCredentialListMappings(
+                clientConfig,
+                accountSid,
+                domainSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists credential list mappings associated with a SIP domain. Use `PageSize`, `Page`, and `PageToken` to control
-     * pagination through the results.
+     * Lists credential list mappings associated with a SIP domain. Use `PageSize`, `Page`, and
+     * `PageToken` to control pagination through the results.
      *
      * Retrieve a list of credential list mappings belonging to the domain used in the request
      */
@@ -65,22 +71,26 @@ class SipDomainsAuthRegistrationsCredentialListMappingsNamespace(private val cli
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrationsSipAuthRegistrationsCredentialListMapping> {
-        return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthRegistrationsCredentialListMappings.listSipDomainsAuthRegistrationsCredentialListMappingsPaginated(
-            clientConfig,
-            accountSid,
-            domainSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrationsSipAuthRegistrationsCredentialListMapping
+    > {
+        return dev.octri.showcase.twilio.methods.sip.domains
+            .SipDomainsAuthRegistrationsCredentialListMappings
+            .listSipDomainsAuthRegistrationsCredentialListMappingsPaginated(
+                clientConfig,
+                accountSid,
+                domainSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists credential list mappings associated with a SIP domain. Use `PageSize`, `Page`, and `PageToken` to control
-     * pagination through the results.
+     * Lists credential list mappings associated with a SIP domain. Use `PageSize`, `Page`, and
+     * `PageToken` to control pagination through the results.
      *
      * Retrieve a list of credential list mappings belonging to the domain used in the request
      */
@@ -90,22 +100,29 @@ class SipDomainsAuthRegistrationsCredentialListMappingsNamespace(private val cli
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthRegistrationsCredentialListMappings.ListSipDomainsAuthRegistrationsCredentialListMappingsResponse, ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrationsSipAuthRegistrationsCredentialListMapping>> {
-        return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthRegistrationsCredentialListMappings.listSipDomainsAuthRegistrationsCredentialListMappingsPages(
-            clientConfig,
-            accountSid,
-            domainSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthRegistrationsCredentialListMappings.ListSipDomainsAuthRegistrationsCredentialListMappingsResponse,
+            ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrationsSipAuthRegistrationsCredentialListMapping,
+        >
+    > {
+        return dev.octri.showcase.twilio.methods.sip.domains
+            .SipDomainsAuthRegistrationsCredentialListMappings
+            .listSipDomainsAuthRegistrationsCredentialListMappingsPages(
+                clientConfig,
+                accountSid,
+                domainSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Retrieves a specific credential list mapping from a SIP domain. Provide the account, domain, and mapping SIDs to
-     * identify the mapping to fetch.
+     * Retrieves a specific credential list mapping from a SIP domain. Provide the account, domain,
+     * and mapping SIDs to identify the mapping to fetch.
      *
      * Fetch a specific instance of a credential list mapping
      */
@@ -113,41 +130,51 @@ class SipDomainsAuthRegistrationsCredentialListMappingsNamespace(private val cli
         accountSid: String,
         domainSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrationsSipAuthRegistrationsCredentialListMapping {
-        return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthRegistrationsCredentialListMappings.fetchSipDomainsAuthRegistrationsCredentialListMappings(
-            clientConfig,
-            accountSid,
-            domainSid,
-            sid,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.sip.domains
+            .SipDomainsAuthRegistrationsCredentialListMappings
+            .fetchSipDomainsAuthRegistrationsCredentialListMappings(
+                clientConfig,
+                accountSid,
+                domainSid,
+                sid,
+                options,
+            )
+    }
+
+    /** Delete a credential list mapping from the requested domain */
+    suspend fun delete(
+        accountSid: String,
+        domainSid: String,
+        sid: String,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.twilio.methods.sip.domains
+            .SipDomainsAuthRegistrationsCredentialListMappings
+            .deleteSipDomainsAuthRegistrationsCredentialListMappings(
+                clientConfig,
+                accountSid,
+                domainSid,
+                sid,
+                options,
+            )
     }
 
     /**
-     * Delete a credential list mapping from the requested domain
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
      */
-    suspend fun delete(accountSid: String, domainSid: String, sid: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthRegistrationsCredentialListMappings.deleteSipDomainsAuthRegistrationsCredentialListMappings(
-            clientConfig,
-            accountSid,
-            domainSid,
-            sid,
-            options
-        )
-    }
-
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [SipDomainsAuthRegistrationsCredentialListMappingsNamespace], returning the [SdkResponse]
-     * envelope around each result.
+     * The operations of [SipDomainsAuthRegistrationsCredentialListMappingsNamespace], returning the
+     * [SdkResponse] envelope around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a credential list mapping for a SIP domain. Submit the `CredentialListSid` of the credential list to
-         * associate with the domain, using form-encoded request data.
+         * Creates a credential list mapping for a SIP domain. Submit the `CredentialListSid` of the
+         * credential list to associate with the domain, using form-encoded request data.
          *
          * Create a new credential list mapping resource
          */
@@ -155,20 +182,24 @@ class SipDomainsAuthRegistrationsCredentialListMappingsNamespace(private val cli
             accountSid: String,
             domainSid: String,
             credentialListSid: String,
-            options: RequestOptions? = null
-        ): SdkResponse<ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrationsSipAuthRegistrationsCredentialListMapping> {
-            return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthRegistrationsCredentialListMappings.createSipDomainsAuthRegistrationsCredentialListMappingsWithRawResponse(
-                clientConfig,
-                accountSid,
-                domainSid,
-                credentialListSid,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrationsSipAuthRegistrationsCredentialListMapping
+        > {
+            return dev.octri.showcase.twilio.methods.sip.domains
+                .SipDomainsAuthRegistrationsCredentialListMappings
+                .createSipDomainsAuthRegistrationsCredentialListMappingsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    domainSid,
+                    credentialListSid,
+                    options,
+                )
         }
 
         /**
-         * Lists credential list mappings associated with a SIP domain. Use `PageSize`, `Page`, and `PageToken` to
-         * control pagination through the results.
+         * Lists credential list mappings associated with a SIP domain. Use `PageSize`, `Page`, and
+         * `PageToken` to control pagination through the results.
          *
          * Retrieve a list of credential list mappings belonging to the domain used in the request
          */
@@ -178,22 +209,26 @@ class SipDomainsAuthRegistrationsCredentialListMappingsNamespace(private val cli
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthRegistrationsCredentialListMappings.ListSipDomainsAuthRegistrationsCredentialListMappingsResponse> {
-            return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthRegistrationsCredentialListMappings.listSipDomainsAuthRegistrationsCredentialListMappingsWithRawResponse(
-                clientConfig,
-                accountSid,
-                domainSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthRegistrationsCredentialListMappings.ListSipDomainsAuthRegistrationsCredentialListMappingsResponse
+        > {
+            return dev.octri.showcase.twilio.methods.sip.domains
+                .SipDomainsAuthRegistrationsCredentialListMappings
+                .listSipDomainsAuthRegistrationsCredentialListMappingsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    domainSid,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a specific credential list mapping from a SIP domain. Provide the account, domain, and mapping SIDs
-         * to identify the mapping to fetch.
+         * Retrieves a specific credential list mapping from a SIP domain. Provide the account,
+         * domain, and mapping SIDs to identify the mapping to fetch.
          *
          * Fetch a specific instance of a credential list mapping
          */
@@ -201,34 +236,37 @@ class SipDomainsAuthRegistrationsCredentialListMappingsNamespace(private val cli
             accountSid: String,
             domainSid: String,
             sid: String,
-            options: RequestOptions? = null
-        ): SdkResponse<ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrationsSipAuthRegistrationsCredentialListMapping> {
-            return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthRegistrationsCredentialListMappings.fetchSipDomainsAuthRegistrationsCredentialListMappingsWithRawResponse(
-                clientConfig,
-                accountSid,
-                domainSid,
-                sid,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrationsSipAuthRegistrationsCredentialListMapping
+        > {
+            return dev.octri.showcase.twilio.methods.sip.domains
+                .SipDomainsAuthRegistrationsCredentialListMappings
+                .fetchSipDomainsAuthRegistrationsCredentialListMappingsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    domainSid,
+                    sid,
+                    options,
+                )
         }
 
-        /**
-         * Delete a credential list mapping from the requested domain
-         */
+        /** Delete a credential list mapping from the requested domain */
         suspend fun delete(
             accountSid: String,
             domainSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.twilio.methods.sip.domains.SipDomainsAuthRegistrationsCredentialListMappings.deleteSipDomainsAuthRegistrationsCredentialListMappingsWithRawResponse(
-                clientConfig,
-                accountSid,
-                domainSid,
-                sid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.sip.domains
+                .SipDomainsAuthRegistrationsCredentialListMappings
+                .deleteSipDomainsAuthRegistrationsCredentialListMappingsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    domainSid,
+                    sid,
+                    options,
+                )
         }
-
     }
 }

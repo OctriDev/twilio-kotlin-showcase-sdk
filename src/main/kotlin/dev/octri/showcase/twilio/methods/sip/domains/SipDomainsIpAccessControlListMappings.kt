@@ -29,51 +29,55 @@ object SipDomainsIpAccessControlListMappings {
         val start: Long? = null,
         val uri: String? = null,
         @JsonProperty("ip_access_control_list_mappings")
-        val ipAccessControlListMappings: List<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>? = null
+        val ipAccessControlListMappings:
+            List<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>? =
+            null,
     ) : SdkResource()
 
     /**
-     * Retrieves an IP access control list mapping for a SIP domain. Use `AccountSid`, `DomainSid`, and `Sid` to
-     * identify the account, SIP domain, and mapping. Each identifier must match the 34-character format for its
-     * resource.
+     * Retrieves an IP access control list mapping for a SIP domain. Use `AccountSid`, `DomainSid`,
+     * and `Sid` to identify the account, SIP domain, and mapping. Each identifier must match the
+     * 34-character format for its resource.
      *
      * Fetch an IpAccessControlListMapping resource.
      *
-     * @param accountSid The unique id of the Account that is responsible for this
-     *   resource.
-     * @param domainSid A 34 character string that uniquely identifies the SIP
-     *   domain.
-     * @param sid A 34 character string that uniquely identifies the resource to
-     *   fetch.
+     * @param accountSid The unique id of the Account that is responsible for this resource.
+     * @param domainSid A 34 character string that uniquely identifies the SIP domain.
+     * @param sid A 34 character string that uniquely identifies the resource to fetch.
      */
     suspend fun fetchSipDomainsIpAccessControlListMappings(
         clientConfig: ClientConfig,
         accountSid: String,
         domainSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountSipSipDomainSipIpAccessControlListMapping {
         return fetchSipDomainsIpAccessControlListMappingsWithRawResponse(
-            clientConfig,
-            accountSid,
-            domainSid,
-            sid,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                domainSid,
+                sid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [fetchSipDomainsIpAccessControlListMappings], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [fetchSipDomainsIpAccessControlListMappings], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun fetchSipDomainsIpAccessControlListMappingsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         domainSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("DomainSid", domainSid, Validation.LengthOpts(min = 34, max = 34))
@@ -92,52 +96,54 @@ object SipDomainsIpAccessControlListMappings {
                     "/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
                 operationId = "fetchSipDomainsIpAccessControlListMappings",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes an IP access control list mapping from a SIP domain. Provide the account, domain, and mapping identifiers
-     * to select the mapping to remove. The response has no body.
+     * Deletes an IP access control list mapping from a SIP domain. Provide the account, domain, and
+     * mapping identifiers to select the mapping to remove. The response has no body.
      *
      * Delete an IpAccessControlListMapping resource.
      *
-     * @param accountSid The unique id of the Account that is responsible for this
-     *   resource.
-     * @param domainSid A 34 character string that uniquely identifies the SIP
-     *   domain.
-     * @param sid A 34 character string that uniquely identifies the resource to
-     *   delete.
+     * @param accountSid The unique id of the Account that is responsible for this resource.
+     * @param domainSid A 34 character string that uniquely identifies the SIP domain.
+     * @param sid A 34 character string that uniquely identifies the resource to delete.
      */
     suspend fun deleteSipDomainsIpAccessControlListMappings(
         clientConfig: ClientConfig,
         accountSid: String,
         domainSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteSipDomainsIpAccessControlListMappingsWithRawResponse(
-            clientConfig,
-            accountSid,
-            domainSid,
-            sid,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                domainSid,
+                sid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteSipDomainsIpAccessControlListMappings], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [deleteSipDomainsIpAccessControlListMappings], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun deleteSipDomainsIpAccessControlListMappingsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         domainSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("DomainSid", domainSid, Validation.LengthOpts(min = 34, max = 34))
@@ -157,52 +163,56 @@ object SipDomainsIpAccessControlListMappings {
                 config = clientConfig,
                 operationId = "deleteSipDomainsIpAccessControlListMappings",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Creates a mapping between an IP access control list and a SIP domain. Submit `IpAccessControlListSid` to identify
-     * the list to associate with the domain. The response includes the created mapping and its identifiers.
+     * Creates a mapping between an IP access control list and a SIP domain. Submit
+     * `IpAccessControlListSid` to identify the list to associate with the domain. The response
+     * includes the created mapping and its identifiers.
      *
      * Create a new IpAccessControlListMapping resource.
      *
-     * @param accountSid The unique id of the Account that is responsible for this
-     *   resource.
-     * @param domainSid A 34 character string that uniquely identifies the SIP
+     * @param accountSid The unique id of the Account that is responsible for this resource.
+     * @param domainSid A 34 character string that uniquely identifies the SIP domain.
+     * @param ipAccessControlListSid The unique id of the IP access control list to map to the SIP
      *   domain.
-     * @param ipAccessControlListSid The unique id of the IP access control list to
-     *   map to the SIP domain.
      */
     suspend fun createSipDomainsIpAccessControlListMappings(
         clientConfig: ClientConfig,
         accountSid: String,
         domainSid: String,
         ipAccessControlListSid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountSipSipDomainSipIpAccessControlListMapping {
         return createSipDomainsIpAccessControlListMappingsWithRawResponse(
-            clientConfig,
-            accountSid,
-            domainSid,
-            ipAccessControlListSid,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                domainSid,
+                ipAccessControlListSid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createSipDomainsIpAccessControlListMappings], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [createSipDomainsIpAccessControlListMappings], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun createSipDomainsIpAccessControlListMappingsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         domainSid: String,
         ipAccessControlListSid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("DomainSid", domainSid, Validation.LengthOpts(min = 34, max = 34))
@@ -211,9 +221,13 @@ object SipDomainsIpAccessControlListMappings {
         Validation.validateLength(
             "IpAccessControlListSid",
             ipAccessControlListSid,
-            Validation.LengthOpts(min = 34, max = 34)
+            Validation.LengthOpts(min = 34, max = 34),
         )
-        Validation.validatePattern("IpAccessControlListSid", ipAccessControlListSid, "^AL[0-9a-fA-F]{32}$")
+        Validation.validatePattern(
+            "IpAccessControlListSid",
+            ipAccessControlListSid,
+            "^AL[0-9a-fA-F]{32}$",
+        )
 
         return SdkClient.request<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>(
             SdkClient.RequestSpec(
@@ -226,23 +240,22 @@ object SipDomainsIpAccessControlListMappings {
                 body = SdkClient.bodyMap("IpAccessControlListSid" to ipAccessControlListSid),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "createSipDomainsIpAccessControlListMappings",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists IP access control list mappings for a SIP domain. Use the pagination parameters to control the page size
-     * and track the requested page. The response includes mapping resources and pagination metadata.
+     * Lists IP access control list mappings for a SIP domain. Use the pagination parameters to
+     * control the page size and track the requested page. The response includes mapping resources
+     * and pagination metadata.
      *
      * Retrieve a list of IpAccessControlListMapping resources.
      *
-     * @param accountSid The unique id of the Account that is responsible for this
-     *   resource.
-     * @param domainSid A 34 character string that uniquely identifies the SIP
-     *   domain.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The unique id of the Account that is responsible for this resource.
+     * @param domainSid A 34 character string that uniquely identifies the SIP domain.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -253,22 +266,23 @@ object SipDomainsIpAccessControlListMappings {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListSipDomainsIpAccessControlListMappingsResponse {
         return listSipDomainsIpAccessControlListMappingsWithRawResponse(
-            clientConfig,
-            accountSid,
-            domainSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                domainSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listSipDomainsIpAccessControlListMappings], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [listSipDomainsIpAccessControlListMappings], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun listSipDomainsIpAccessControlListMappingsWithRawResponse(
         clientConfig: ClientConfig,
@@ -277,16 +291,24 @@ object SipDomainsIpAccessControlListMappings {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListSipDomainsIpAccessControlListMappingsResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("DomainSid", domainSid, Validation.LengthOpts(min = 34, max = 34))
         Validation.validatePattern("DomainSid", domainSid, "^SD[0-9a-fA-F]{32}$")
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -301,29 +323,29 @@ object SipDomainsIpAccessControlListMappings {
                     "/${SdkClient.encodePathSegment(domainSid, name = "DomainSid")}" +
                     "/IpAccessControlListMappings.json",
                 config = clientConfig,
-                query = mapOf(
-                    "PageSize" to SdkClient.queryValue(pageSize),
-                    "Page" to SdkClient.queryValue(page),
-                    "PageToken" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "PageSize" to SdkClient.queryValue(pageSize),
+                        "Page" to SdkClient.queryValue(page),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listSipDomainsIpAccessControlListMappings",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists IP access control list mappings for a SIP domain. Use the pagination parameters to control the page size
-     * and track the requested page. The response includes mapping resources and pagination metadata.
+     * Lists IP access control list mappings for a SIP domain. Use the pagination parameters to
+     * control the page size and track the requested page. The response includes mapping resources
+     * and pagination metadata.
      *
      * Retrieve a list of IpAccessControlListMapping resources.
      *
-     * @param accountSid The unique id of the Account that is responsible for this
-     *   resource.
-     * @param domainSid A 34 character string that uniquely identifies the SIP
-     *   domain.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The unique id of the Account that is responsible for this resource.
+     * @param domainSid A 34 character string that uniquely identifies the SIP domain.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -334,7 +356,7 @@ object SipDomainsIpAccessControlListMappings {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping> =
         sdkItems(
             listSipDomainsIpAccessControlListMappingsPages(
@@ -344,11 +366,14 @@ object SipDomainsIpAccessControlListMappings {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         )
 
-    /** The pages of [listSipDomainsIpAccessControlListMappingsPaginated], each with the answer it came in. */
+    /**
+     * The pages of [listSipDomainsIpAccessControlListMappingsPaginated], each with the answer it
+     * came in.
+     */
     fun listSipDomainsIpAccessControlListMappingsPages(
         clientConfig: ClientConfig,
         accountSid: String,
@@ -356,32 +381,41 @@ object SipDomainsIpAccessControlListMappings {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListSipDomainsIpAccessControlListMappingsResponse, ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            ListSipDomainsIpAccessControlListMappingsResponse,
+            ApiV2010AccountSipSipDomainSipIpAccessControlListMapping,
+        >
+    > =
         sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listSipDomainsIpAccessControlListMappingsWithRawResponse(
-                clientConfig,
-                accountSid,
-                domainSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<ListSipDomainsIpAccessControlListMappingsResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listSipDomainsIpAccessControlListMappings",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.ipAccessControlListMappings.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
-
+            val response =
+                if (position == null)
+                    listSipDomainsIpAccessControlListMappingsWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        domainSid,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<ListSipDomainsIpAccessControlListMappingsResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listSipDomainsIpAccessControlListMappings",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.ipAccessControlListMappings.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 }

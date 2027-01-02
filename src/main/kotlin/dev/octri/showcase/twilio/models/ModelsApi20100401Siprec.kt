@@ -9,45 +9,33 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.twilio.SdkResource
 
 data class ApiV2010AccountCallSiprec(
-    /**
-     * The SID of the Siprec resource.
-     */
+    /** The SID of the Siprec resource. */
     val sid: String? = null,
-    /**
-     * The SID of the Account that created this Siprec resource.
-     */
+    /** The SID of the Account that created this Siprec resource. */
     @JsonProperty("account_sid") val accountSid: String? = null,
-    /**
-     * The SID of the Call the Siprec resource is associated with.
-     */
+    /** The SID of the Call the Siprec resource is associated with. */
     @JsonProperty("call_sid") val callSid: String? = null,
     /**
-     * The user-specified name of this Siprec, if one was given when the Siprec was created. This may be used to stop
-     * the Siprec.
+     * The user-specified name of this Siprec, if one was given when the Siprec was created. This
+     * may be used to stop the Siprec.
      */
     val name: String? = null,
-    /**
-     * The status - one of `stopped`, `in-progress`
-     */
+    /** The status - one of `stopped`, `in-progress` */
     val status: SiprecEnumStatus? = null,
     /**
      * The date and time in GMT that this resource was last updated, specified in RFC 2822 format.
      */
     @JsonProperty("date_updated") val dateUpdated: String? = null,
-    /**
-     * The URI of the resource, relative to `api.twilio.com`.
-     */
-    val uri: String? = null
+    /** The URI of the resource, relative to `api.twilio.com`. */
+    val uri: String? = null,
 ) : SdkResource()
 
-/**
- * The status - one of `stopped`, `in-progress`
- */
-class SiprecEnumStatus private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The status - one of `stopped`, `in-progress` */
+class SiprecEnumStatus private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is SiprecEnumStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -56,6 +44,7 @@ class SiprecEnumStatus private constructor(
         @JvmField val STOPPED = SiprecEnumStatus("stopped")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SiprecEnumStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = SiprecEnumStatus(value)
     }
 }

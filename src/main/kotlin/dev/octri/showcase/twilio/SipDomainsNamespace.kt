@@ -14,21 +14,27 @@ import kotlinx.coroutines.flow.Flow
 
 class SipDomainsNamespace(private val clientConfig: ClientConfig) {
     val authCallsCredentialListMappings: SipDomainsAuthCallsCredentialListMappingsNamespace
-    val authCallsIpAccessControlListMappings: SipDomainsAuthCallsIpAccessControlListMappingsNamespace
-    val authRegistrationsCredentialListMappings: SipDomainsAuthRegistrationsCredentialListMappingsNamespace
+    val authCallsIpAccessControlListMappings:
+        SipDomainsAuthCallsIpAccessControlListMappingsNamespace
+    val authRegistrationsCredentialListMappings:
+        SipDomainsAuthRegistrationsCredentialListMappingsNamespace
     val credentialListMappings: SipDomainsCredentialListMappingsNamespace
     val ipAccessControlListMappings: SipDomainsIpAccessControlListMappingsNamespace
+
     init {
-        authCallsCredentialListMappings = SipDomainsAuthCallsCredentialListMappingsNamespace(clientConfig)
-        authCallsIpAccessControlListMappings = SipDomainsAuthCallsIpAccessControlListMappingsNamespace(clientConfig)
+        authCallsCredentialListMappings =
+            SipDomainsAuthCallsCredentialListMappingsNamespace(clientConfig)
+        authCallsIpAccessControlListMappings =
+            SipDomainsAuthCallsIpAccessControlListMappingsNamespace(clientConfig)
         authRegistrationsCredentialListMappings =
             SipDomainsAuthRegistrationsCredentialListMappingsNamespace(clientConfig)
         credentialListMappings = SipDomainsCredentialListMappingsNamespace(clientConfig)
         ipAccessControlListMappings = SipDomainsIpAccessControlListMappingsNamespace(clientConfig)
     }
+
     /**
-     * Lists SIP domains belonging to an account. Use the page parameters to control which results you retrieve and how
-     * many domains appear in each page.
+     * Lists SIP domains belonging to an account. Use the page parameters to control which results
+     * you retrieve and how many domains appear in each page.
      *
      * Retrieve a list of domains belonging to the account used to make the request
      */
@@ -37,7 +43,7 @@ class SipDomainsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.sip.SipDomains.ListSipDomainsResponse {
         return dev.octri.showcase.twilio.methods.sip.SipDomains.listSipDomains(
             clientConfig,
@@ -45,13 +51,13 @@ class SipDomainsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists SIP domains belonging to an account. Use the page parameters to control which results you retrieve and how
-     * many domains appear in each page.
+     * Lists SIP domains belonging to an account. Use the page parameters to control which results
+     * you retrieve and how many domains appear in each page.
      *
      * Retrieve a list of domains belonging to the account used to make the request
      */
@@ -60,7 +66,7 @@ class SipDomainsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountSipSipDomain> {
         return dev.octri.showcase.twilio.methods.sip.SipDomains.listSipDomainsPaginated(
             clientConfig,
@@ -68,13 +74,13 @@ class SipDomainsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists SIP domains belonging to an account. Use the page parameters to control which results you retrieve and how
-     * many domains appear in each page.
+     * Lists SIP domains belonging to an account. Use the page parameters to control which results
+     * you retrieve and how many domains appear in each page.
      *
      * Retrieve a list of domains belonging to the account used to make the request
      */
@@ -83,21 +89,26 @@ class SipDomainsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.sip.SipDomains.ListSipDomainsResponse, ApiV2010AccountSipSipDomain>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.sip.SipDomains.ListSipDomainsResponse,
+            ApiV2010AccountSipSipDomain,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.sip.SipDomains.listSipDomainsPages(
             clientConfig,
             accountSid,
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a SIP domain for an account. Supply `DomainName` and optionally configure its voice URLs, SIP
-     * registration, security, and emergency calling settings.
+     * Creates a SIP domain for an account. Supply `DomainName` and optionally configure its voice
+     * URLs, SIP registration, security, and emergency calling settings.
      *
      * Create a new Domain
      */
@@ -116,7 +127,7 @@ class SipDomainsNamespace(private val clientConfig: ClientConfig) {
         secure: Boolean? = null,
         byocTrunkSid: String? = null,
         emergencyCallerSid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountSipSipDomain {
         return dev.octri.showcase.twilio.methods.sip.SipDomains.createSipDomains(
             clientConfig,
@@ -134,23 +145,32 @@ class SipDomainsNamespace(private val clientConfig: ClientConfig) {
             secure,
             byocTrunkSid,
             emergencyCallerSid,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a SIP domain from an account. Provide the account and domain identifiers to select the domain and view
-     * its configuration.
+     * Retrieves a SIP domain from an account. Provide the account and domain identifiers to select
+     * the domain and view its configuration.
      *
      * Fetch an instance of a Domain
      */
-    suspend fun fetch(accountSid: String, sid: String, options: RequestOptions? = null): ApiV2010AccountSipSipDomain {
-        return dev.octri.showcase.twilio.methods.sip.SipDomains.fetchSipDomains(clientConfig, accountSid, sid, options)
+    suspend fun fetch(
+        accountSid: String,
+        sid: String,
+        options: RequestOptions? = null,
+    ): ApiV2010AccountSipSipDomain {
+        return dev.octri.showcase.twilio.methods.sip.SipDomains.fetchSipDomains(
+            clientConfig,
+            accountSid,
+            sid,
+            options,
+        )
     }
 
     /**
-     * Updates the configuration of a SIP domain. Supply only the attributes you want to change; method fields accept
-     * `GET` or `POST`, and URL fields must be valid URIs.
+     * Updates the configuration of a SIP domain. Supply only the attributes you want to change;
+     * method fields accept `GET` or `POST`, and URL fields must be valid URIs.
      *
      * Update the attributes of a domain
      */
@@ -170,7 +190,7 @@ class SipDomainsNamespace(private val clientConfig: ClientConfig) {
         secure: Boolean? = null,
         byocTrunkSid: String? = null,
         emergencyCallerSid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountSipSipDomain {
         return dev.octri.showcase.twilio.methods.sip.SipDomains.updateSipDomains(
             clientConfig,
@@ -189,27 +209,39 @@ class SipDomainsNamespace(private val clientConfig: ClientConfig) {
             secure,
             byocTrunkSid,
             emergencyCallerSid,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a SIP domain from an account. Specify the account and domain identifiers for the resource to remove.
+     * Deletes a SIP domain from an account. Specify the account and domain identifiers for the
+     * resource to remove.
      *
      * Delete an instance of a Domain
      */
     suspend fun delete(accountSid: String, sid: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.twilio.methods.sip.SipDomains.deleteSipDomains(clientConfig, accountSid, sid, options)
+        return dev.octri.showcase.twilio.methods.sip.SipDomains.deleteSipDomains(
+            clientConfig,
+            accountSid,
+            sid,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [SipDomainsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [SipDomainsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists SIP domains belonging to an account. Use the page parameters to control which results you retrieve and
-         * how many domains appear in each page.
+         * Lists SIP domains belonging to an account. Use the page parameters to control which
+         * results you retrieve and how many domains appear in each page.
          *
          * Retrieve a list of domains belonging to the account used to make the request
          */
@@ -218,7 +250,7 @@ class SipDomainsNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.twilio.methods.sip.SipDomains.ListSipDomainsResponse> {
             return dev.octri.showcase.twilio.methods.sip.SipDomains.listSipDomainsWithRawResponse(
                 clientConfig,
@@ -226,13 +258,13 @@ class SipDomainsNamespace(private val clientConfig: ClientConfig) {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a SIP domain for an account. Supply `DomainName` and optionally configure its voice URLs, SIP
-         * registration, security, and emergency calling settings.
+         * Creates a SIP domain for an account. Supply `DomainName` and optionally configure its
+         * voice URLs, SIP registration, security, and emergency calling settings.
          *
          * Create a new Domain
          */
@@ -251,7 +283,7 @@ class SipDomainsNamespace(private val clientConfig: ClientConfig) {
             secure: Boolean? = null,
             byocTrunkSid: String? = null,
             emergencyCallerSid: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountSipSipDomain> {
             return dev.octri.showcase.twilio.methods.sip.SipDomains.createSipDomainsWithRawResponse(
                 clientConfig,
@@ -269,32 +301,32 @@ class SipDomainsNamespace(private val clientConfig: ClientConfig) {
                 secure,
                 byocTrunkSid,
                 emergencyCallerSid,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a SIP domain from an account. Provide the account and domain identifiers to select the domain and
-         * view its configuration.
+         * Retrieves a SIP domain from an account. Provide the account and domain identifiers to
+         * select the domain and view its configuration.
          *
          * Fetch an instance of a Domain
          */
         suspend fun fetch(
             accountSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountSipSipDomain> {
             return dev.octri.showcase.twilio.methods.sip.SipDomains.fetchSipDomainsWithRawResponse(
                 clientConfig,
                 accountSid,
                 sid,
-                options
+                options,
             )
         }
 
         /**
-         * Updates the configuration of a SIP domain. Supply only the attributes you want to change; method fields
-         * accept `GET` or `POST`, and URL fields must be valid URIs.
+         * Updates the configuration of a SIP domain. Supply only the attributes you want to change;
+         * method fields accept `GET` or `POST`, and URL fields must be valid URIs.
          *
          * Update the attributes of a domain
          */
@@ -314,7 +346,7 @@ class SipDomainsNamespace(private val clientConfig: ClientConfig) {
             secure: Boolean? = null,
             byocTrunkSid: String? = null,
             emergencyCallerSid: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountSipSipDomain> {
             return dev.octri.showcase.twilio.methods.sip.SipDomains.updateSipDomainsWithRawResponse(
                 clientConfig,
@@ -333,23 +365,27 @@ class SipDomainsNamespace(private val clientConfig: ClientConfig) {
                 secure,
                 byocTrunkSid,
                 emergencyCallerSid,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a SIP domain from an account. Specify the account and domain identifiers for the resource to remove.
+         * Deletes a SIP domain from an account. Specify the account and domain identifiers for the
+         * resource to remove.
          *
          * Delete an instance of a Domain
          */
-        suspend fun delete(accountSid: String, sid: String, options: RequestOptions? = null): SdkResponse<Unit> {
+        suspend fun delete(
+            accountSid: String,
+            sid: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
             return dev.octri.showcase.twilio.methods.sip.SipDomains.deleteSipDomainsWithRawResponse(
                 clientConfig,
                 accountSid,
                 sid,
-                options
+                options,
             )
         }
-
     }
 }

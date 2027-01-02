@@ -9,65 +9,52 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.twilio.SdkResource
 
 data class ApiV2010AccountShortCode(
-    /**
-     * The SID of the Account that created this ShortCode resource.
-     */
+    /** The SID of the Account that created this ShortCode resource. */
     @JsonProperty("account_sid") val accountSid: String? = null,
     /**
-     * The API version used to start a new TwiML session when an SMS message is sent to this short code.
+     * The API version used to start a new TwiML session when an SMS message is sent to this short
+     * code.
      */
     @JsonProperty("api_version") val apiVersion: String? = null,
-    /**
-     * The date and time in GMT that this resource was created specified in RFC 2822 format.
-     */
+    /** The date and time in GMT that this resource was created specified in RFC 2822 format. */
     @JsonProperty("date_created") val dateCreated: String? = null,
     /**
      * The date and time in GMT that this resource was last updated, specified in RFC 2822 format.
      */
     @JsonProperty("date_updated") val dateUpdated: String? = null,
     /**
-     * A string that you assigned to describe this resource. By default, the `FriendlyName` is the short code.
+     * A string that you assigned to describe this resource. By default, the `FriendlyName` is the
+     * short code.
      */
     @JsonProperty("friendly_name") val friendlyName: String? = null,
-    /**
-     * The short code. e.g., 894546.
-     */
+    /** The short code. e.g., 894546. */
     @JsonProperty("short_code") val shortCode: String? = null,
-    /**
-     * The unique string that that we created to identify this ShortCode resource.
-     */
+    /** The unique string that that we created to identify this ShortCode resource. */
     val sid: String? = null,
+    /** The HTTP method we use to call the `sms_fallback_url`. Can be: `GET` or `POST`. */
+    @JsonProperty("sms_fallback_method")
+    val smsFallbackMethod: ApiV2010AccountShortCodeSmsFallbackMethodEnum? = null,
     /**
-     * The HTTP method we use to call the `sms_fallback_url`. Can be: `GET` or `POST`.
-     */
-    @JsonProperty("sms_fallback_method") val smsFallbackMethod: ApiV2010AccountShortCodeSmsFallbackMethodEnum? = null,
-    /**
-     * The URL that we call if an error occurs while retrieving or executing the TwiML from `sms_url`.
+     * The URL that we call if an error occurs while retrieving or executing the TwiML from
+     * `sms_url`.
      */
     @JsonProperty("sms_fallback_url") val smsFallbackUrl: String? = null,
-    /**
-     * The HTTP method we use to call the `sms_url`. Can be: `GET` or `POST`.
-     */
+    /** The HTTP method we use to call the `sms_url`. Can be: `GET` or `POST`. */
     @JsonProperty("sms_method") val smsMethod: ApiV2010AccountShortCodeSmsMethodEnum? = null,
-    /**
-     * The URL we call when receiving an incoming SMS message to this short code.
-     */
+    /** The URL we call when receiving an incoming SMS message to this short code. */
     @JsonProperty("sms_url") val smsUrl: String? = null,
-    /**
-     * The URI of this resource, relative to `api.twilio.com`.
-     */
-    val uri: String? = null
+    /** The URI of this resource, relative to `api.twilio.com`. */
+    val uri: String? = null,
 ) : SdkResource()
 
-/**
- * The HTTP method we use to call the `sms_fallback_url`. Can be: `GET` or `POST`.
- */
-class ApiV2010AccountShortCodeSmsFallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The HTTP method we use to call the `sms_fallback_url`. Can be: `GET` or `POST`. */
+class ApiV2010AccountShortCodeSmsFallbackMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ApiV2010AccountShortCodeSmsFallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -76,18 +63,18 @@ class ApiV2010AccountShortCodeSmsFallbackMethodEnum private constructor(
         @JvmField val POST = ApiV2010AccountShortCodeSmsFallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiV2010AccountShortCodeSmsFallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiV2010AccountShortCodeSmsFallbackMethodEnum(value)
     }
 }
 
-/**
- * The HTTP method we use to call the `sms_url`. Can be: `GET` or `POST`.
- */
-class ApiV2010AccountShortCodeSmsMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApiV2010AccountShortCodeSmsMethodEnum && value == other.value
+/** The HTTP method we use to call the `sms_url`. Can be: `GET` or `POST`. */
+class ApiV2010AccountShortCodeSmsMethodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApiV2010AccountShortCodeSmsMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -96,6 +83,7 @@ class ApiV2010AccountShortCodeSmsMethodEnum private constructor(
         @JvmField val POST = ApiV2010AccountShortCodeSmsMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiV2010AccountShortCodeSmsMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiV2010AccountShortCodeSmsMethodEnum(value)
     }
 }

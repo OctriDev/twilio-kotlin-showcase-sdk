@@ -7,32 +7,21 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.twilio.SdkResource
 
 data class ApiV2010AccountSipSipCredentialList(
-    /**
-     * The unique id of the Account that owns this resource.
-     */
+    /** The unique id of the Account that owns this resource. */
     @JsonProperty("account_sid") val accountSid: String? = null,
-    /**
-     * The date that this resource was created, given as GMT in RFC 2822 format.
-     */
+    /** The date that this resource was created, given as GMT in RFC 2822 format. */
     @JsonProperty("date_created") val dateCreated: String? = null,
-    /**
-     * The date that this resource was last updated, given as GMT in RFC 2822 format.
-     */
+    /** The date that this resource was last updated, given as GMT in RFC 2822 format. */
     @JsonProperty("date_updated") val dateUpdated: String? = null,
     /**
-     * A human readable descriptive text that describes the CredentialList, up to 64 characters long.
+     * A human readable descriptive text that describes the CredentialList, up to 64 characters
+     * long.
      */
     @JsonProperty("friendly_name") val friendlyName: String? = null,
-    /**
-     * A 34 character string that uniquely identifies this resource.
-     */
+    /** A 34 character string that uniquely identifies this resource. */
     val sid: String? = null,
-    /**
-     * A list of credentials associated with this credential list.
-     */
+    /** A list of credentials associated with this credential list. */
     @JsonProperty("subresource_uris") val subresourceUris: Map<String, Any>? = null,
-    /**
-     * The URI for this resource, relative to `api.twilio.com`.
-     */
-    val uri: String? = null
+    /** The URI for this resource, relative to `api.twilio.com`. */
+    val uri: String? = null,
 ) : SdkResource()

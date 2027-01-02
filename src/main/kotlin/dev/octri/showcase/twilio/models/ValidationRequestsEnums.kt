@@ -7,14 +7,16 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST`, and the default is `POST`.
+ * The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST`, and the default
+ * is `POST`.
  */
-class CreateValidationRequestsStatusCallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateValidationRequestsStatusCallbackMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateValidationRequestsStatusCallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -23,6 +25,7 @@ class CreateValidationRequestsStatusCallbackMethodEnum private constructor(
         @JvmField val POST = CreateValidationRequestsStatusCallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateValidationRequestsStatusCallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateValidationRequestsStatusCallbackMethodEnum(value)
     }
 }

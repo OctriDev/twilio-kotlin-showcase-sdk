@@ -6,15 +6,14 @@ package dev.octri.showcase.twilio.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The HTTP method to use when calling `deauthorize_callback_url`.
- */
-class UpdateConnectAppsDeauthorizeCallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The HTTP method to use when calling `deauthorize_callback_url`. */
+class UpdateConnectAppsDeauthorizeCallbackMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateConnectAppsDeauthorizeCallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -23,6 +22,7 @@ class UpdateConnectAppsDeauthorizeCallbackMethodEnum private constructor(
         @JvmField val POST = UpdateConnectAppsDeauthorizeCallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateConnectAppsDeauthorizeCallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateConnectAppsDeauthorizeCallbackMethodEnum(value)
     }
 }

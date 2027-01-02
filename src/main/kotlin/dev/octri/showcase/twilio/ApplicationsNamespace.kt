@@ -18,9 +18,10 @@ import kotlinx.coroutines.flow.Flow
 
 class ApplicationsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a new application within an account. Configure voice and messaging URLs and callback methods with fields
-     * such as `VoiceUrl`, `SmsUrl`, and `StatusCallback`; URL fields must use URI format, and callback methods accept
-     * GET or POST. The 201 response returns the created application with its generated SID.
+     * Creates a new application within an account. Configure voice and messaging URLs and callback
+     * methods with fields such as `VoiceUrl`, `SmsUrl`, and `StatusCallback`; URL fields must use
+     * URI format, and callback methods accept GET or POST. The 201 response returns the created
+     * application with its generated SID.
      *
      * Create a new application within your account
      */
@@ -42,7 +43,7 @@ class ApplicationsNamespace(private val clientConfig: ClientConfig) {
         messageStatusCallback: String? = null,
         friendlyName: String? = null,
         publicApplicationConnectEnabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountApplication {
         return dev.octri.showcase.twilio.methods.Applications.createApplications(
             clientConfig,
@@ -63,13 +64,13 @@ class ApplicationsNamespace(private val clientConfig: ClientConfig) {
             messageStatusCallback,
             friendlyName,
             publicApplicationConnectEnabled,
-            options
+            options,
         )
     }
 
     /**
-     * Lists application resources created by a specific account. Filter the results by `FriendlyName`, and use the
-     * pagination parameters to navigate the list.
+     * Lists application resources created by a specific account. Filter the results by
+     * `FriendlyName`, and use the pagination parameters to navigate the list.
      *
      * Retrieve a list of applications representing an application within the requesting account
      */
@@ -79,7 +80,7 @@ class ApplicationsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.Applications.ListApplicationsResponse {
         return dev.octri.showcase.twilio.methods.Applications.listApplications(
             clientConfig,
@@ -88,13 +89,13 @@ class ApplicationsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists application resources created by a specific account. Filter the results by `FriendlyName`, and use the
-     * pagination parameters to navigate the list.
+     * Lists application resources created by a specific account. Filter the results by
+     * `FriendlyName`, and use the pagination parameters to navigate the list.
      *
      * Retrieve a list of applications representing an application within the requesting account
      */
@@ -104,7 +105,7 @@ class ApplicationsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountApplication> {
         return dev.octri.showcase.twilio.methods.Applications.listApplicationsPaginated(
             clientConfig,
@@ -113,13 +114,13 @@ class ApplicationsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists application resources created by a specific account. Filter the results by `FriendlyName`, and use the
-     * pagination parameters to navigate the list.
+     * Lists application resources created by a specific account. Filter the results by
+     * `FriendlyName`, and use the pagination parameters to navigate the list.
      *
      * Retrieve a list of applications representing an application within the requesting account
      */
@@ -129,8 +130,13 @@ class ApplicationsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.Applications.ListApplicationsResponse, ApiV2010AccountApplication>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.Applications.ListApplicationsResponse,
+            ApiV2010AccountApplication,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.Applications.listApplicationsPages(
             clientConfig,
             accountSid,
@@ -138,30 +144,44 @@ class ApplicationsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
+        )
+    }
+
+    /** Delete the application by the specified application sid */
+    suspend fun delete(accountSid: String, sid: String, options: RequestOptions? = null): Unit {
+        return dev.octri.showcase.twilio.methods.Applications.deleteApplications(
+            clientConfig,
+            accountSid,
+            sid,
+            options,
         )
     }
 
     /**
-     * Delete the application by the specified application sid
-     */
-    suspend fun delete(accountSid: String, sid: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.twilio.methods.Applications.deleteApplications(clientConfig, accountSid, sid, options)
-    }
-
-    /**
-     * Retrieves an application from an account by its SID. Supply the account SID and application SID to identify the
-     * resource and retrieve its configuration, including voice and messaging settings.
+     * Retrieves an application from an account by its SID. Supply the account SID and application
+     * SID to identify the resource and retrieve its configuration, including voice and messaging
+     * settings.
      *
      * Fetch the application specified by the provided sid
      */
-    suspend fun fetch(accountSid: String, sid: String, options: RequestOptions? = null): ApiV2010AccountApplication {
-        return dev.octri.showcase.twilio.methods.Applications.fetchApplications(clientConfig, accountSid, sid, options)
+    suspend fun fetch(
+        accountSid: String,
+        sid: String,
+        options: RequestOptions? = null,
+    ): ApiV2010AccountApplication {
+        return dev.octri.showcase.twilio.methods.Applications.fetchApplications(
+            clientConfig,
+            accountSid,
+            sid,
+            options,
+        )
     }
 
     /**
-     * Updates the properties of an existing application. Supply the fields you want to change, such as `FriendlyName`,
-     * `VoiceUrl`, or `SmsUrl`; URL fields must use URI format, and HTTP method fields accept GET or POST.
+     * Updates the properties of an existing application. Supply the fields you want to change, such
+     * as `FriendlyName`, `VoiceUrl`, or `SmsUrl`; URL fields must use URI format, and HTTP method
+     * fields accept GET or POST.
      *
      * Updates the application's properties
      */
@@ -184,7 +204,7 @@ class ApplicationsNamespace(private val clientConfig: ClientConfig) {
         smsStatusCallback: String? = null,
         messageStatusCallback: String? = null,
         publicApplicationConnectEnabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountApplication {
         return dev.octri.showcase.twilio.methods.Applications.updateApplications(
             clientConfig,
@@ -206,19 +226,26 @@ class ApplicationsNamespace(private val clientConfig: ClientConfig) {
             smsStatusCallback,
             messageStatusCallback,
             publicApplicationConnectEnabled,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ApplicationsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ApplicationsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a new application within an account. Configure voice and messaging URLs and callback methods with
-         * fields such as `VoiceUrl`, `SmsUrl`, and `StatusCallback`; URL fields must use URI format, and callback
-         * methods accept GET or POST. The 201 response returns the created application with its generated SID.
+         * Creates a new application within an account. Configure voice and messaging URLs and
+         * callback methods with fields such as `VoiceUrl`, `SmsUrl`, and `StatusCallback`; URL
+         * fields must use URI format, and callback methods accept GET or POST. The 201 response
+         * returns the created application with its generated SID.
          *
          * Create a new application within your account
          */
@@ -240,7 +267,7 @@ class ApplicationsNamespace(private val clientConfig: ClientConfig) {
             messageStatusCallback: String? = null,
             friendlyName: String? = null,
             publicApplicationConnectEnabled: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountApplication> {
             return dev.octri.showcase.twilio.methods.Applications.createApplicationsWithRawResponse(
                 clientConfig,
@@ -261,13 +288,13 @@ class ApplicationsNamespace(private val clientConfig: ClientConfig) {
                 messageStatusCallback,
                 friendlyName,
                 publicApplicationConnectEnabled,
-                options
+                options,
             )
         }
 
         /**
-         * Lists application resources created by a specific account. Filter the results by `FriendlyName`, and use the
-         * pagination parameters to navigate the list.
+         * Lists application resources created by a specific account. Filter the results by
+         * `FriendlyName`, and use the pagination parameters to navigate the list.
          *
          * Retrieve a list of applications representing an application within the requesting account
          */
@@ -277,7 +304,7 @@ class ApplicationsNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.twilio.methods.Applications.ListApplicationsResponse> {
             return dev.octri.showcase.twilio.methods.Applications.listApplicationsWithRawResponse(
                 clientConfig,
@@ -286,45 +313,48 @@ class ApplicationsNamespace(private val clientConfig: ClientConfig) {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         }
 
-        /**
-         * Delete the application by the specified application sid
-         */
-        suspend fun delete(accountSid: String, sid: String, options: RequestOptions? = null): SdkResponse<Unit> {
+        /** Delete the application by the specified application sid */
+        suspend fun delete(
+            accountSid: String,
+            sid: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
             return dev.octri.showcase.twilio.methods.Applications.deleteApplicationsWithRawResponse(
                 clientConfig,
                 accountSid,
                 sid,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves an application from an account by its SID. Supply the account SID and application SID to identify
-         * the resource and retrieve its configuration, including voice and messaging settings.
+         * Retrieves an application from an account by its SID. Supply the account SID and
+         * application SID to identify the resource and retrieve its configuration, including voice
+         * and messaging settings.
          *
          * Fetch the application specified by the provided sid
          */
         suspend fun fetch(
             accountSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountApplication> {
             return dev.octri.showcase.twilio.methods.Applications.fetchApplicationsWithRawResponse(
                 clientConfig,
                 accountSid,
                 sid,
-                options
+                options,
             )
         }
 
         /**
-         * Updates the properties of an existing application. Supply the fields you want to change, such as
-         * `FriendlyName`, `VoiceUrl`, or `SmsUrl`; URL fields must use URI format, and HTTP method fields accept GET or
-         * POST.
+         * Updates the properties of an existing application. Supply the fields you want to change,
+         * such as `FriendlyName`, `VoiceUrl`, or `SmsUrl`; URL fields must use URI format, and HTTP
+         * method fields accept GET or POST.
          *
          * Updates the application's properties
          */
@@ -347,7 +377,7 @@ class ApplicationsNamespace(private val clientConfig: ClientConfig) {
             smsStatusCallback: String? = null,
             messageStatusCallback: String? = null,
             publicApplicationConnectEnabled: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountApplication> {
             return dev.octri.showcase.twilio.methods.Applications.updateApplicationsWithRawResponse(
                 clientConfig,
@@ -369,9 +399,8 @@ class ApplicationsNamespace(private val clientConfig: ClientConfig) {
                 smsStatusCallback,
                 messageStatusCallback,
                 publicApplicationConnectEnabled,
-                options
+                options,
             )
         }
-
     }
 }

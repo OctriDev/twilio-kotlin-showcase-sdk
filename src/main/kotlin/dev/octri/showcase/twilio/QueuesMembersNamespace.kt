@@ -9,8 +9,8 @@ import kotlinx.coroutines.flow.Flow
 
 class QueuesMembersNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves a specific member of a queue. Supply the account SID, queue SID, and call SID to identify the queue
-     * member.
+     * Retrieves a specific member of a queue. Supply the account SID, queue SID, and call SID to
+     * identify the queue member.
      *
      * Fetch a specific member from the queue
      */
@@ -18,22 +18,24 @@ class QueuesMembersNamespace(private val clientConfig: ClientConfig) {
         accountSid: String,
         queueSid: String,
         callSid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountQueueMember {
         return dev.octri.showcase.twilio.methods.queues.QueuesMembers.fetchQueuesMembers(
             clientConfig,
             accountSid,
             queueSid,
             callSid,
-            options
+            options,
         )
     }
 
     /**
-     * Dequeues a specific member and starts the call's execution at the supplied URL. Provide `Url` as the destination,
-     * and use `Method` to choose whether request data is sent as form data or query parameters.
+     * Dequeues a specific member and starts the call's execution at the supplied URL. Provide `Url`
+     * as the destination, and use `Method` to choose whether request data is sent as form data or
+     * query parameters.
      *
-     * Dequeue a member from a queue and have the member's call begin executing the TwiML document at that URL
+     * Dequeue a member from a queue and have the member's call begin executing the TwiML document
+     * at that URL
      */
     suspend fun update(
         accountSid: String,
@@ -41,7 +43,7 @@ class QueuesMembersNamespace(private val clientConfig: ClientConfig) {
         callSid: String,
         url: String,
         method: UpdateQueuesMembersMethodEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountQueueMember {
         return dev.octri.showcase.twilio.methods.queues.QueuesMembers.updateQueuesMembers(
             clientConfig,
@@ -50,13 +52,13 @@ class QueuesMembersNamespace(private val clientConfig: ClientConfig) {
             callSid,
             url,
             method,
-            options
+            options,
         )
     }
 
     /**
-     * Lists members of a specific queue. Use the page parameters to navigate the results and review each member's call,
-     * position, and wait time.
+     * Lists members of a specific queue. Use the page parameters to navigate the results and review
+     * each member's call, position, and wait time.
      *
      * Retrieve the members of the queue
      */
@@ -66,7 +68,7 @@ class QueuesMembersNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.queues.QueuesMembers.ListQueuesMembersResponse {
         return dev.octri.showcase.twilio.methods.queues.QueuesMembers.listQueuesMembers(
             clientConfig,
@@ -75,13 +77,13 @@ class QueuesMembersNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists members of a specific queue. Use the page parameters to navigate the results and review each member's call,
-     * position, and wait time.
+     * Lists members of a specific queue. Use the page parameters to navigate the results and review
+     * each member's call, position, and wait time.
      *
      * Retrieve the members of the queue
      */
@@ -91,7 +93,7 @@ class QueuesMembersNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountQueueMember> {
         return dev.octri.showcase.twilio.methods.queues.QueuesMembers.listQueuesMembersPaginated(
             clientConfig,
@@ -100,13 +102,13 @@ class QueuesMembersNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists members of a specific queue. Use the page parameters to navigate the results and review each member's call,
-     * position, and wait time.
+     * Lists members of a specific queue. Use the page parameters to navigate the results and review
+     * each member's call, position, and wait time.
      *
      * Retrieve the members of the queue
      */
@@ -116,8 +118,13 @@ class QueuesMembersNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.queues.QueuesMembers.ListQueuesMembersResponse, ApiV2010AccountQueueMember>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.queues.QueuesMembers.ListQueuesMembersResponse,
+            ApiV2010AccountQueueMember,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.queues.QueuesMembers.listQueuesMembersPages(
             clientConfig,
             accountSid,
@@ -125,18 +132,24 @@ class QueuesMembersNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [QueuesMembersNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [QueuesMembersNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves a specific member of a queue. Supply the account SID, queue SID, and call SID to identify the queue
-         * member.
+         * Retrieves a specific member of a queue. Supply the account SID, queue SID, and call SID
+         * to identify the queue member.
          *
          * Fetch a specific member from the queue
          */
@@ -144,22 +157,25 @@ class QueuesMembersNamespace(private val clientConfig: ClientConfig) {
             accountSid: String,
             queueSid: String,
             callSid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountQueueMember> {
-            return dev.octri.showcase.twilio.methods.queues.QueuesMembers.fetchQueuesMembersWithRawResponse(
-                clientConfig,
-                accountSid,
-                queueSid,
-                callSid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.queues.QueuesMembers
+                .fetchQueuesMembersWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    queueSid,
+                    callSid,
+                    options,
+                )
         }
 
         /**
-         * Dequeues a specific member and starts the call's execution at the supplied URL. Provide `Url` as the
-         * destination, and use `Method` to choose whether request data is sent as form data or query parameters.
+         * Dequeues a specific member and starts the call's execution at the supplied URL. Provide
+         * `Url` as the destination, and use `Method` to choose whether request data is sent as form
+         * data or query parameters.
          *
-         * Dequeue a member from a queue and have the member's call begin executing the TwiML document at that URL
+         * Dequeue a member from a queue and have the member's call begin executing the TwiML
+         * document at that URL
          */
         suspend fun update(
             accountSid: String,
@@ -167,22 +183,23 @@ class QueuesMembersNamespace(private val clientConfig: ClientConfig) {
             callSid: String,
             url: String,
             method: UpdateQueuesMembersMethodEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountQueueMember> {
-            return dev.octri.showcase.twilio.methods.queues.QueuesMembers.updateQueuesMembersWithRawResponse(
-                clientConfig,
-                accountSid,
-                queueSid,
-                callSid,
-                url,
-                method,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.queues.QueuesMembers
+                .updateQueuesMembersWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    queueSid,
+                    callSid,
+                    url,
+                    method,
+                    options,
+                )
         }
 
         /**
-         * Lists members of a specific queue. Use the page parameters to navigate the results and review each member's
-         * call, position, and wait time.
+         * Lists members of a specific queue. Use the page parameters to navigate the results and
+         * review each member's call, position, and wait time.
          *
          * Retrieve the members of the queue
          */
@@ -192,18 +209,20 @@ class QueuesMembersNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.queues.QueuesMembers.ListQueuesMembersResponse> {
-            return dev.octri.showcase.twilio.methods.queues.QueuesMembers.listQueuesMembersWithRawResponse(
-                clientConfig,
-                accountSid,
-                queueSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.queues.QueuesMembers.ListQueuesMembersResponse
+        > {
+            return dev.octri.showcase.twilio.methods.queues.QueuesMembers
+                .listQueuesMembersWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    queueSid,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
-
     }
 }

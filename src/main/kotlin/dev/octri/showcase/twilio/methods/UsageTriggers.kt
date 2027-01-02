@@ -32,37 +32,44 @@ object UsageTriggers {
         @JsonProperty("previous_page_uri") val previousPageUri: String? = null,
         val start: Long? = null,
         val uri: String? = null,
-        @JsonProperty("usage_triggers") val usageTriggers: List<ApiV2010AccountUsageUsageTrigger>? = null
+        @JsonProperty("usage_triggers")
+        val usageTriggers: List<ApiV2010AccountUsageUsageTrigger>? = null,
     ) : SdkResource()
 
     /**
-     * Retrieves a specific usage trigger for the account identified by `AccountSid`. Use the `Sid` value to select the
-     * trigger whose configuration and current state you need to inspect.
+     * Retrieves a specific usage trigger for the account identified by `AccountSid`. Use the `Sid`
+     * value to select the trigger whose configuration and current state you need to inspect.
      *
      * Fetch and instance of a usage-trigger
      *
-     * @param accountSid The SID of the Account that created the UsageTrigger
-     *   resource to fetch.
-     * @param sid The Twilio-provided string that uniquely identifies the
-     *   UsageTrigger resource to fetch.
+     * @param accountSid The SID of the Account that created the UsageTrigger resource to fetch.
+     * @param sid The Twilio-provided string that uniquely identifies the UsageTrigger resource to
+     *   fetch.
      */
     suspend fun fetchUsageTriggers(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountUsageUsageTrigger {
         return fetchUsageTriggersWithRawResponse(clientConfig, accountSid, sid, options).data
     }
 
-    /** [fetchUsageTriggers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [fetchUsageTriggers], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun fetchUsageTriggersWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountUsageUsageTrigger> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -76,28 +83,26 @@ object UsageTriggers {
                     "/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
                 operationId = "fetchUsageTriggers",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates an existing usage trigger for an account. Supply the trigger fields you want to change, such as
-     * `CallbackUrl`, `CallbackMethod`, or `FriendlyName`; the request body is optional. The callback URL is used when
-     * the trigger fires.
+     * Updates an existing usage trigger for an account. Supply the trigger fields you want to
+     * change, such as `CallbackUrl`, `CallbackMethod`, or `FriendlyName`; the request body is
+     * optional. The callback URL is used when the trigger fires.
      *
      * Update an instance of a usage trigger
      *
-     * @param accountSid The SID of the Account that created the UsageTrigger
-     *   resources to update.
-     * @param sid The Twilio-provided string that uniquely identifies the
-     *   UsageTrigger resource to update.
-     * @param callbackMethod The HTTP method we should use to call `callback_url`.
-     *   Can be: `GET` or `POST` and the default is `POST`.
-     * @param callbackUrl The URL we should call using `callback_method` when the
-     *   trigger fires.
-     * @param friendlyName A descriptive string that you create to describe the
-     *   resource. It can be up to 64 characters long.
+     * @param accountSid The SID of the Account that created the UsageTrigger resources to update.
+     * @param sid The Twilio-provided string that uniquely identifies the UsageTrigger resource to
+     *   update.
+     * @param callbackMethod The HTTP method we should use to call `callback_url`. Can be: `GET` or
+     *   `POST` and the default is `POST`.
+     * @param callbackUrl The URL we should call using `callback_method` when the trigger fires.
+     * @param friendlyName A descriptive string that you create to describe the resource. It can be
+     *   up to 64 characters long.
      */
     suspend fun updateUsageTriggers(
         clientConfig: ClientConfig,
@@ -106,20 +111,24 @@ object UsageTriggers {
         callbackMethod: UpdateUsageTriggersCallbackMethodEnum? = null,
         callbackUrl: String? = null,
         friendlyName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountUsageUsageTrigger {
         return updateUsageTriggersWithRawResponse(
-            clientConfig,
-            accountSid,
-            sid,
-            callbackMethod,
-            callbackUrl,
-            friendlyName,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                sid,
+                callbackMethod,
+                callbackUrl,
+                friendlyName,
+                options,
+            )
+            .data
     }
 
-    /** [updateUsageTriggers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateUsageTriggers], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateUsageTriggersWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
@@ -127,9 +136,13 @@ object UsageTriggers {
         callbackMethod: UpdateUsageTriggersCallbackMethodEnum? = null,
         callbackUrl: String? = null,
         friendlyName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountUsageUsageTrigger> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -146,44 +159,51 @@ object UsageTriggers {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/Usage/Triggers" +
                     "/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "CallbackMethod" to SdkClient.omitIfNull(callbackMethod),
-                    "CallbackUrl" to SdkClient.omitIfNull(callbackUrl),
-                    "FriendlyName" to SdkClient.omitIfNull(friendlyName)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "CallbackMethod" to SdkClient.omitIfNull(callbackMethod),
+                        "CallbackUrl" to SdkClient.omitIfNull(callbackUrl),
+                        "FriendlyName" to SdkClient.omitIfNull(friendlyName),
+                    ),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "updateUsageTriggers",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes a specific usage trigger from an account. Use the account and trigger SIDs to identify the resource to
-     * remove. The deletion response has no content.
+     * Deletes a specific usage trigger from an account. Use the account and trigger SIDs to
+     * identify the resource to remove. The deletion response has no content.
      *
-     * @param accountSid The SID of the Account that created the UsageTrigger
-     *   resources to delete.
-     * @param sid The Twilio-provided string that uniquely identifies the
-     *   UsageTrigger resource to delete.
+     * @param accountSid The SID of the Account that created the UsageTrigger resources to delete.
+     * @param sid The Twilio-provided string that uniquely identifies the UsageTrigger resource to
+     *   delete.
      */
     suspend fun deleteUsageTriggers(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteUsageTriggersWithRawResponse(clientConfig, accountSid, sid, options).data
     }
 
-    /** [deleteUsageTriggers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteUsageTriggers], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteUsageTriggersWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -198,38 +218,35 @@ object UsageTriggers {
                 config = clientConfig,
                 operationId = "deleteUsageTriggers",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Creates a usage trigger for an account to monitor a usage category and value. Supply `CallbackUrl`,
-     * `TriggerValue`, and `UsageCategory`; choose `TriggerBy` and `Recurring` to configure what the trigger monitors
-     * and how often it can fire. The callback method defaults to `POST` when omitted.
+     * Creates a usage trigger for an account to monitor a usage category and value. Supply
+     * `CallbackUrl`, `TriggerValue`, and `UsageCategory`; choose `TriggerBy` and `Recurring` to
+     * configure what the trigger monitors and how often it can fire. The callback method defaults
+     * to `POST` when omitted.
      *
      * Create a new UsageTrigger
      *
      * @param accountSid The SID of the Account that will create the resource.
-     * @param callbackUrl The URL we should call using `callback_method` when the
-     *   trigger fires.
-     * @param triggerValue The usage value at which the trigger should fire. For
-     *   convenience, you can use an offset value such as `+30` to specify a
-     *   trigger_value that is 30 units more than the current usage value. Be sure to
-     *   urlencode a `+` as `%2B`.
-     * @param usageCategory The usage category that the trigger should watch. Use one
-     *   of the supported usage categories for this value.
-     * @param callbackMethod The HTTP method we should use to call `callback_url`.
-     *   Can be: `GET` or `POST` and the default is `POST`.
-     * @param friendlyName A descriptive string that you create to describe the
-     *   resource. It can be up to 64 characters long.
-     * @param recurring The frequency of a recurring UsageTrigger. Can be: `daily`,
-     *   `monthly`, or `yearly` for recurring triggers or empty for non-recurring
-     *   triggers. A trigger will only fire once during each period. Recurring times
-     *   are in GMT.
-     * @param triggerBy The field in the UsageRecord resource that fires the trigger.
-     *   Can be: `count`, `usage`, or `price`, as described in the UsageRecords
-     *   documentation.
+     * @param callbackUrl The URL we should call using `callback_method` when the trigger fires.
+     * @param triggerValue The usage value at which the trigger should fire. For convenience, you
+     *   can use an offset value such as `+30` to specify a trigger_value that is 30 units more than
+     *   the current usage value. Be sure to urlencode a `+` as `%2B`.
+     * @param usageCategory The usage category that the trigger should watch. Use one of the
+     *   supported usage categories for this value.
+     * @param callbackMethod The HTTP method we should use to call `callback_url`. Can be: `GET` or
+     *   `POST` and the default is `POST`.
+     * @param friendlyName A descriptive string that you create to describe the resource. It can be
+     *   up to 64 characters long.
+     * @param recurring The frequency of a recurring UsageTrigger. Can be: `daily`, `monthly`, or
+     *   `yearly` for recurring triggers or empty for non-recurring triggers. A trigger will only
+     *   fire once during each period. Recurring times are in GMT.
+     * @param triggerBy The field in the UsageRecord resource that fires the trigger. Can be:
+     *   `count`, `usage`, or `price`, as described in the UsageRecords documentation.
      */
     suspend fun createUsageTriggers(
         clientConfig: ClientConfig,
@@ -241,23 +258,27 @@ object UsageTriggers {
         friendlyName: String? = null,
         recurring: UsageTriggerEnumRecurring? = null,
         triggerBy: UsageTriggerEnumTriggerField? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountUsageUsageTrigger {
         return createUsageTriggersWithRawResponse(
-            clientConfig,
-            accountSid,
-            callbackUrl,
-            triggerValue,
-            usageCategory,
-            callbackMethod,
-            friendlyName,
-            recurring,
-            triggerBy,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                callbackUrl,
+                triggerValue,
+                usageCategory,
+                callbackMethod,
+                friendlyName,
+                recurring,
+                triggerBy,
+                options,
+            )
+            .data
     }
 
-    /** [createUsageTriggers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createUsageTriggers], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createUsageTriggersWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
@@ -268,9 +289,13 @@ object UsageTriggers {
         friendlyName: String? = null,
         recurring: UsageTriggerEnumRecurring? = null,
         triggerBy: UsageTriggerEnumTriggerField? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountUsageUsageTrigger> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateUri("CallbackUrl", callbackUrl)
@@ -282,40 +307,40 @@ object UsageTriggers {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/Usage" +
                     "/Triggers.json",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "CallbackUrl" to callbackUrl,
-                    "TriggerValue" to triggerValue,
-                    "UsageCategory" to usageCategory,
-                    "CallbackMethod" to SdkClient.omitIfNull(callbackMethod),
-                    "FriendlyName" to SdkClient.omitIfNull(friendlyName),
-                    "Recurring" to SdkClient.omitIfNull(recurring),
-                    "TriggerBy" to SdkClient.omitIfNull(triggerBy)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "CallbackUrl" to callbackUrl,
+                        "TriggerValue" to triggerValue,
+                        "UsageCategory" to usageCategory,
+                        "CallbackMethod" to SdkClient.omitIfNull(callbackMethod),
+                        "FriendlyName" to SdkClient.omitIfNull(friendlyName),
+                        "Recurring" to SdkClient.omitIfNull(recurring),
+                        "TriggerBy" to SdkClient.omitIfNull(triggerBy),
+                    ),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "createUsageTriggers",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists usage triggers belonging to an account. Filter the results by recurrence, trigger field, or usage category,
-     * and use the page parameters to navigate the results. The response includes pagination metadata and the matching
-     * usage triggers.
+     * Lists usage triggers belonging to an account. Filter the results by recurrence, trigger
+     * field, or usage category, and use the page parameters to navigate the results. The response
+     * includes pagination metadata and the matching usage triggers.
      *
      * Retrieve a list of usage-triggers belonging to the account used to make the request
      *
-     * @param accountSid The SID of the Account that created the UsageTrigger
-     *   resources to read.
-     * @param recurring The frequency of recurring UsageTriggers to read. Can be:
-     *   `daily`, `monthly`, or `yearly` to read recurring UsageTriggers. An empty
-     *   value or a value of `alltime` reads non-recurring UsageTriggers.
-     * @param triggerBy The trigger field of the UsageTriggers to read. Can be:
-     *   `count`, `usage`, or `price` as described in the UsageRecords documentation.
-     * @param usageCategory The usage category of the UsageTriggers to read. Must be
-     *   a supported usage categories.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the UsageTrigger resources to read.
+     * @param recurring The frequency of recurring UsageTriggers to read. Can be: `daily`,
+     *   `monthly`, or `yearly` to read recurring UsageTriggers. An empty value or a value of
+     *   `alltime` reads non-recurring UsageTriggers.
+     * @param triggerBy The trigger field of the UsageTriggers to read. Can be: `count`, `usage`, or
+     *   `price` as described in the UsageRecords documentation.
+     * @param usageCategory The usage category of the UsageTriggers to read. Must be a supported
+     *   usage categories.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -328,22 +353,26 @@ object UsageTriggers {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListUsageTriggersResponse {
         return listUsageTriggersWithRawResponse(
-            clientConfig,
-            accountSid,
-            recurring,
-            triggerBy,
-            usageCategory,
-            pageSize,
-            page,
-            pageToken,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                recurring,
+                triggerBy,
+                usageCategory,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
-    /** [listUsageTriggers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listUsageTriggers], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listUsageTriggersWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
@@ -353,13 +382,21 @@ object UsageTriggers {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListUsageTriggersResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -373,38 +410,38 @@ object UsageTriggers {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/Usage" +
                     "/Triggers.json",
                 config = clientConfig,
-                query = mapOf(
-                    "Recurring" to SdkClient.queryValue(recurring),
-                    "TriggerBy" to SdkClient.queryValue(triggerBy),
-                    "UsageCategory" to SdkClient.queryValue(usageCategory),
-                    "PageSize" to SdkClient.queryValue(pageSize),
-                    "Page" to SdkClient.queryValue(page),
-                    "PageToken" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "Recurring" to SdkClient.queryValue(recurring),
+                        "TriggerBy" to SdkClient.queryValue(triggerBy),
+                        "UsageCategory" to SdkClient.queryValue(usageCategory),
+                        "PageSize" to SdkClient.queryValue(pageSize),
+                        "Page" to SdkClient.queryValue(page),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listUsageTriggers",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists usage triggers belonging to an account. Filter the results by recurrence, trigger field, or usage category,
-     * and use the page parameters to navigate the results. The response includes pagination metadata and the matching
-     * usage triggers.
+     * Lists usage triggers belonging to an account. Filter the results by recurrence, trigger
+     * field, or usage category, and use the page parameters to navigate the results. The response
+     * includes pagination metadata and the matching usage triggers.
      *
      * Retrieve a list of usage-triggers belonging to the account used to make the request
      *
-     * @param accountSid The SID of the Account that created the UsageTrigger
-     *   resources to read.
-     * @param recurring The frequency of recurring UsageTriggers to read. Can be:
-     *   `daily`, `monthly`, or `yearly` to read recurring UsageTriggers. An empty
-     *   value or a value of `alltime` reads non-recurring UsageTriggers.
-     * @param triggerBy The trigger field of the UsageTriggers to read. Can be:
-     *   `count`, `usage`, or `price` as described in the UsageRecords documentation.
-     * @param usageCategory The usage category of the UsageTriggers to read. Must be
-     *   a supported usage categories.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the UsageTrigger resources to read.
+     * @param recurring The frequency of recurring UsageTriggers to read. Can be: `daily`,
+     *   `monthly`, or `yearly` to read recurring UsageTriggers. An empty value or a value of
+     *   `alltime` reads non-recurring UsageTriggers.
+     * @param triggerBy The trigger field of the UsageTriggers to read. Can be: `count`, `usage`, or
+     *   `price` as described in the UsageRecords documentation.
+     * @param usageCategory The usage category of the UsageTriggers to read. Must be a supported
+     *   usage categories.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -417,7 +454,7 @@ object UsageTriggers {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountUsageUsageTrigger> =
         sdkItems(
             listUsageTriggersPages(
@@ -429,7 +466,7 @@ object UsageTriggers {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         )
 
@@ -443,34 +480,38 @@ object UsageTriggers {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListUsageTriggersResponse, ApiV2010AccountUsageUsageTrigger>> =
         sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listUsageTriggersWithRawResponse(
-                clientConfig,
-                accountSid,
-                recurring,
-                triggerBy,
-                usageCategory,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<ListUsageTriggersResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listUsageTriggers",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.usageTriggers.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
-
+            val response =
+                if (position == null)
+                    listUsageTriggersWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        recurring,
+                        triggerBy,
+                        usageCategory,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<ListUsageTriggersResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listUsageTriggers",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.usageTriggers.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 }

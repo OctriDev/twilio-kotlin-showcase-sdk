@@ -9,99 +9,78 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.twilio.SdkResource
 
 data class ApiV2010AccountRecording(
-    /**
-     * The SID of the Account that created the Recording resource.
-     */
+    /** The SID of the Account that created the Recording resource. */
     @JsonProperty("account_sid") val accountSid: String? = null,
-    /**
-     * The API version used during the recording.
-     */
+    /** The API version used during the recording. */
     @JsonProperty("api_version") val apiVersion: String? = null,
     /**
-     * The SID of the Call the Recording resource is associated with. This will always refer to the parent leg of a
-     * two-leg call.
+     * The SID of the Call the Recording resource is associated with. This will always refer to the
+     * parent leg of a two-leg call.
      */
     @JsonProperty("call_sid") val callSid: String? = null,
     /**
-     * The Conference SID that identifies the conference associated with the recording, if a conference recording.
+     * The Conference SID that identifies the conference associated with the recording, if a
+     * conference recording.
      */
     @JsonProperty("conference_sid") val conferenceSid: String? = null,
-    /**
-     * The date and time in GMT that the resource was created specified in RFC 2822 format.
-     */
+    /** The date and time in GMT that the resource was created specified in RFC 2822 format. */
     @JsonProperty("date_created") val dateCreated: String? = null,
-    /**
-     * The date and time in GMT that the resource was last updated specified in RFC 2822 format.
-     */
+    /** The date and time in GMT that the resource was last updated specified in RFC 2822 format. */
     @JsonProperty("date_updated") val dateUpdated: String? = null,
-    /**
-     * The start time of the recording in GMT and in RFC 2822 format.
-     */
+    /** The start time of the recording in GMT and in RFC 2822 format. */
     @JsonProperty("start_time") val startTime: String? = null,
-    /**
-     * The length of the recording in seconds.
-     */
+    /** The length of the recording in seconds. */
     val duration: String? = null,
-    /**
-     * The unique string that that we created to identify the Recording resource.
-     */
+    /** The unique string that that we created to identify the Recording resource. */
     val sid: String? = null,
-    /**
-     * The one-time cost of creating the recording in the `price_unit` currency.
-     */
+    /** The one-time cost of creating the recording in the `price_unit` currency. */
     val price: String? = null,
-    /**
-     * The currency used in the `price` property. Example: `USD`.
-     */
+    /** The currency used in the `price` property. Example: `USD`. */
     @JsonProperty("price_unit") val priceUnit: String? = null,
     /**
-     * The status of the recording. Can be: `processing`, `completed`, `absent` or `deleted`. For information about more
-     * detailed statuses on in-progress recordings, check out how to Update a Recording Resource.
+     * The status of the recording. Can be: `processing`, `completed`, `absent` or `deleted`. For
+     * information about more detailed statuses on in-progress recordings, check out how to Update a
+     * Recording Resource.
      */
     val status: RecordingEnumStatus? = null,
     /**
-     * The number of channels in the recording resource. For information on specifying the number of channels in the
-     * downloaded recording file, check out Fetch a Recording’s media file.
+     * The number of channels in the recording resource. For information on specifying the number of
+     * channels in the downloaded recording file, check out Fetch a Recording’s media file.
      */
     val channels: Long? = null,
     /**
-     * How the recording was created. Can be: `DialVerb`, `Conference`, `OutboundAPI`, `Trunking`, `RecordVerb`,
-     * `StartCallRecordingAPI`, and `StartConferenceRecordingAPI`.
+     * How the recording was created. Can be: `DialVerb`, `Conference`, `OutboundAPI`, `Trunking`,
+     * `RecordVerb`, `StartCallRecordingAPI`, and `StartConferenceRecordingAPI`.
      */
     val source: RecordingEnumSource? = null,
     /**
-     * The error code that describes why the recording is `absent`. The error code is described in our Error Dictionary.
-     * This value is null if the recording `status` is not `absent`.
+     * The error code that describes why the recording is `absent`. The error code is described in
+     * our Error Dictionary. This value is null if the recording `status` is not `absent`.
      */
     @JsonProperty("error_code") val errorCode: Long? = null,
-    /**
-     * The URI of the resource, relative to `api.twilio.com`.
-     */
+    /** The URI of the resource, relative to `api.twilio.com`. */
     val uri: String? = null,
-    /**
-     * How to decrypt the recording if it was encrypted using Call Recording Encryption feature.
-     */
+    /** How to decrypt the recording if it was encrypted using Call Recording Encryption feature. */
     @JsonProperty("encryption_details") val encryptionDetails: Any? = null,
-    /**
-     * A list of related resources identified by their relative URIs.
-     */
+    /** A list of related resources identified by their relative URIs. */
     @JsonProperty("subresource_uris") val subresourceUris: Map<String, Any>? = null,
     /**
-     * The URL of the media file associated with this recording resource. When stored externally, this is the full URL
-     * location of the media file.
+     * The URL of the media file associated with this recording resource. When stored externally,
+     * this is the full URL location of the media file.
      */
-    @JsonProperty("media_url") val mediaUrl: String? = null
+    @JsonProperty("media_url") val mediaUrl: String? = null,
 ) : SdkResource()
 
 /**
- * The status of the recording. Can be: `processing`, `completed`, `absent` or `deleted`. For information about more
- * detailed statuses on in-progress recordings, check out how to Update a Recording Resource.
+ * The status of the recording. Can be: `processing`, `completed`, `absent` or `deleted`. For
+ * information about more detailed statuses on in-progress recordings, check out how to Update a
+ * Recording Resource.
  */
-class RecordingEnumStatus private constructor(
-    @get:JsonValue val value: String,
-) {
+class RecordingEnumStatus private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is RecordingEnumStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -115,19 +94,20 @@ class RecordingEnumStatus private constructor(
         @JvmField val DELETED = RecordingEnumStatus("deleted")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RecordingEnumStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = RecordingEnumStatus(value)
     }
 }
 
 /**
- * How the recording was created. Can be: `DialVerb`, `Conference`, `OutboundAPI`, `Trunking`, `RecordVerb`,
- * `StartCallRecordingAPI`, and `StartConferenceRecordingAPI`.
+ * How the recording was created. Can be: `DialVerb`, `Conference`, `OutboundAPI`, `Trunking`,
+ * `RecordVerb`, `StartCallRecordingAPI`, and `StartConferenceRecordingAPI`.
  */
-class RecordingEnumSource private constructor(
-    @get:JsonValue val value: String,
-) {
+class RecordingEnumSource private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is RecordingEnumSource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -138,9 +118,11 @@ class RecordingEnumSource private constructor(
         @JvmField val TRUNKING = RecordingEnumSource("Trunking")
         @JvmField val RECORDVERB = RecordingEnumSource("RecordVerb")
         @JvmField val STARTCALLRECORDINGAPI = RecordingEnumSource("StartCallRecordingAPI")
-        @JvmField val STARTCONFERENCERECORDINGAPI = RecordingEnumSource("StartConferenceRecordingAPI")
+        @JvmField
+        val STARTCONFERENCERECORDINGAPI = RecordingEnumSource("StartConferenceRecordingAPI")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RecordingEnumSource(value)
+        @JvmStatic
+        fun fromValue(value: String) = RecordingEnumSource(value)
     }
 }

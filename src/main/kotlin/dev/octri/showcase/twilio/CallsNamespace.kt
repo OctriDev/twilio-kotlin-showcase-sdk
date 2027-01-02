@@ -27,6 +27,7 @@ class CallsNamespace(private val clientConfig: ClientConfig) {
     val streams: CallsStreamsNamespace
     val userDefinedMessages: CallsUserDefinedMessagesNamespace
     val userDefinedMessageSubscriptions: CallsUserDefinedMessageSubscriptionsNamespace
+
     init {
         events = CallsEventsNamespace(clientConfig)
         notifications = CallsNotificationsNamespace(clientConfig)
@@ -36,11 +37,11 @@ class CallsNamespace(private val clientConfig: ClientConfig) {
         siprec = CallsSiprecNamespace(clientConfig)
         streams = CallsStreamsNamespace(clientConfig)
         userDefinedMessages = CallsUserDefinedMessagesNamespace(clientConfig)
-        userDefinedMessageSubscriptions = CallsUserDefinedMessageSubscriptionsNamespace(clientConfig)
+        userDefinedMessageSubscriptions =
+            CallsUserDefinedMessageSubscriptionsNamespace(clientConfig)
     }
-    /**
-     * Create a new outgoing call to phones, SIP-enabled endpoints or Twilio Client connections
-     */
+
+    /** Create a new outgoing call to phones, SIP-enabled endpoints or Twilio Client connections */
     suspend fun create(
         accountSid: String,
         to: String,
@@ -81,7 +82,7 @@ class CallsNamespace(private val clientConfig: ClientConfig) {
         url: String? = null,
         twiml: String? = null,
         applicationSid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountCall {
         return dev.octri.showcase.twilio.methods.Calls.createCalls(
             clientConfig,
@@ -124,13 +125,14 @@ class CallsNamespace(private val clientConfig: ClientConfig) {
             url,
             twiml,
             applicationSid,
-            options
+            options,
         )
     }
 
     /**
-     * Lists calls made to and from a specified account. Filter the results by caller, recipient, parent call, status,
-     * or start and end times. Use the page parameters to navigate through the results.
+     * Lists calls made to and from a specified account. Filter the results by caller, recipient,
+     * parent call, status, or start and end times. Use the page parameters to navigate through the
+     * results.
      *
      * Retrieves a collection of calls made to and from your account
      */
@@ -149,7 +151,7 @@ class CallsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.Calls.ListCallsResponse {
         return dev.octri.showcase.twilio.methods.Calls.listCalls(
             clientConfig,
@@ -167,13 +169,14 @@ class CallsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists calls made to and from a specified account. Filter the results by caller, recipient, parent call, status,
-     * or start and end times. Use the page parameters to navigate through the results.
+     * Lists calls made to and from a specified account. Filter the results by caller, recipient,
+     * parent call, status, or start and end times. Use the page parameters to navigate through the
+     * results.
      *
      * Retrieves a collection of calls made to and from your account
      */
@@ -192,7 +195,7 @@ class CallsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountCall> {
         return dev.octri.showcase.twilio.methods.Calls.listCallsPaginated(
             clientConfig,
@@ -210,13 +213,14 @@ class CallsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists calls made to and from a specified account. Filter the results by caller, recipient, parent call, status,
-     * or start and end times. Use the page parameters to navigate through the results.
+     * Lists calls made to and from a specified account. Filter the results by caller, recipient,
+     * parent call, status, or start and end times. Use the page parameters to navigate through the
+     * results.
      *
      * Retrieves a collection of calls made to and from your account
      */
@@ -235,8 +239,10 @@ class CallsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.Calls.ListCallsResponse, ApiV2010AccountCall>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<dev.octri.showcase.twilio.methods.Calls.ListCallsResponse, ApiV2010AccountCall>
+    > {
         return dev.octri.showcase.twilio.methods.Calls.listCallsPages(
             clientConfig,
             accountSid,
@@ -253,32 +259,48 @@ class CallsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Delete a Call record from your account. Once the record is deleted, it will no longer appear in the API and
-     * Account Portal logs.
+     * Delete a Call record from your account. Once the record is deleted, it will no longer appear
+     * in the API and Account Portal logs.
      */
     suspend fun delete(accountSid: String, sid: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.twilio.methods.Calls.deleteCalls(clientConfig, accountSid, sid, options)
+        return dev.octri.showcase.twilio.methods.Calls.deleteCalls(
+            clientConfig,
+            accountSid,
+            sid,
+            options,
+        )
     }
 
     /**
-     * Retrieves a specific call from an account. Provide the account SID and call SID to identify the call whose
-     * details you need. The response includes call status and timing information when available.
+     * Retrieves a specific call from an account. Provide the account SID and call SID to identify
+     * the call whose details you need. The response includes call status and timing information
+     * when available.
      *
      * Fetch the call specified by the provided Call SID
      */
-    suspend fun fetch(accountSid: String, sid: String, options: RequestOptions? = null): ApiV2010AccountCall {
-        return dev.octri.showcase.twilio.methods.Calls.fetchCalls(clientConfig, accountSid, sid, options)
+    suspend fun fetch(
+        accountSid: String,
+        sid: String,
+        options: RequestOptions? = null,
+    ): ApiV2010AccountCall {
+        return dev.octri.showcase.twilio.methods.Calls.fetchCalls(
+            clientConfig,
+            accountSid,
+            sid,
+            options,
+        )
     }
 
     /**
-     * Updates a call by redirecting it to new TwiML instructions or by terminating it. Provide either a `Url` to
-     * retrieve instructions from or `Twiml` instructions directly; these fields are mutually exclusive. Use `Status` to
-     * cancel or complete the call, or configure callback and request-method settings for a redirect.
+     * Updates a call by redirecting it to new TwiML instructions or by terminating it. Provide
+     * either a `Url` to retrieve instructions from or `Twiml` instructions directly; these fields
+     * are mutually exclusive. Use `Status` to cancel or complete the call, or configure callback
+     * and request-method settings for a redirect.
      *
      * Initiates a call redirect or terminates a call
      */
@@ -294,7 +316,7 @@ class CallsNamespace(private val clientConfig: ClientConfig) {
         statusCallbackMethod: UpdateCallsStatusCallbackMethodEnum? = null,
         twiml: String? = null,
         timeLimit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountCall {
         return dev.octri.showcase.twilio.methods.Calls.updateCalls(
             clientConfig,
@@ -309,14 +331,19 @@ class CallsNamespace(private val clientConfig: ClientConfig) {
             statusCallbackMethod,
             twiml,
             timeLimit,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [CallsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [CallsNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
          * Create a new outgoing call to phones, SIP-enabled endpoints or Twilio Client connections
@@ -361,7 +388,7 @@ class CallsNamespace(private val clientConfig: ClientConfig) {
             url: String? = null,
             twiml: String? = null,
             applicationSid: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountCall> {
             return dev.octri.showcase.twilio.methods.Calls.createCallsWithRawResponse(
                 clientConfig,
@@ -404,13 +431,14 @@ class CallsNamespace(private val clientConfig: ClientConfig) {
                 url,
                 twiml,
                 applicationSid,
-                options
+                options,
             )
         }
 
         /**
-         * Lists calls made to and from a specified account. Filter the results by caller, recipient, parent call,
-         * status, or start and end times. Use the page parameters to navigate through the results.
+         * Lists calls made to and from a specified account. Filter the results by caller,
+         * recipient, parent call, status, or start and end times. Use the page parameters to
+         * navigate through the results.
          *
          * Retrieves a collection of calls made to and from your account
          */
@@ -429,7 +457,7 @@ class CallsNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.twilio.methods.Calls.ListCallsResponse> {
             return dev.octri.showcase.twilio.methods.Calls.listCallsWithRawResponse(
                 clientConfig,
@@ -447,46 +475,52 @@ class CallsNamespace(private val clientConfig: ClientConfig) {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         }
 
         /**
-         * Delete a Call record from your account. Once the record is deleted, it will no longer appear in the API and
-         * Account Portal logs.
+         * Delete a Call record from your account. Once the record is deleted, it will no longer
+         * appear in the API and Account Portal logs.
          */
-        suspend fun delete(accountSid: String, sid: String, options: RequestOptions? = null): SdkResponse<Unit> {
+        suspend fun delete(
+            accountSid: String,
+            sid: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
             return dev.octri.showcase.twilio.methods.Calls.deleteCallsWithRawResponse(
                 clientConfig,
                 accountSid,
                 sid,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a specific call from an account. Provide the account SID and call SID to identify the call whose
-         * details you need. The response includes call status and timing information when available.
+         * Retrieves a specific call from an account. Provide the account SID and call SID to
+         * identify the call whose details you need. The response includes call status and timing
+         * information when available.
          *
          * Fetch the call specified by the provided Call SID
          */
         suspend fun fetch(
             accountSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountCall> {
             return dev.octri.showcase.twilio.methods.Calls.fetchCallsWithRawResponse(
                 clientConfig,
                 accountSid,
                 sid,
-                options
+                options,
             )
         }
 
         /**
-         * Updates a call by redirecting it to new TwiML instructions or by terminating it. Provide either a `Url` to
-         * retrieve instructions from or `Twiml` instructions directly; these fields are mutually exclusive. Use
-         * `Status` to cancel or complete the call, or configure callback and request-method settings for a redirect.
+         * Updates a call by redirecting it to new TwiML instructions or by terminating it. Provide
+         * either a `Url` to retrieve instructions from or `Twiml` instructions directly; these
+         * fields are mutually exclusive. Use `Status` to cancel or complete the call, or configure
+         * callback and request-method settings for a redirect.
          *
          * Initiates a call redirect or terminates a call
          */
@@ -502,7 +536,7 @@ class CallsNamespace(private val clientConfig: ClientConfig) {
             statusCallbackMethod: UpdateCallsStatusCallbackMethodEnum? = null,
             twiml: String? = null,
             timeLimit: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountCall> {
             return dev.octri.showcase.twilio.methods.Calls.updateCallsWithRawResponse(
                 clientConfig,
@@ -517,9 +551,8 @@ class CallsNamespace(private val clientConfig: ClientConfig) {
                 statusCallbackMethod,
                 twiml,
                 timeLimit,
-                options
+                options,
             )
         }
-
     }
 }

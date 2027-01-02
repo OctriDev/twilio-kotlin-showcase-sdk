@@ -9,42 +9,33 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.twilio.SdkResource
 
 data class ApiV2010AccountCallRealtimeTranscription(
-    /**
-     * The SID of the Transcription resource.
-     */
+    /** The SID of the Transcription resource. */
     val sid: String? = null,
-    /**
-     * The SID of the Account that created this Transcription resource.
-     */
+    /** The SID of the Account that created this Transcription resource. */
     @JsonProperty("account_sid") val accountSid: String? = null,
-    /**
-     * The SID of the Call the Transcription resource is associated with.
-     */
+    /** The SID of the Call the Transcription resource is associated with. */
     @JsonProperty("call_sid") val callSid: String? = null,
     /**
-     * The user-specified name of this Transcription, if one was given when the Transcription was created. This may be
-     * used to stop the Transcription.
+     * The user-specified name of this Transcription, if one was given when the Transcription was
+     * created. This may be used to stop the Transcription.
      */
     val name: String? = null,
-    /**
-     * The status - one of `stopped`, `in-flight`
-     */
+    /** The status - one of `stopped`, `in-flight` */
     val status: RealtimeTranscriptionEnumStatus? = null,
     /**
      * The date and time in GMT that this resource was last updated, specified in RFC 2822 format.
      */
     @JsonProperty("date_updated") val dateUpdated: String? = null,
-    val uri: String? = null
+    val uri: String? = null,
 ) : SdkResource()
 
-/**
- * The status - one of `stopped`, `in-flight`
- */
-class RealtimeTranscriptionEnumStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RealtimeTranscriptionEnumStatus && value == other.value
+/** The status - one of `stopped`, `in-flight` */
+class RealtimeTranscriptionEnumStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RealtimeTranscriptionEnumStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -53,6 +44,7 @@ class RealtimeTranscriptionEnumStatus private constructor(
         @JvmField val STOPPED = RealtimeTranscriptionEnumStatus("stopped")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeTranscriptionEnumStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = RealtimeTranscriptionEnumStatus(value)
     }
 }

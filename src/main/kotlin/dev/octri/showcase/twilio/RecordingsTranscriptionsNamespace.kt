@@ -8,41 +8,49 @@ import kotlinx.coroutines.flow.Flow
 
 class RecordingsTranscriptionsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves a transcription created from a recording. Use the account, recording, and transcription SIDs to
-     * identify it, then inspect its status and transcription text when available.
+     * Retrieves a transcription created from a recording. Use the account, recording, and
+     * transcription SIDs to identify it, then inspect its status and transcription text when
+     * available.
      */
     suspend fun fetch(
         accountSid: String,
         recordingSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountRecordingRecordingTranscription {
-        return dev.octri.showcase.twilio.methods.recordings.RecordingsTranscriptions.fetchRecordingsTranscriptions(
-            clientConfig,
-            accountSid,
-            recordingSid,
-            sid,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.recordings.RecordingsTranscriptions
+            .fetchRecordingsTranscriptions(
+                clientConfig,
+                accountSid,
+                recordingSid,
+                sid,
+                options,
+            )
     }
 
     /**
-     * Deletes a transcription created from a recording. Identify the transcription using the account, recording, and
-     * transcription SIDs.
+     * Deletes a transcription created from a recording. Identify the transcription using the
+     * account, recording, and transcription SIDs.
      */
-    suspend fun delete(accountSid: String, recordingSid: String, sid: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.twilio.methods.recordings.RecordingsTranscriptions.deleteRecordingsTranscriptions(
-            clientConfig,
-            accountSid,
-            recordingSid,
-            sid,
-            options
-        )
+    suspend fun delete(
+        accountSid: String,
+        recordingSid: String,
+        sid: String,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.twilio.methods.recordings.RecordingsTranscriptions
+            .deleteRecordingsTranscriptions(
+                clientConfig,
+                accountSid,
+                recordingSid,
+                sid,
+                options,
+            )
     }
 
     /**
-     * Lists transcriptions associated with a specific recording. Use `PageSize`, `Page`, and `PageToken` to control
-     * pagination; `PageSize` defaults to 50 when omitted.
+     * Lists transcriptions associated with a specific recording. Use `PageSize`, `Page`, and
+     * `PageToken` to control pagination; `PageSize` defaults to 50 when omitted.
      */
     suspend fun list(
         accountSid: String,
@@ -50,22 +58,23 @@ class RecordingsTranscriptionsNamespace(private val clientConfig: ClientConfig) 
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.recordings.RecordingsTranscriptions.ListRecordingsTranscriptionsResponse {
-        return dev.octri.showcase.twilio.methods.recordings.RecordingsTranscriptions.listRecordingsTranscriptions(
-            clientConfig,
-            accountSid,
-            recordingSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.recordings.RecordingsTranscriptions
+            .listRecordingsTranscriptions(
+                clientConfig,
+                accountSid,
+                recordingSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists transcriptions associated with a specific recording. Use `PageSize`, `Page`, and `PageToken` to control
-     * pagination; `PageSize` defaults to 50 when omitted.
+     * Lists transcriptions associated with a specific recording. Use `PageSize`, `Page`, and
+     * `PageToken` to control pagination; `PageSize` defaults to 50 when omitted.
      */
     fun listPaginated(
         accountSid: String,
@@ -73,22 +82,23 @@ class RecordingsTranscriptionsNamespace(private val clientConfig: ClientConfig) 
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountRecordingRecordingTranscription> {
-        return dev.octri.showcase.twilio.methods.recordings.RecordingsTranscriptions.listRecordingsTranscriptionsPaginated(
-            clientConfig,
-            accountSid,
-            recordingSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.recordings.RecordingsTranscriptions
+            .listRecordingsTranscriptionsPaginated(
+                clientConfig,
+                accountSid,
+                recordingSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists transcriptions associated with a specific recording. Use `PageSize`, `Page`, and `PageToken` to control
-     * pagination; `PageSize` defaults to 50 when omitted.
+     * Lists transcriptions associated with a specific recording. Use `PageSize`, `Page`, and
+     * `PageToken` to control pagination; `PageSize` defaults to 50 when omitted.
      */
     fun listPages(
         accountSid: String,
@@ -96,67 +106,80 @@ class RecordingsTranscriptionsNamespace(private val clientConfig: ClientConfig) 
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.recordings.RecordingsTranscriptions.ListRecordingsTranscriptionsResponse, ApiV2010AccountRecordingRecordingTranscription>> {
-        return dev.octri.showcase.twilio.methods.recordings.RecordingsTranscriptions.listRecordingsTranscriptionsPages(
-            clientConfig,
-            accountSid,
-            recordingSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.recordings.RecordingsTranscriptions.ListRecordingsTranscriptionsResponse,
+            ApiV2010AccountRecordingRecordingTranscription,
+        >
+    > {
+        return dev.octri.showcase.twilio.methods.recordings.RecordingsTranscriptions
+            .listRecordingsTranscriptionsPages(
+                clientConfig,
+                accountSid,
+                recordingSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [RecordingsTranscriptionsNamespace], returning the [SdkResponse] envelope around each result.
+     * The operations of [RecordingsTranscriptionsNamespace], returning the [SdkResponse] envelope
+     * around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves a transcription created from a recording. Use the account, recording, and transcription SIDs to
-         * identify it, then inspect its status and transcription text when available.
+         * Retrieves a transcription created from a recording. Use the account, recording, and
+         * transcription SIDs to identify it, then inspect its status and transcription text when
+         * available.
          */
         suspend fun fetch(
             accountSid: String,
             recordingSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountRecordingRecordingTranscription> {
-            return dev.octri.showcase.twilio.methods.recordings.RecordingsTranscriptions.fetchRecordingsTranscriptionsWithRawResponse(
-                clientConfig,
-                accountSid,
-                recordingSid,
-                sid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.recordings.RecordingsTranscriptions
+                .fetchRecordingsTranscriptionsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    recordingSid,
+                    sid,
+                    options,
+                )
         }
 
         /**
-         * Deletes a transcription created from a recording. Identify the transcription using the account, recording,
-         * and transcription SIDs.
+         * Deletes a transcription created from a recording. Identify the transcription using the
+         * account, recording, and transcription SIDs.
          */
         suspend fun delete(
             accountSid: String,
             recordingSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.twilio.methods.recordings.RecordingsTranscriptions.deleteRecordingsTranscriptionsWithRawResponse(
-                clientConfig,
-                accountSid,
-                recordingSid,
-                sid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.recordings.RecordingsTranscriptions
+                .deleteRecordingsTranscriptionsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    recordingSid,
+                    sid,
+                    options,
+                )
         }
 
         /**
-         * Lists transcriptions associated with a specific recording. Use `PageSize`, `Page`, and `PageToken` to control
-         * pagination; `PageSize` defaults to 50 when omitted.
+         * Lists transcriptions associated with a specific recording. Use `PageSize`, `Page`, and
+         * `PageToken` to control pagination; `PageSize` defaults to 50 when omitted.
          */
         suspend fun list(
             accountSid: String,
@@ -164,18 +187,20 @@ class RecordingsTranscriptionsNamespace(private val clientConfig: ClientConfig) 
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.recordings.RecordingsTranscriptions.ListRecordingsTranscriptionsResponse> {
-            return dev.octri.showcase.twilio.methods.recordings.RecordingsTranscriptions.listRecordingsTranscriptionsWithRawResponse(
-                clientConfig,
-                accountSid,
-                recordingSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.recordings.RecordingsTranscriptions.ListRecordingsTranscriptionsResponse
+        > {
+            return dev.octri.showcase.twilio.methods.recordings.RecordingsTranscriptions
+                .listRecordingsTranscriptionsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    recordingSid,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
-
     }
 }

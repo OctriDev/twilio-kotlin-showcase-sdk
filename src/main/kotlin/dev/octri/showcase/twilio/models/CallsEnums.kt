@@ -7,15 +7,16 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * The HTTP method we should use when calling the `async_amd_status_callback` URL. Can be: `GET` or `POST` and the
- * default is `POST`.
+ * The HTTP method we should use when calling the `async_amd_status_callback` URL. Can be: `GET` or
+ * `POST` and the default is `POST`.
  */
-class CreateCallsAsyncAmdStatusCallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateCallsAsyncAmdStatusCallbackMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateCallsAsyncAmdStatusCallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -24,19 +25,21 @@ class CreateCallsAsyncAmdStatusCallbackMethodEnum private constructor(
         @JvmField val POST = CreateCallsAsyncAmdStatusCallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateCallsAsyncAmdStatusCallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateCallsAsyncAmdStatusCallbackMethodEnum(value)
     }
 }
 
 /**
- * The HTTP method that we should use to request the `fallback_url`. Can be: `GET` or `POST` and the default is `POST`.
- * If an `application_sid` parameter is present, this parameter is ignored.
+ * The HTTP method that we should use to request the `fallback_url`. Can be: `GET` or `POST` and the
+ * default is `POST`. If an `application_sid` parameter is present, this parameter is ignored.
  */
-class CreateCallsFallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateCallsFallbackMethodEnum && value == other.value
+class CreateCallsFallbackMethodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateCallsFallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -45,19 +48,22 @@ class CreateCallsFallbackMethodEnum private constructor(
         @JvmField val POST = CreateCallsFallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateCallsFallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateCallsFallbackMethodEnum(value)
     }
 }
 
 /**
- * The HTTP method we should use when calling the `url` parameter's value. Can be: `GET` or `POST` and the default is
- * `POST`. If an `application_sid` parameter is present, this parameter is ignored.
+ * The HTTP method we should use when calling the `url` parameter's value. Can be: `GET` or `POST`
+ * and the default is `POST`. If an `application_sid` parameter is present, this parameter is
+ * ignored.
  */
-class CreateCallsMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateCallsMethodEnum && value == other.value
+class CreateCallsMethodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateCallsMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -66,20 +72,22 @@ class CreateCallsMethodEnum private constructor(
         @JvmField val POST = CreateCallsMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateCallsMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateCallsMethodEnum(value)
     }
 }
 
 /**
- * The HTTP method we should use when calling the `recording_status_callback` URL. Can be: `GET` or `POST` and the
- * default is `POST`.
+ * The HTTP method we should use when calling the `recording_status_callback` URL. Can be: `GET` or
+ * `POST` and the default is `POST`.
  */
-class CreateCallsRecordingStatusCallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateCallsRecordingStatusCallbackMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateCallsRecordingStatusCallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -88,19 +96,21 @@ class CreateCallsRecordingStatusCallbackMethodEnum private constructor(
         @JvmField val POST = CreateCallsRecordingStatusCallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateCallsRecordingStatusCallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateCallsRecordingStatusCallbackMethodEnum(value)
     }
 }
 
 /**
- * The HTTP method we should use when calling the `status_callback` URL. Can be: `GET` or `POST` and the default is
- * `POST`. If an `application_sid` parameter is present, this parameter is ignored.
+ * The HTTP method we should use when calling the `status_callback` URL. Can be: `GET` or `POST` and
+ * the default is `POST`. If an `application_sid` parameter is present, this parameter is ignored.
  */
-class CreateCallsStatusCallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateCallsStatusCallbackMethodEnum && value == other.value
+class CreateCallsStatusCallbackMethodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateCallsStatusCallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -109,19 +119,21 @@ class CreateCallsStatusCallbackMethodEnum private constructor(
         @JvmField val POST = CreateCallsStatusCallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateCallsStatusCallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateCallsStatusCallbackMethodEnum(value)
     }
 }
 
 /**
- * The HTTP method that we should use to request the `fallback_url`. Can be: `GET` or `POST` and the default is `POST`.
- * If an `application_sid` parameter is present, this parameter is ignored.
+ * The HTTP method that we should use to request the `fallback_url`. Can be: `GET` or `POST` and the
+ * default is `POST`. If an `application_sid` parameter is present, this parameter is ignored.
  */
-class UpdateCallsFallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateCallsFallbackMethodEnum && value == other.value
+class UpdateCallsFallbackMethodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateCallsFallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -130,19 +142,21 @@ class UpdateCallsFallbackMethodEnum private constructor(
         @JvmField val POST = UpdateCallsFallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateCallsFallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateCallsFallbackMethodEnum(value)
     }
 }
 
 /**
- * The HTTP method we should use when calling the `url`. Can be: `GET` or `POST` and the default is `POST`. If an
- * `application_sid` parameter is present, this parameter is ignored.
+ * The HTTP method we should use when calling the `url`. Can be: `GET` or `POST` and the default is
+ * `POST`. If an `application_sid` parameter is present, this parameter is ignored.
  */
-class UpdateCallsMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateCallsMethodEnum && value == other.value
+class UpdateCallsMethodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateCallsMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -151,19 +165,22 @@ class UpdateCallsMethodEnum private constructor(
         @JvmField val POST = UpdateCallsMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateCallsMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateCallsMethodEnum(value)
     }
 }
 
 /**
- * The HTTP method we should use when requesting the `status_callback` URL. Can be: `GET` or `POST` and the default is
- * `POST`. If an `application_sid` parameter is present, this parameter is ignored.
+ * The HTTP method we should use when requesting the `status_callback` URL. Can be: `GET` or `POST`
+ * and the default is `POST`. If an `application_sid` parameter is present, this parameter is
+ * ignored.
  */
-class UpdateCallsStatusCallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateCallsStatusCallbackMethodEnum && value == other.value
+class UpdateCallsStatusCallbackMethodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateCallsStatusCallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -172,6 +189,7 @@ class UpdateCallsStatusCallbackMethodEnum private constructor(
         @JvmField val POST = UpdateCallsStatusCallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateCallsStatusCallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateCallsStatusCallbackMethodEnum(value)
     }
 }

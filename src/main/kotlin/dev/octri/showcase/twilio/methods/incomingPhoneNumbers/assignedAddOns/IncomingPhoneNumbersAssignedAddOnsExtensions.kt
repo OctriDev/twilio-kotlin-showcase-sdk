@@ -28,23 +28,23 @@ object IncomingPhoneNumbersAssignedAddOnsExtensions {
         @JsonProperty("previous_page_uri") val previousPageUri: String? = null,
         val start: Long? = null,
         val uri: String? = null,
-        val extensions: List<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension>? =
-            null
+        val extensions:
+            List<
+                ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension
+            >? =
+            null,
     ) : SdkResource()
 
     /**
-     * Retrieves an Extension for an assigned Add-on on an incoming phone number. Use the account, phone number,
-     * assigned Add-on, and Extension SIDs to identify the resource.
+     * Retrieves an Extension for an assigned Add-on on an incoming phone number. Use the account,
+     * phone number, assigned Add-on, and Extension SIDs to identify the resource.
      *
      * Fetch an instance of an Extension for the Assigned Add-on.
      *
      * @param accountSid The SID of the Account that created the resource to fetch.
-     * @param resourceSid The SID of the Phone Number to which the Add-on is
-     *   assigned.
-     * @param assignedAddOnSid The SID that uniquely identifies the assigned Add-on
-     *   installation.
-     * @param sid The Twilio-provided string that uniquely identifies the resource to
-     *   fetch.
+     * @param resourceSid The SID of the Phone Number to which the Add-on is assigned.
+     * @param assignedAddOnSid The SID that uniquely identifies the assigned Add-on installation.
+     * @param sid The Twilio-provided string that uniquely identifies the resource to fetch.
      */
     suspend fun fetchIncomingPhoneNumbersAssignedAddOnsExtensions(
         clientConfig: ClientConfig,
@@ -52,21 +52,22 @@ object IncomingPhoneNumbersAssignedAddOnsExtensions {
         resourceSid: String,
         assignedAddOnSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension {
         return fetchIncomingPhoneNumbersAssignedAddOnsExtensionsWithRawResponse(
-            clientConfig,
-            accountSid,
-            resourceSid,
-            assignedAddOnSid,
-            sid,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                resourceSid,
+                assignedAddOnSid,
+                sid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [fetchIncomingPhoneNumbersAssignedAddOnsExtensions], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [fetchIncomingPhoneNumbersAssignedAddOnsExtensions], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun fetchIncomingPhoneNumbersAssignedAddOnsExtensionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -74,21 +75,37 @@ object IncomingPhoneNumbersAssignedAddOnsExtensions {
         resourceSid: String,
         assignedAddOnSid: String,
         sid: String,
-        options: RequestOptions? = null
-    ): SdkResponse<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        options: RequestOptions? = null,
+    ): SdkResponse<
+        ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension
+    > {
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
-        Validation.validateLength("ResourceSid", resourceSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "ResourceSid",
+            resourceSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("ResourceSid", resourceSid, "^PN[0-9a-fA-F]{32}$")
 
-        Validation.validateLength("AssignedAddOnSid", assignedAddOnSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AssignedAddOnSid",
+            assignedAddOnSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AssignedAddOnSid", assignedAddOnSid, "^XE[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
         Validation.validatePattern("Sid", sid, "^XF[0-9a-fA-F]{32}$")
 
-        return SdkClient.request<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension>(
+        return SdkClient.request<
+            ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension
+        >(
             SdkClient.RequestSpec(
                 "GET",
                 "/2010-04-01/Accounts" +
@@ -100,24 +117,23 @@ object IncomingPhoneNumbersAssignedAddOnsExtensions {
                     "/Extensions/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
                 operationId = "fetchIncomingPhoneNumbersAssignedAddOnsExtensions",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists Extensions for an assigned Add-on on an incoming phone number. Use the account, phone number, and assigned
-     * Add-on SIDs to scope the list, and the paging parameters to select a page of results.
+     * Lists Extensions for an assigned Add-on on an incoming phone number. Use the account, phone
+     * number, and assigned Add-on SIDs to scope the list, and the paging parameters to select a
+     * page of results.
      *
      * Retrieve a list of Extensions for the Assigned Add-on.
      *
      * @param accountSid The SID of the Account that created the resources to read.
-     * @param resourceSid The SID of the Phone Number to which the Add-on is
-     *   assigned.
-     * @param assignedAddOnSid The SID that uniquely identifies the assigned Add-on
-     *   installation.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param resourceSid The SID of the Phone Number to which the Add-on is assigned.
+     * @param assignedAddOnSid The SID that uniquely identifies the assigned Add-on installation.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -129,23 +145,24 @@ object IncomingPhoneNumbersAssignedAddOnsExtensions {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListIncomingPhoneNumbersAssignedAddOnsExtensionsResponse {
         return listIncomingPhoneNumbersAssignedAddOnsExtensionsWithRawResponse(
-            clientConfig,
-            accountSid,
-            resourceSid,
-            assignedAddOnSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                resourceSid,
+                assignedAddOnSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listIncomingPhoneNumbersAssignedAddOnsExtensions], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [listIncomingPhoneNumbersAssignedAddOnsExtensions], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun listIncomingPhoneNumbersAssignedAddOnsExtensionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -155,19 +172,35 @@ object IncomingPhoneNumbersAssignedAddOnsExtensions {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListIncomingPhoneNumbersAssignedAddOnsExtensionsResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
-        Validation.validateLength("ResourceSid", resourceSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "ResourceSid",
+            resourceSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("ResourceSid", resourceSid, "^PN[0-9a-fA-F]{32}$")
 
-        Validation.validateLength("AssignedAddOnSid", assignedAddOnSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AssignedAddOnSid",
+            assignedAddOnSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AssignedAddOnSid", assignedAddOnSid, "^XE[0-9a-fA-F]{32}$")
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -185,30 +218,30 @@ object IncomingPhoneNumbersAssignedAddOnsExtensions {
                     "/${SdkClient.encodePathSegment(assignedAddOnSid, name = "AssignedAddOnSid")}" +
                     "/Extensions.json",
                 config = clientConfig,
-                query = mapOf(
-                    "PageSize" to SdkClient.queryValue(pageSize),
-                    "Page" to SdkClient.queryValue(page),
-                    "PageToken" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "PageSize" to SdkClient.queryValue(pageSize),
+                        "Page" to SdkClient.queryValue(page),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listIncomingPhoneNumbersAssignedAddOnsExtensions",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists Extensions for an assigned Add-on on an incoming phone number. Use the account, phone number, and assigned
-     * Add-on SIDs to scope the list, and the paging parameters to select a page of results.
+     * Lists Extensions for an assigned Add-on on an incoming phone number. Use the account, phone
+     * number, and assigned Add-on SIDs to scope the list, and the paging parameters to select a
+     * page of results.
      *
      * Retrieve a list of Extensions for the Assigned Add-on.
      *
      * @param accountSid The SID of the Account that created the resources to read.
-     * @param resourceSid The SID of the Phone Number to which the Add-on is
-     *   assigned.
-     * @param assignedAddOnSid The SID that uniquely identifies the assigned Add-on
-     *   installation.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param resourceSid The SID of the Phone Number to which the Add-on is assigned.
+     * @param assignedAddOnSid The SID that uniquely identifies the assigned Add-on installation.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -220,8 +253,10 @@ object IncomingPhoneNumbersAssignedAddOnsExtensions {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension> =
+        options: RequestOptions? = null,
+    ): Flow<
+        ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension
+    > =
         sdkItems(
             listIncomingPhoneNumbersAssignedAddOnsExtensionsPages(
                 clientConfig,
@@ -231,11 +266,14 @@ object IncomingPhoneNumbersAssignedAddOnsExtensions {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         )
 
-    /** The pages of [listIncomingPhoneNumbersAssignedAddOnsExtensionsPaginated], each with the answer it came in. */
+    /**
+     * The pages of [listIncomingPhoneNumbersAssignedAddOnsExtensionsPaginated], each with the
+     * answer it came in.
+     */
     fun listIncomingPhoneNumbersAssignedAddOnsExtensionsPages(
         clientConfig: ClientConfig,
         accountSid: String,
@@ -244,33 +282,42 @@ object IncomingPhoneNumbersAssignedAddOnsExtensions {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListIncomingPhoneNumbersAssignedAddOnsExtensionsResponse, ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            ListIncomingPhoneNumbersAssignedAddOnsExtensionsResponse,
+            ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension,
+        >
+    > =
         sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listIncomingPhoneNumbersAssignedAddOnsExtensionsWithRawResponse(
-                clientConfig,
-                accountSid,
-                resourceSid,
-                assignedAddOnSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<ListIncomingPhoneNumbersAssignedAddOnsExtensionsResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listIncomingPhoneNumbersAssignedAddOnsExtensions",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.extensions.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
-
+            val response =
+                if (position == null)
+                    listIncomingPhoneNumbersAssignedAddOnsExtensionsWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        resourceSid,
+                        assignedAddOnSid,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<ListIncomingPhoneNumbersAssignedAddOnsExtensionsResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listIncomingPhoneNumbersAssignedAddOnsExtensions",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.extensions.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 }

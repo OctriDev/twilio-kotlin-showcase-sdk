@@ -7,15 +7,16 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * Whether to prompt the caller to confirm their payment information before submitting to the payment gateway. If
- * `true`, the caller will hear the last 4 digits of their card or account number and must press 1 to confirm or 2 to
- * cancel. Default is `false`.
+ * Whether to prompt the caller to confirm their payment information before submitting to the
+ * payment gateway. If `true`, the caller will hear the last 4 digits of their card or account
+ * number and must press 1 to confirm or 2 to cancel. Default is `false`.
  */
-class CreateCallsPaymentsConfirmationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateCallsPaymentsConfirmationEnum && value == other.value
+class CreateCallsPaymentsConfirmationEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateCallsPaymentsConfirmationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -24,6 +25,7 @@ class CreateCallsPaymentsConfirmationEnum private constructor(
         @JvmField val FALSE = CreateCallsPaymentsConfirmationEnum("false")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateCallsPaymentsConfirmationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateCallsPaymentsConfirmationEnum(value)
     }
 }

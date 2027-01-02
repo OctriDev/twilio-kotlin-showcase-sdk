@@ -8,35 +8,38 @@ import kotlinx.coroutines.flow.Flow
 
 class TranscriptionsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves a transcription resource belonging to an account. Use the account and transcription SIDs to identify
-     * the resource and review its status, transcript text, and associated recording.
+     * Retrieves a transcription resource belonging to an account. Use the account and transcription
+     * SIDs to identify the resource and review its status, transcript text, and associated
+     * recording.
      *
      * Fetch an instance of a Transcription
      */
-    suspend fun fetch(accountSid: String, sid: String, options: RequestOptions? = null): ApiV2010AccountTranscription {
+    suspend fun fetch(
+        accountSid: String,
+        sid: String,
+        options: RequestOptions? = null,
+    ): ApiV2010AccountTranscription {
         return dev.octri.showcase.twilio.methods.Transcriptions.fetchTranscriptions(
             clientConfig,
             accountSid,
             sid,
-            options
+            options,
         )
     }
 
-    /**
-     * Delete a transcription from the account used to make the request
-     */
+    /** Delete a transcription from the account used to make the request */
     suspend fun delete(accountSid: String, sid: String, options: RequestOptions? = null): Unit {
         return dev.octri.showcase.twilio.methods.Transcriptions.deleteTranscriptions(
             clientConfig,
             accountSid,
             sid,
-            options
+            options,
         )
     }
 
     /**
-     * Lists transcription resources belonging to an account. Use the page parameters to retrieve results in pages, with
-     * `PageSize` controlling the number of resources returned per page.
+     * Lists transcription resources belonging to an account. Use the page parameters to retrieve
+     * results in pages, with `PageSize` controlling the number of resources returned per page.
      *
      * Retrieve a list of transcriptions belonging to the account used to make the request
      */
@@ -45,7 +48,7 @@ class TranscriptionsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.Transcriptions.ListTranscriptionsResponse {
         return dev.octri.showcase.twilio.methods.Transcriptions.listTranscriptions(
             clientConfig,
@@ -53,13 +56,13 @@ class TranscriptionsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists transcription resources belonging to an account. Use the page parameters to retrieve results in pages, with
-     * `PageSize` controlling the number of resources returned per page.
+     * Lists transcription resources belonging to an account. Use the page parameters to retrieve
+     * results in pages, with `PageSize` controlling the number of resources returned per page.
      *
      * Retrieve a list of transcriptions belonging to the account used to make the request
      */
@@ -68,7 +71,7 @@ class TranscriptionsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountTranscription> {
         return dev.octri.showcase.twilio.methods.Transcriptions.listTranscriptionsPaginated(
             clientConfig,
@@ -76,13 +79,13 @@ class TranscriptionsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists transcription resources belonging to an account. Use the page parameters to retrieve results in pages, with
-     * `PageSize` controlling the number of resources returned per page.
+     * Lists transcription resources belonging to an account. Use the page parameters to retrieve
+     * results in pages, with `PageSize` controlling the number of resources returned per page.
      *
      * Retrieve a list of transcriptions belonging to the account used to make the request
      */
@@ -91,57 +94,74 @@ class TranscriptionsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.Transcriptions.ListTranscriptionsResponse, ApiV2010AccountTranscription>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.Transcriptions.ListTranscriptionsResponse,
+            ApiV2010AccountTranscription,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.Transcriptions.listTranscriptionsPages(
             clientConfig,
             accountSid,
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [TranscriptionsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [TranscriptionsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves a transcription resource belonging to an account. Use the account and transcription SIDs to
-         * identify the resource and review its status, transcript text, and associated recording.
+         * Retrieves a transcription resource belonging to an account. Use the account and
+         * transcription SIDs to identify the resource and review its status, transcript text, and
+         * associated recording.
          *
          * Fetch an instance of a Transcription
          */
         suspend fun fetch(
             accountSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountTranscription> {
-            return dev.octri.showcase.twilio.methods.Transcriptions.fetchTranscriptionsWithRawResponse(
-                clientConfig,
-                accountSid,
-                sid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.Transcriptions
+                .fetchTranscriptionsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    sid,
+                    options,
+                )
+        }
+
+        /** Delete a transcription from the account used to make the request */
+        suspend fun delete(
+            accountSid: String,
+            sid: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
+            return dev.octri.showcase.twilio.methods.Transcriptions
+                .deleteTranscriptionsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    sid,
+                    options,
+                )
         }
 
         /**
-         * Delete a transcription from the account used to make the request
-         */
-        suspend fun delete(accountSid: String, sid: String, options: RequestOptions? = null): SdkResponse<Unit> {
-            return dev.octri.showcase.twilio.methods.Transcriptions.deleteTranscriptionsWithRawResponse(
-                clientConfig,
-                accountSid,
-                sid,
-                options
-            )
-        }
-
-        /**
-         * Lists transcription resources belonging to an account. Use the page parameters to retrieve results in pages,
-         * with `PageSize` controlling the number of resources returned per page.
+         * Lists transcription resources belonging to an account. Use the page parameters to
+         * retrieve results in pages, with `PageSize` controlling the number of resources returned
+         * per page.
          *
          * Retrieve a list of transcriptions belonging to the account used to make the request
          */
@@ -150,17 +170,19 @@ class TranscriptionsNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.Transcriptions.ListTranscriptionsResponse> {
-            return dev.octri.showcase.twilio.methods.Transcriptions.listTranscriptionsWithRawResponse(
-                clientConfig,
-                accountSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.Transcriptions.ListTranscriptionsResponse
+        > {
+            return dev.octri.showcase.twilio.methods.Transcriptions
+                .listTranscriptionsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
-
     }
 }

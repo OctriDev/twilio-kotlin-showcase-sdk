@@ -29,34 +29,41 @@ object SigningKeys {
         @JsonProperty("previous_page_uri") val previousPageUri: String? = null,
         val start: Long? = null,
         val uri: String? = null,
-        @JsonProperty("signing_keys") val signingKeys: List<ApiV2010AccountSigningKey>? = null
+        @JsonProperty("signing_keys") val signingKeys: List<ApiV2010AccountSigningKey>? = null,
     ) : SdkResource()
 
     /**
      * Create a new Signing Key for the account making the request.
      *
-     * @param accountSid The SID of the Account that will be responsible for the new
-     *   Key resource.
-     * @param friendlyName A descriptive string that you create to describe the
-     *   resource. It can be up to 64 characters long.
+     * @param accountSid The SID of the Account that will be responsible for the new Key resource.
+     * @param friendlyName A descriptive string that you create to describe the resource. It can be
+     *   up to 64 characters long.
      */
     suspend fun createSigningKeys(
         clientConfig: ClientConfig,
         accountSid: String,
         friendlyName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountNewSigningKey {
-        return createSigningKeysWithRawResponse(clientConfig, accountSid, friendlyName, options).data
+        return createSigningKeysWithRawResponse(clientConfig, accountSid, friendlyName, options)
+            .data
     }
 
-    /** [createSigningKeys], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createSigningKeys], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createSigningKeysWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         friendlyName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountNewSigningKey> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         return SdkClient.request<ApiV2010AccountNewSigningKey>(
@@ -69,17 +76,18 @@ object SigningKeys {
                 body = SdkClient.bodyMap("FriendlyName" to SdkClient.omitIfNull(friendlyName)),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "createSigningKeys",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists signing keys for an account. Use the paging parameters to control which results are returned and to
-     * continue through the paginated list. The response includes signing key records and page metadata.
+     * Lists signing keys for an account. Use the paging parameters to control which results are
+     * returned and to continue through the paginated list. The response includes signing key
+     * records and page metadata.
      *
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -89,25 +97,44 @@ object SigningKeys {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListSigningKeysResponse {
-        return listSigningKeysWithRawResponse(clientConfig, accountSid, pageSize, page, pageToken, options).data
+        return listSigningKeysWithRawResponse(
+                clientConfig,
+                accountSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
-    /** [listSigningKeys], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listSigningKeys], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listSigningKeysWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListSigningKeysResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -121,23 +148,25 @@ object SigningKeys {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}" +
                     "/SigningKeys.json",
                 config = clientConfig,
-                query = mapOf(
-                    "PageSize" to SdkClient.queryValue(pageSize),
-                    "Page" to SdkClient.queryValue(page),
-                    "PageToken" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "PageSize" to SdkClient.queryValue(pageSize),
+                        "Page" to SdkClient.queryValue(page),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listSigningKeys",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists signing keys for an account. Use the paging parameters to control which results are returned and to
-     * continue through the paginated list. The response includes signing key records and page metadata.
+     * Lists signing keys for an account. Use the paging parameters to control which results are
+     * returned and to continue through the paginated list. The response includes signing key
+     * records and page metadata.
      *
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -147,7 +176,7 @@ object SigningKeys {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountSigningKey> =
         sdkItems(listSigningKeysPages(clientConfig, accountSid, pageSize, page, pageToken, options))
 
@@ -158,53 +187,66 @@ object SigningKeys {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListSigningKeysResponse, ApiV2010AccountSigningKey>> = sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listSigningKeysWithRawResponse(
-                clientConfig,
-                accountSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<ListSigningKeysResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listSigningKeys",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.signingKeys.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListSigningKeysResponse, ApiV2010AccountSigningKey>> =
+        sdkPages(null as String?) { position ->
+            val response =
+                if (position == null)
+                    listSigningKeysWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<ListSigningKeysResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listSigningKeys",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.signingKeys.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a specific signing key from an account. Use `AccountSid` and `Sid` to identify the account and signing
-     * key; both identifiers must match their documented SID formats.
+     * Retrieves a specific signing key from an account. Use `AccountSid` and `Sid` to identify the
+     * account and signing key; both identifiers must match their documented SID formats.
      */
     suspend fun fetchSigningKeys(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountSigningKey {
         return fetchSigningKeysWithRawResponse(clientConfig, accountSid, sid, options).data
     }
 
-    /** [fetchSigningKeys], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [fetchSigningKeys], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun fetchSigningKeysWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountSigningKey> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -218,34 +260,48 @@ object SigningKeys {
                     "/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
                 operationId = "fetchSigningKeys",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates the friendly name of a signing key. Supply `FriendlyName` to change the name; omit it if you do not want
-     * to update that field.
+     * Updates the friendly name of a signing key. Supply `FriendlyName` to change the name; omit it
+     * if you do not want to update that field.
      */
     suspend fun updateSigningKeys(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
         friendlyName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountSigningKey {
-        return updateSigningKeysWithRawResponse(clientConfig, accountSid, sid, friendlyName, options).data
+        return updateSigningKeysWithRawResponse(
+                clientConfig,
+                accountSid,
+                sid,
+                friendlyName,
+                options,
+            )
+            .data
     }
 
-    /** [updateSigningKeys], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateSigningKeys], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateSigningKeysWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
         friendlyName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountSigningKey> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -261,32 +317,39 @@ object SigningKeys {
                 body = SdkClient.bodyMap("FriendlyName" to SdkClient.omitIfNull(friendlyName)),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "updateSigningKeys",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes a signing key from an account. Identify the account and signing key with their SIDs, using the documented
-     * prefixes and 32-character hexadecimal suffixes.
+     * Deletes a signing key from an account. Identify the account and signing key with their SIDs,
+     * using the documented prefixes and 32-character hexadecimal suffixes.
      */
     suspend fun deleteSigningKeys(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteSigningKeysWithRawResponse(clientConfig, accountSid, sid, options).data
     }
 
-    /** [deleteSigningKeys], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteSigningKeys], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteSigningKeysWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -301,9 +364,8 @@ object SigningKeys {
                 config = clientConfig,
                 operationId = "deleteSigningKeys",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
-
 }

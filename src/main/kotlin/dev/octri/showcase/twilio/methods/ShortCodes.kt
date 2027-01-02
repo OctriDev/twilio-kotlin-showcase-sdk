@@ -30,37 +30,43 @@ object ShortCodes {
         @JsonProperty("previous_page_uri") val previousPageUri: String? = null,
         val start: Long? = null,
         val uri: String? = null,
-        @JsonProperty("short_codes") val shortCodes: List<ApiV2010AccountShortCode>? = null
+        @JsonProperty("short_codes") val shortCodes: List<ApiV2010AccountShortCode>? = null,
     ) : SdkResource()
 
     /**
-     * Retrieves a specific short code from an account. Use `AccountSid` and `Sid` to identify the account and short
-     * code; both identifiers must match their documented SID formats.
+     * Retrieves a specific short code from an account. Use `AccountSid` and `Sid` to identify the
+     * account and short code; both identifiers must match their documented SID formats.
      *
      * Fetch an instance of a short code
      *
-     * @param accountSid The SID of the Account that created the ShortCode
-     *   resource(s) to fetch.
-     * @param sid The Twilio-provided string that uniquely identifies the ShortCode
-     *   resource to fetch
+     * @param accountSid The SID of the Account that created the ShortCode resource(s) to fetch.
+     * @param sid The Twilio-provided string that uniquely identifies the ShortCode resource to
+     *   fetch
      */
     suspend fun fetchShortCodes(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountShortCode {
         return fetchShortCodesWithRawResponse(clientConfig, accountSid, sid, options).data
     }
 
-    /** [fetchShortCodes], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [fetchShortCodes], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun fetchShortCodesWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountShortCode> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -74,35 +80,33 @@ object ShortCodes {
                     "/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
                 operationId = "fetchShortCodes",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates a short code's configuration for handling incoming SMS messages. Supply any fields you want to change;
-     * `SmsMethod` and `SmsFallbackMethod` accept GET or POST, and `ApiVersion` accepts either of the documented API
-     * versions.
+     * Updates a short code's configuration for handling incoming SMS messages. Supply any fields
+     * you want to change; `SmsMethod` and `SmsFallbackMethod` accept GET or POST, and `ApiVersion`
+     * accepts either of the documented API versions.
      *
      * Update a short code with the following parameters
      *
-     * @param accountSid The SID of the Account that created the ShortCode
-     *   resource(s) to update.
-     * @param sid The Twilio-provided string that uniquely identifies the ShortCode
-     *   resource to update
-     * @param friendlyName A descriptive string that you created to describe this
-     *   resource. It can be up to 64 characters long. By default, the `FriendlyName`
-     *   is the short code.
-     * @param apiVersion The API version to use to start a new TwiML session. Can be:
-     *   `2010-04-01` or `2008-08-01`.
-     * @param smsUrl The URL we should call when receiving an incoming SMS message to
-     *   this short code.
-     * @param smsMethod The HTTP method we should use when calling the `sms_url`. Can
-     *   be: `GET` or `POST`.
-     * @param smsFallbackUrl The URL that we should call if an error occurs while
-     *   retrieving or executing the TwiML from `sms_url`.
-     * @param smsFallbackMethod The HTTP method that we should use to call the
-     *   `sms_fallback_url`. Can be: `GET` or `POST`.
+     * @param accountSid The SID of the Account that created the ShortCode resource(s) to update.
+     * @param sid The Twilio-provided string that uniquely identifies the ShortCode resource to
+     *   update
+     * @param friendlyName A descriptive string that you created to describe this resource. It can
+     *   be up to 64 characters long. By default, the `FriendlyName` is the short code.
+     * @param apiVersion The API version to use to start a new TwiML session. Can be: `2010-04-01`
+     *   or `2008-08-01`.
+     * @param smsUrl The URL we should call when receiving an incoming SMS message to this short
+     *   code.
+     * @param smsMethod The HTTP method we should use when calling the `sms_url`. Can be: `GET` or
+     *   `POST`.
+     * @param smsFallbackUrl The URL that we should call if an error occurs while retrieving or
+     *   executing the TwiML from `sms_url`.
+     * @param smsFallbackMethod The HTTP method that we should use to call the `sms_fallback_url`.
+     *   Can be: `GET` or `POST`.
      */
     suspend fun updateShortCodes(
         clientConfig: ClientConfig,
@@ -114,23 +118,27 @@ object ShortCodes {
         smsMethod: UpdateShortCodesSmsMethodEnum? = null,
         smsFallbackUrl: String? = null,
         smsFallbackMethod: UpdateShortCodesSmsFallbackMethodEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountShortCode {
         return updateShortCodesWithRawResponse(
-            clientConfig,
-            accountSid,
-            sid,
-            friendlyName,
-            apiVersion,
-            smsUrl,
-            smsMethod,
-            smsFallbackUrl,
-            smsFallbackMethod,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                sid,
+                friendlyName,
+                apiVersion,
+                smsUrl,
+                smsMethod,
+                smsFallbackUrl,
+                smsFallbackMethod,
+                options,
+            )
+            .data
     }
 
-    /** [updateShortCodes], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateShortCodes], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateShortCodesWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
@@ -141,9 +149,13 @@ object ShortCodes {
         smsMethod: UpdateShortCodesSmsMethodEnum? = null,
         smsFallbackUrl: String? = null,
         smsFallbackMethod: UpdateShortCodesSmsFallbackMethodEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountShortCode> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -164,36 +176,35 @@ object ShortCodes {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/SMS/ShortCodes" +
                     "/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "FriendlyName" to SdkClient.omitIfNull(friendlyName),
-                    "ApiVersion" to SdkClient.omitIfNull(apiVersion),
-                    "SmsUrl" to SdkClient.omitIfNull(smsUrl),
-                    "SmsMethod" to SdkClient.omitIfNull(smsMethod),
-                    "SmsFallbackUrl" to SdkClient.omitIfNull(smsFallbackUrl),
-                    "SmsFallbackMethod" to
-                            SdkClient.omitIfNull(smsFallbackMethod)),
+                body =
+                    SdkClient.bodyMap(
+                        "FriendlyName" to SdkClient.omitIfNull(friendlyName),
+                        "ApiVersion" to SdkClient.omitIfNull(apiVersion),
+                        "SmsUrl" to SdkClient.omitIfNull(smsUrl),
+                        "SmsMethod" to SdkClient.omitIfNull(smsMethod),
+                        "SmsFallbackUrl" to SdkClient.omitIfNull(smsFallbackUrl),
+                        "SmsFallbackMethod" to SdkClient.omitIfNull(smsFallbackMethod),
+                    ),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "updateShortCodes",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists short codes belonging to an account. Filter the results by `FriendlyName` or match numbers with
-     * `ShortCode`, which supports partial numbers and `*` as a wildcard; use the pagination parameters to retrieve
-     * additional pages.
+     * Lists short codes belonging to an account. Filter the results by `FriendlyName` or match
+     * numbers with `ShortCode`, which supports partial numbers and `*` as a wildcard; use the
+     * pagination parameters to retrieve additional pages.
      *
      * Retrieve a list of short-codes belonging to the account used to make the request
      *
-     * @param accountSid The SID of the Account that created the ShortCode
-     *   resource(s) to read.
-     * @param friendlyName The string that identifies the ShortCode resources to
-     *   read.
-     * @param shortCode Only show the ShortCode resources that match this pattern.
-     *   You can specify partial numbers and use '*' as a wildcard for any digit.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the ShortCode resource(s) to read.
+     * @param friendlyName The string that identifies the ShortCode resources to read.
+     * @param shortCode Only show the ShortCode resources that match this pattern. You can specify
+     *   partial numbers and use '*' as a wildcard for any digit.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -205,21 +216,25 @@ object ShortCodes {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListShortCodesResponse {
         return listShortCodesWithRawResponse(
-            clientConfig,
-            accountSid,
-            friendlyName,
-            shortCode,
-            pageSize,
-            page,
-            pageToken,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                friendlyName,
+                shortCode,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
-    /** [listShortCodes], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listShortCodes], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listShortCodesWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
@@ -228,13 +243,21 @@ object ShortCodes {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListShortCodesResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -248,34 +271,33 @@ object ShortCodes {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/SMS" +
                     "/ShortCodes.json",
                 config = clientConfig,
-                query = mapOf(
-                    "FriendlyName" to SdkClient.queryValue(friendlyName),
-                    "ShortCode" to SdkClient.queryValue(shortCode),
-                    "PageSize" to SdkClient.queryValue(pageSize),
-                    "Page" to SdkClient.queryValue(page),
-                    "PageToken" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "FriendlyName" to SdkClient.queryValue(friendlyName),
+                        "ShortCode" to SdkClient.queryValue(shortCode),
+                        "PageSize" to SdkClient.queryValue(pageSize),
+                        "Page" to SdkClient.queryValue(page),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listShortCodes",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists short codes belonging to an account. Filter the results by `FriendlyName` or match numbers with
-     * `ShortCode`, which supports partial numbers and `*` as a wildcard; use the pagination parameters to retrieve
-     * additional pages.
+     * Lists short codes belonging to an account. Filter the results by `FriendlyName` or match
+     * numbers with `ShortCode`, which supports partial numbers and `*` as a wildcard; use the
+     * pagination parameters to retrieve additional pages.
      *
      * Retrieve a list of short-codes belonging to the account used to make the request
      *
-     * @param accountSid The SID of the Account that created the ShortCode
-     *   resource(s) to read.
-     * @param friendlyName The string that identifies the ShortCode resources to
-     *   read.
-     * @param shortCode Only show the ShortCode resources that match this pattern.
-     *   You can specify partial numbers and use '*' as a wildcard for any digit.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the ShortCode resource(s) to read.
+     * @param friendlyName The string that identifies the ShortCode resources to read.
+     * @param shortCode Only show the ShortCode resources that match this pattern. You can specify
+     *   partial numbers and use '*' as a wildcard for any digit.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -287,10 +309,19 @@ object ShortCodes {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountShortCode> =
         sdkItems(
-            listShortCodesPages(clientConfig, accountSid, friendlyName, shortCode, pageSize, page, pageToken, options)
+            listShortCodesPages(
+                clientConfig,
+                accountSid,
+                friendlyName,
+                shortCode,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
         )
 
     /** The pages of [listShortCodesPaginated], each with the answer it came in. */
@@ -302,32 +333,37 @@ object ShortCodes {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListShortCodesResponse, ApiV2010AccountShortCode>> = sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listShortCodesWithRawResponse(
-                clientConfig,
-                accountSid,
-                friendlyName,
-                shortCode,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<ListShortCodesResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listShortCodes",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.shortCodes.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListShortCodesResponse, ApiV2010AccountShortCode>> =
+        sdkPages(null as String?) { position ->
+            val response =
+                if (position == null)
+                    listShortCodesWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        friendlyName,
+                        shortCode,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<ListShortCodesResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listShortCodes",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.shortCodes.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 }

@@ -28,45 +28,59 @@ object RecordingsTranscriptions {
         @JsonProperty("previous_page_uri") val previousPageUri: String? = null,
         val start: Long? = null,
         val uri: String? = null,
-        val transcriptions: List<ApiV2010AccountRecordingRecordingTranscription>? = null
+        val transcriptions: List<ApiV2010AccountRecordingRecordingTranscription>? = null,
     ) : SdkResource()
 
     /**
-     * Retrieves a transcription created from a recording. Use the account, recording, and transcription SIDs to
-     * identify it, then inspect its status and transcription text when available.
+     * Retrieves a transcription created from a recording. Use the account, recording, and
+     * transcription SIDs to identify it, then inspect its status and transcription text when
+     * available.
      *
-     * @param accountSid The SID of the Account that created the Transcription
-     *   resource to fetch.
-     * @param recordingSid The SID of the Recording that created the transcription to
+     * @param accountSid The SID of the Account that created the Transcription resource to fetch.
+     * @param recordingSid The SID of the Recording that created the transcription to fetch.
+     * @param sid The Twilio-provided string that uniquely identifies the Transcription resource to
      *   fetch.
-     * @param sid The Twilio-provided string that uniquely identifies the
-     *   Transcription resource to fetch.
      */
     suspend fun fetchRecordingsTranscriptions(
         clientConfig: ClientConfig,
         accountSid: String,
         recordingSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountRecordingRecordingTranscription {
-        return fetchRecordingsTranscriptionsWithRawResponse(clientConfig, accountSid, recordingSid, sid, options).data
+        return fetchRecordingsTranscriptionsWithRawResponse(
+                clientConfig,
+                accountSid,
+                recordingSid,
+                sid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [fetchRecordingsTranscriptions], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [fetchRecordingsTranscriptions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun fetchRecordingsTranscriptionsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         recordingSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountRecordingRecordingTranscription> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
-        Validation.validateLength("RecordingSid", recordingSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "RecordingSid",
+            recordingSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("RecordingSid", recordingSid, "^RE[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -81,47 +95,60 @@ object RecordingsTranscriptions {
                     "/Transcriptions/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
                 operationId = "fetchRecordingsTranscriptions",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes a transcription created from a recording. Identify the transcription using the account, recording, and
-     * transcription SIDs.
+     * Deletes a transcription created from a recording. Identify the transcription using the
+     * account, recording, and transcription SIDs.
      *
-     * @param accountSid The SID of the Account that created the Transcription
-     *   resources to delete.
-     * @param recordingSid The SID of the Recording that created the transcription to
+     * @param accountSid The SID of the Account that created the Transcription resources to delete.
+     * @param recordingSid The SID of the Recording that created the transcription to delete.
+     * @param sid The Twilio-provided string that uniquely identifies the Transcription resource to
      *   delete.
-     * @param sid The Twilio-provided string that uniquely identifies the
-     *   Transcription resource to delete.
      */
     suspend fun deleteRecordingsTranscriptions(
         clientConfig: ClientConfig,
         accountSid: String,
         recordingSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return deleteRecordingsTranscriptionsWithRawResponse(clientConfig, accountSid, recordingSid, sid, options).data
+        return deleteRecordingsTranscriptionsWithRawResponse(
+                clientConfig,
+                accountSid,
+                recordingSid,
+                sid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteRecordingsTranscriptions], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deleteRecordingsTranscriptions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteRecordingsTranscriptionsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         recordingSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
-        Validation.validateLength("RecordingSid", recordingSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "RecordingSid",
+            recordingSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("RecordingSid", recordingSid, "^RE[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -137,21 +164,19 @@ object RecordingsTranscriptions {
                 config = clientConfig,
                 operationId = "deleteRecordingsTranscriptions",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists transcriptions associated with a specific recording. Use `PageSize`, `Page`, and `PageToken` to control
-     * pagination; `PageSize` defaults to 50 when omitted.
+     * Lists transcriptions associated with a specific recording. Use `PageSize`, `Page`, and
+     * `PageToken` to control pagination; `PageSize` defaults to 50 when omitted.
      *
-     * @param accountSid The SID of the Account that created the Transcription
-     *   resources to read.
-     * @param recordingSid The SID of the Recording that created the transcriptions
-     *   to read.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the Transcription resources to read.
+     * @param recordingSid The SID of the Recording that created the transcriptions to read.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -162,22 +187,23 @@ object RecordingsTranscriptions {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListRecordingsTranscriptionsResponse {
         return listRecordingsTranscriptionsWithRawResponse(
-            clientConfig,
-            accountSid,
-            recordingSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                recordingSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listRecordingsTranscriptions], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listRecordingsTranscriptions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listRecordingsTranscriptionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -186,16 +212,28 @@ object RecordingsTranscriptions {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListRecordingsTranscriptionsResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
-        Validation.validateLength("RecordingSid", recordingSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "RecordingSid",
+            recordingSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("RecordingSid", recordingSid, "^RE[0-9a-fA-F]{32}$")
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -210,27 +248,26 @@ object RecordingsTranscriptions {
                     "/${SdkClient.encodePathSegment(recordingSid, name = "RecordingSid")}" +
                     "/Transcriptions.json",
                 config = clientConfig,
-                query = mapOf(
-                    "PageSize" to SdkClient.queryValue(pageSize),
-                    "Page" to SdkClient.queryValue(page),
-                    "PageToken" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "PageSize" to SdkClient.queryValue(pageSize),
+                        "Page" to SdkClient.queryValue(page),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listRecordingsTranscriptions",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists transcriptions associated with a specific recording. Use `PageSize`, `Page`, and `PageToken` to control
-     * pagination; `PageSize` defaults to 50 when omitted.
+     * Lists transcriptions associated with a specific recording. Use `PageSize`, `Page`, and
+     * `PageToken` to control pagination; `PageSize` defaults to 50 when omitted.
      *
-     * @param accountSid The SID of the Account that created the Transcription
-     *   resources to read.
-     * @param recordingSid The SID of the Recording that created the transcriptions
-     *   to read.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the Transcription resources to read.
+     * @param recordingSid The SID of the Recording that created the transcriptions to read.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -241,7 +278,7 @@ object RecordingsTranscriptions {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountRecordingRecordingTranscription> =
         sdkItems(
             listRecordingsTranscriptionsPages(
@@ -251,7 +288,7 @@ object RecordingsTranscriptions {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         )
 
@@ -263,32 +300,41 @@ object RecordingsTranscriptions {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListRecordingsTranscriptionsResponse, ApiV2010AccountRecordingRecordingTranscription>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            ListRecordingsTranscriptionsResponse,
+            ApiV2010AccountRecordingRecordingTranscription,
+        >
+    > =
         sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listRecordingsTranscriptionsWithRawResponse(
-                clientConfig,
-                accountSid,
-                recordingSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<ListRecordingsTranscriptionsResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listRecordingsTranscriptions",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.transcriptions.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
-
+            val response =
+                if (position == null)
+                    listRecordingsTranscriptionsWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        recordingSid,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<ListRecordingsTranscriptionsResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listRecordingsTranscriptions",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.transcriptions.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 }

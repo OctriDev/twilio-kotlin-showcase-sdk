@@ -10,18 +10,27 @@ import kotlinx.coroutines.flow.Flow
 
 class ConnectAppsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves a specific Connect App belonging to an account. Supply the account and Connect App identifiers to read
-     * its configuration and requested permissions.
+     * Retrieves a specific Connect App belonging to an account. Supply the account and Connect App
+     * identifiers to read its configuration and requested permissions.
      *
      * Fetch an instance of a connect-app
      */
-    suspend fun fetch(accountSid: String, sid: String, options: RequestOptions? = null): ApiV2010AccountConnectApp {
-        return dev.octri.showcase.twilio.methods.ConnectApps.fetchConnectApps(clientConfig, accountSid, sid, options)
+    suspend fun fetch(
+        accountSid: String,
+        sid: String,
+        options: RequestOptions? = null,
+    ): ApiV2010AccountConnectApp {
+        return dev.octri.showcase.twilio.methods.ConnectApps.fetchConnectApps(
+            clientConfig,
+            accountSid,
+            sid,
+            options,
+        )
     }
 
     /**
-     * Updates the configuration of a Connect App belonging to an account. Provide the fields to change, such as its
-     * redirect URLs, descriptive details, or requested permissions.
+     * Updates the configuration of a Connect App belonging to an account. Provide the fields to
+     * change, such as its redirect URLs, descriptive details, or requested permissions.
      *
      * Update a connect-app with the specified parameters
      */
@@ -36,7 +45,7 @@ class ConnectAppsNamespace(private val clientConfig: ClientConfig) {
         friendlyName: String? = null,
         homepageUrl: String? = null,
         permissions: List<ConnectAppEnumPermission>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountConnectApp {
         return dev.octri.showcase.twilio.methods.ConnectApps.updateConnectApps(
             clientConfig,
@@ -50,23 +59,28 @@ class ConnectAppsNamespace(private val clientConfig: ClientConfig) {
             friendlyName,
             homepageUrl,
             permissions,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a Connect App belonging to an account. Provide the account and Connect App identifiers to specify the
-     * resource to remove.
+     * Deletes a Connect App belonging to an account. Provide the account and Connect App
+     * identifiers to specify the resource to remove.
      *
      * Delete an instance of a connect-app
      */
     suspend fun delete(accountSid: String, sid: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.twilio.methods.ConnectApps.deleteConnectApps(clientConfig, accountSid, sid, options)
+        return dev.octri.showcase.twilio.methods.ConnectApps.deleteConnectApps(
+            clientConfig,
+            accountSid,
+            sid,
+            options,
+        )
     }
 
     /**
-     * Lists Connect Apps belonging to the specified account. Use the page parameters to navigate through the account's
-     * Connect Apps.
+     * Lists Connect Apps belonging to the specified account. Use the page parameters to navigate
+     * through the account's Connect Apps.
      *
      * Retrieve a list of connect-apps belonging to the account used to make the request
      */
@@ -75,7 +89,7 @@ class ConnectAppsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.ConnectApps.ListConnectAppsResponse {
         return dev.octri.showcase.twilio.methods.ConnectApps.listConnectApps(
             clientConfig,
@@ -83,13 +97,13 @@ class ConnectAppsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists Connect Apps belonging to the specified account. Use the page parameters to navigate through the account's
-     * Connect Apps.
+     * Lists Connect Apps belonging to the specified account. Use the page parameters to navigate
+     * through the account's Connect Apps.
      *
      * Retrieve a list of connect-apps belonging to the account used to make the request
      */
@@ -98,7 +112,7 @@ class ConnectAppsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountConnectApp> {
         return dev.octri.showcase.twilio.methods.ConnectApps.listConnectAppsPaginated(
             clientConfig,
@@ -106,13 +120,13 @@ class ConnectAppsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists Connect Apps belonging to the specified account. Use the page parameters to navigate through the account's
-     * Connect Apps.
+     * Lists Connect Apps belonging to the specified account. Use the page parameters to navigate
+     * through the account's Connect Apps.
      *
      * Retrieve a list of connect-apps belonging to the account used to make the request
      */
@@ -121,45 +135,56 @@ class ConnectAppsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.ConnectApps.ListConnectAppsResponse, ApiV2010AccountConnectApp>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.ConnectApps.ListConnectAppsResponse,
+            ApiV2010AccountConnectApp,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.ConnectApps.listConnectAppsPages(
             clientConfig,
             accountSid,
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ConnectAppsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ConnectAppsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves a specific Connect App belonging to an account. Supply the account and Connect App identifiers to
-         * read its configuration and requested permissions.
+         * Retrieves a specific Connect App belonging to an account. Supply the account and Connect
+         * App identifiers to read its configuration and requested permissions.
          *
          * Fetch an instance of a connect-app
          */
         suspend fun fetch(
             accountSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountConnectApp> {
             return dev.octri.showcase.twilio.methods.ConnectApps.fetchConnectAppsWithRawResponse(
                 clientConfig,
                 accountSid,
                 sid,
-                options
+                options,
             )
         }
 
         /**
-         * Updates the configuration of a Connect App belonging to an account. Provide the fields to change, such as its
-         * redirect URLs, descriptive details, or requested permissions.
+         * Updates the configuration of a Connect App belonging to an account. Provide the fields to
+         * change, such as its redirect URLs, descriptive details, or requested permissions.
          *
          * Update a connect-app with the specified parameters
          */
@@ -174,7 +199,7 @@ class ConnectAppsNamespace(private val clientConfig: ClientConfig) {
             friendlyName: String? = null,
             homepageUrl: String? = null,
             permissions: List<ConnectAppEnumPermission>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountConnectApp> {
             return dev.octri.showcase.twilio.methods.ConnectApps.updateConnectAppsWithRawResponse(
                 clientConfig,
@@ -188,28 +213,32 @@ class ConnectAppsNamespace(private val clientConfig: ClientConfig) {
                 friendlyName,
                 homepageUrl,
                 permissions,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a Connect App belonging to an account. Provide the account and Connect App identifiers to specify the
-         * resource to remove.
+         * Deletes a Connect App belonging to an account. Provide the account and Connect App
+         * identifiers to specify the resource to remove.
          *
          * Delete an instance of a connect-app
          */
-        suspend fun delete(accountSid: String, sid: String, options: RequestOptions? = null): SdkResponse<Unit> {
+        suspend fun delete(
+            accountSid: String,
+            sid: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
             return dev.octri.showcase.twilio.methods.ConnectApps.deleteConnectAppsWithRawResponse(
                 clientConfig,
                 accountSid,
                 sid,
-                options
+                options,
             )
         }
 
         /**
-         * Lists Connect Apps belonging to the specified account. Use the page parameters to navigate through the
-         * account's Connect Apps.
+         * Lists Connect Apps belonging to the specified account. Use the page parameters to
+         * navigate through the account's Connect Apps.
          *
          * Retrieve a list of connect-apps belonging to the account used to make the request
          */
@@ -218,7 +247,7 @@ class ConnectAppsNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.twilio.methods.ConnectApps.ListConnectAppsResponse> {
             return dev.octri.showcase.twilio.methods.ConnectApps.listConnectAppsWithRawResponse(
                 clientConfig,
@@ -226,9 +255,8 @@ class ConnectAppsNamespace(private val clientConfig: ClientConfig) {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         }
-
     }
 }

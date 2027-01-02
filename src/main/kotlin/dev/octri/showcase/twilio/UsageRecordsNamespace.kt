@@ -17,8 +17,9 @@ import kotlinx.coroutines.flow.Flow
 
 class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate` to
-     * filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+     * Lists usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`,
+     * and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from
+     * subaccounts is included.
      *
      * Retrieve a list of usage-records belonging to the account used to make the request
      */
@@ -31,7 +32,7 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsResponse {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecords(
             clientConfig,
@@ -43,13 +44,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate` to
-     * filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+     * Lists usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`,
+     * and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from
+     * subaccounts is included.
      *
      * Retrieve a list of usage-records belonging to the account used to make the request
      */
@@ -62,7 +64,7 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountUsageUsageRecord> {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsPaginated(
             clientConfig,
@@ -74,13 +76,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate` to
-     * filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+     * Lists usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`,
+     * and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from
+     * subaccounts is included.
      *
      * Retrieve a list of usage-records belonging to the account used to make the request
      */
@@ -93,8 +96,13 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsResponse, ApiV2010AccountUsageUsageRecord>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsResponse,
+            ApiV2010AccountUsageUsageRecord,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsPages(
             clientConfig,
             accountSid,
@@ -105,13 +113,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all-time usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and
-     * `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+     * Lists all-time usage records for the account identified by `AccountSid`. Use `Category`,
+     * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether
+     * usage from subaccounts is included.
      */
     suspend fun listAllTime(
         accountSid: String,
@@ -122,7 +131,7 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsAllTimeResponse {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsAllTime(
             clientConfig,
@@ -134,13 +143,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all-time usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and
-     * `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+     * Lists all-time usage records for the account identified by `AccountSid`. Use `Category`,
+     * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether
+     * usage from subaccounts is included.
      */
     fun listAllTimePaginated(
         accountSid: String,
@@ -151,7 +161,7 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountUsageUsageRecordUsageRecordAllTime> {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsAllTimePaginated(
             clientConfig,
@@ -163,13 +173,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all-time usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and
-     * `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+     * Lists all-time usage records for the account identified by `AccountSid`. Use `Category`,
+     * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether
+     * usage from subaccounts is included.
      */
     fun listAllTimePages(
         accountSid: String,
@@ -180,8 +191,13 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsAllTimeResponse, ApiV2010AccountUsageUsageRecordUsageRecordAllTime>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsAllTimeResponse,
+            ApiV2010AccountUsageUsageRecordUsageRecordAllTime,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsAllTimePages(
             clientConfig,
             accountSid,
@@ -192,13 +208,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists daily usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate`
-     * to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+     * Lists daily usage records for the account identified by `AccountSid`. Use `Category`,
+     * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether
+     * usage from subaccounts is included.
      */
     suspend fun listDaily(
         accountSid: String,
@@ -209,7 +226,7 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsDailyResponse {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsDaily(
             clientConfig,
@@ -221,13 +238,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists daily usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate`
-     * to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+     * Lists daily usage records for the account identified by `AccountSid`. Use `Category`,
+     * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether
+     * usage from subaccounts is included.
      */
     fun listDailyPaginated(
         accountSid: String,
@@ -238,7 +256,7 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountUsageUsageRecordUsageRecordDaily> {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsDailyPaginated(
             clientConfig,
@@ -250,13 +268,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists daily usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate`
-     * to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+     * Lists daily usage records for the account identified by `AccountSid`. Use `Category`,
+     * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether
+     * usage from subaccounts is included.
      */
     fun listDailyPages(
         accountSid: String,
@@ -267,8 +286,13 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsDailyResponse, ApiV2010AccountUsageUsageRecordUsageRecordDaily>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsDailyResponse,
+            ApiV2010AccountUsageUsageRecordUsageRecordDaily,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsDailyPages(
             clientConfig,
             accountSid,
@@ -279,14 +303,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists usage records for the previous month for the account identified by `AccountSid`. Use `Category`,
-     * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from
-     * subaccounts is included.
+     * Lists usage records for the previous month for the account identified by `AccountSid`. Use
+     * `Category`, `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to
+     * control whether usage from subaccounts is included.
      */
     suspend fun listLastMonth(
         accountSid: String,
@@ -297,7 +321,7 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsLastMonthResponse {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsLastMonth(
             clientConfig,
@@ -309,14 +333,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists usage records for the previous month for the account identified by `AccountSid`. Use `Category`,
-     * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from
-     * subaccounts is included.
+     * Lists usage records for the previous month for the account identified by `AccountSid`. Use
+     * `Category`, `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to
+     * control whether usage from subaccounts is included.
      */
     fun listLastMonthPaginated(
         accountSid: String,
@@ -327,7 +351,7 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountUsageUsageRecordUsageRecordLastMonth> {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsLastMonthPaginated(
             clientConfig,
@@ -339,14 +363,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists usage records for the previous month for the account identified by `AccountSid`. Use `Category`,
-     * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from
-     * subaccounts is included.
+     * Lists usage records for the previous month for the account identified by `AccountSid`. Use
+     * `Category`, `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to
+     * control whether usage from subaccounts is included.
      */
     fun listLastMonthPages(
         accountSid: String,
@@ -357,8 +381,13 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsLastMonthResponse, ApiV2010AccountUsageUsageRecordUsageRecordLastMonth>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsLastMonthResponse,
+            ApiV2010AccountUsageUsageRecordUsageRecordLastMonth,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsLastMonthPages(
             clientConfig,
             accountSid,
@@ -369,13 +398,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists monthly usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and
-     * `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+     * Lists monthly usage records for the account identified by `AccountSid`. Use `Category`,
+     * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether
+     * usage from subaccounts is included.
      */
     suspend fun listMonthly(
         accountSid: String,
@@ -386,7 +416,7 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsMonthlyResponse {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsMonthly(
             clientConfig,
@@ -398,13 +428,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists monthly usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and
-     * `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+     * Lists monthly usage records for the account identified by `AccountSid`. Use `Category`,
+     * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether
+     * usage from subaccounts is included.
      */
     fun listMonthlyPaginated(
         accountSid: String,
@@ -415,7 +446,7 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountUsageUsageRecordUsageRecordMonthly> {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsMonthlyPaginated(
             clientConfig,
@@ -427,13 +458,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists monthly usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and
-     * `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+     * Lists monthly usage records for the account identified by `AccountSid`. Use `Category`,
+     * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether
+     * usage from subaccounts is included.
      */
     fun listMonthlyPages(
         accountSid: String,
@@ -444,8 +476,13 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsMonthlyResponse, ApiV2010AccountUsageUsageRecordUsageRecordMonthly>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsMonthlyResponse,
+            ApiV2010AccountUsageUsageRecordUsageRecordMonthly,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsMonthlyPages(
             clientConfig,
             accountSid,
@@ -456,14 +493,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists usage records for the current month for the account identified by `AccountSid`. Use `Category`,
-     * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from
-     * subaccounts is included.
+     * Lists usage records for the current month for the account identified by `AccountSid`. Use
+     * `Category`, `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to
+     * control whether usage from subaccounts is included.
      */
     suspend fun listThisMonth(
         accountSid: String,
@@ -474,7 +511,7 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsThisMonthResponse {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsThisMonth(
             clientConfig,
@@ -486,14 +523,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists usage records for the current month for the account identified by `AccountSid`. Use `Category`,
-     * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from
-     * subaccounts is included.
+     * Lists usage records for the current month for the account identified by `AccountSid`. Use
+     * `Category`, `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to
+     * control whether usage from subaccounts is included.
      */
     fun listThisMonthPaginated(
         accountSid: String,
@@ -504,7 +541,7 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountUsageUsageRecordUsageRecordThisMonth> {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsThisMonthPaginated(
             clientConfig,
@@ -516,14 +553,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists usage records for the current month for the account identified by `AccountSid`. Use `Category`,
-     * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from
-     * subaccounts is included.
+     * Lists usage records for the current month for the account identified by `AccountSid`. Use
+     * `Category`, `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to
+     * control whether usage from subaccounts is included.
      */
     fun listThisMonthPages(
         accountSid: String,
@@ -534,8 +571,13 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsThisMonthResponse, ApiV2010AccountUsageUsageRecordUsageRecordThisMonth>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsThisMonthResponse,
+            ApiV2010AccountUsageUsageRecordUsageRecordThisMonth,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsThisMonthPages(
             clientConfig,
             accountSid,
@@ -546,14 +588,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists usage records for the current day for the account identified by `AccountSid`. Use `Category`, `StartDate`,
-     * and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is
-     * included.
+     * Lists usage records for the current day for the account identified by `AccountSid`. Use
+     * `Category`, `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to
+     * control whether usage from subaccounts is included.
      */
     suspend fun listToday(
         accountSid: String,
@@ -564,7 +606,7 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsTodayResponse {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsToday(
             clientConfig,
@@ -576,14 +618,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists usage records for the current day for the account identified by `AccountSid`. Use `Category`, `StartDate`,
-     * and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is
-     * included.
+     * Lists usage records for the current day for the account identified by `AccountSid`. Use
+     * `Category`, `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to
+     * control whether usage from subaccounts is included.
      */
     fun listTodayPaginated(
         accountSid: String,
@@ -594,7 +636,7 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountUsageUsageRecordUsageRecordToday> {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsTodayPaginated(
             clientConfig,
@@ -606,14 +648,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists usage records for the current day for the account identified by `AccountSid`. Use `Category`, `StartDate`,
-     * and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is
-     * included.
+     * Lists usage records for the current day for the account identified by `AccountSid`. Use
+     * `Category`, `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to
+     * control whether usage from subaccounts is included.
      */
     fun listTodayPages(
         accountSid: String,
@@ -624,8 +666,13 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsTodayResponse, ApiV2010AccountUsageUsageRecordUsageRecordToday>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsTodayResponse,
+            ApiV2010AccountUsageUsageRecordUsageRecordToday,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsTodayPages(
             clientConfig,
             accountSid,
@@ -636,13 +683,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists yearly usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate`
-     * to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+     * Lists yearly usage records for the account identified by `AccountSid`. Use `Category`,
+     * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether
+     * usage from subaccounts is included.
      */
     suspend fun listYearly(
         accountSid: String,
@@ -653,7 +701,7 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsYearlyResponse {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsYearly(
             clientConfig,
@@ -665,13 +713,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists yearly usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate`
-     * to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+     * Lists yearly usage records for the account identified by `AccountSid`. Use `Category`,
+     * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether
+     * usage from subaccounts is included.
      */
     fun listYearlyPaginated(
         accountSid: String,
@@ -682,7 +731,7 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountUsageUsageRecordUsageRecordYearly> {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsYearlyPaginated(
             clientConfig,
@@ -694,13 +743,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists yearly usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate`
-     * to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+     * Lists yearly usage records for the account identified by `AccountSid`. Use `Category`,
+     * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether
+     * usage from subaccounts is included.
      */
     fun listYearlyPages(
         accountSid: String,
@@ -711,8 +761,13 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsYearlyResponse, ApiV2010AccountUsageUsageRecordUsageRecordYearly>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsYearlyResponse,
+            ApiV2010AccountUsageUsageRecordUsageRecordYearly,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsYearlyPages(
             clientConfig,
             accountSid,
@@ -723,14 +778,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists usage records for the previous day for the account identified by `AccountSid`. Use `Category`, `StartDate`,
-     * and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is
-     * included.
+     * Lists usage records for the previous day for the account identified by `AccountSid`. Use
+     * `Category`, `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to
+     * control whether usage from subaccounts is included.
      */
     suspend fun listYesterday(
         accountSid: String,
@@ -741,7 +796,7 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsYesterdayResponse {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsYesterday(
             clientConfig,
@@ -753,14 +808,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists usage records for the previous day for the account identified by `AccountSid`. Use `Category`, `StartDate`,
-     * and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is
-     * included.
+     * Lists usage records for the previous day for the account identified by `AccountSid`. Use
+     * `Category`, `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to
+     * control whether usage from subaccounts is included.
      */
     fun listYesterdayPaginated(
         accountSid: String,
@@ -771,7 +826,7 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountUsageUsageRecordUsageRecordYesterday> {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsYesterdayPaginated(
             clientConfig,
@@ -783,14 +838,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists usage records for the previous day for the account identified by `AccountSid`. Use `Category`, `StartDate`,
-     * and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is
-     * included.
+     * Lists usage records for the previous day for the account identified by `AccountSid`. Use
+     * `Category`, `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to
+     * control whether usage from subaccounts is included.
      */
     fun listYesterdayPages(
         accountSid: String,
@@ -801,8 +856,13 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsYesterdayResponse, ApiV2010AccountUsageUsageRecordUsageRecordYesterday>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsYesterdayResponse,
+            ApiV2010AccountUsageUsageRecordUsageRecordYesterday,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsYesterdayPages(
             clientConfig,
             accountSid,
@@ -813,18 +873,25 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [UsageRecordsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [UsageRecordsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and `EndDate` to
-         * filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+         * Lists usage records for the account identified by `AccountSid`. Use `Category`,
+         * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control
+         * whether usage from subaccounts is included.
          *
          * Retrieve a list of usage-records belonging to the account used to make the request
          */
@@ -837,7 +904,7 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsResponse> {
             return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsWithRawResponse(
                 clientConfig,
@@ -849,14 +916,14 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         }
 
         /**
-         * Lists all-time usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and
-         * `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is
-         * included.
+         * Lists all-time usage records for the account identified by `AccountSid`. Use `Category`,
+         * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control
+         * whether usage from subaccounts is included.
          */
         suspend fun listAllTime(
             accountSid: String,
@@ -867,26 +934,29 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsAllTimeResponse> {
-            return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsAllTimeWithRawResponse(
-                clientConfig,
-                accountSid,
-                category,
-                startDate,
-                endDate,
-                includeSubaccounts,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsAllTimeResponse
+        > {
+            return dev.octri.showcase.twilio.methods.UsageRecords
+                .listUsageRecordsAllTimeWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    category,
+                    startDate,
+                    endDate,
+                    includeSubaccounts,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
 
         /**
-         * Lists daily usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and
-         * `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is
-         * included.
+         * Lists daily usage records for the account identified by `AccountSid`. Use `Category`,
+         * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control
+         * whether usage from subaccounts is included.
          */
         suspend fun listDaily(
             accountSid: String,
@@ -897,26 +967,29 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsDailyResponse> {
-            return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsDailyWithRawResponse(
-                clientConfig,
-                accountSid,
-                category,
-                startDate,
-                endDate,
-                includeSubaccounts,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsDailyResponse
+        > {
+            return dev.octri.showcase.twilio.methods.UsageRecords
+                .listUsageRecordsDailyWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    category,
+                    startDate,
+                    endDate,
+                    includeSubaccounts,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
 
         /**
-         * Lists usage records for the previous month for the account identified by `AccountSid`. Use `Category`,
-         * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from
-         * subaccounts is included.
+         * Lists usage records for the previous month for the account identified by `AccountSid`.
+         * Use `Category`, `StartDate`, and `EndDate` to filter the records, and
+         * `IncludeSubaccounts` to control whether usage from subaccounts is included.
          */
         suspend fun listLastMonth(
             accountSid: String,
@@ -927,26 +1000,29 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsLastMonthResponse> {
-            return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsLastMonthWithRawResponse(
-                clientConfig,
-                accountSid,
-                category,
-                startDate,
-                endDate,
-                includeSubaccounts,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsLastMonthResponse
+        > {
+            return dev.octri.showcase.twilio.methods.UsageRecords
+                .listUsageRecordsLastMonthWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    category,
+                    startDate,
+                    endDate,
+                    includeSubaccounts,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
 
         /**
-         * Lists monthly usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and
-         * `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is
-         * included.
+         * Lists monthly usage records for the account identified by `AccountSid`. Use `Category`,
+         * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control
+         * whether usage from subaccounts is included.
          */
         suspend fun listMonthly(
             accountSid: String,
@@ -957,26 +1033,29 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsMonthlyResponse> {
-            return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsMonthlyWithRawResponse(
-                clientConfig,
-                accountSid,
-                category,
-                startDate,
-                endDate,
-                includeSubaccounts,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsMonthlyResponse
+        > {
+            return dev.octri.showcase.twilio.methods.UsageRecords
+                .listUsageRecordsMonthlyWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    category,
+                    startDate,
+                    endDate,
+                    includeSubaccounts,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
 
         /**
-         * Lists usage records for the current month for the account identified by `AccountSid`. Use `Category`,
-         * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from
-         * subaccounts is included.
+         * Lists usage records for the current month for the account identified by `AccountSid`. Use
+         * `Category`, `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to
+         * control whether usage from subaccounts is included.
          */
         suspend fun listThisMonth(
             accountSid: String,
@@ -987,26 +1066,29 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsThisMonthResponse> {
-            return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsThisMonthWithRawResponse(
-                clientConfig,
-                accountSid,
-                category,
-                startDate,
-                endDate,
-                includeSubaccounts,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsThisMonthResponse
+        > {
+            return dev.octri.showcase.twilio.methods.UsageRecords
+                .listUsageRecordsThisMonthWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    category,
+                    startDate,
+                    endDate,
+                    includeSubaccounts,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
 
         /**
-         * Lists usage records for the current day for the account identified by `AccountSid`. Use `Category`,
-         * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from
-         * subaccounts is included.
+         * Lists usage records for the current day for the account identified by `AccountSid`. Use
+         * `Category`, `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to
+         * control whether usage from subaccounts is included.
          */
         suspend fun listToday(
             accountSid: String,
@@ -1017,26 +1099,29 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsTodayResponse> {
-            return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsTodayWithRawResponse(
-                clientConfig,
-                accountSid,
-                category,
-                startDate,
-                endDate,
-                includeSubaccounts,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsTodayResponse
+        > {
+            return dev.octri.showcase.twilio.methods.UsageRecords
+                .listUsageRecordsTodayWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    category,
+                    startDate,
+                    endDate,
+                    includeSubaccounts,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
 
         /**
-         * Lists yearly usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and
-         * `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is
-         * included.
+         * Lists yearly usage records for the account identified by `AccountSid`. Use `Category`,
+         * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control
+         * whether usage from subaccounts is included.
          */
         suspend fun listYearly(
             accountSid: String,
@@ -1047,26 +1132,29 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsYearlyResponse> {
-            return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsYearlyWithRawResponse(
-                clientConfig,
-                accountSid,
-                category,
-                startDate,
-                endDate,
-                includeSubaccounts,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsYearlyResponse
+        > {
+            return dev.octri.showcase.twilio.methods.UsageRecords
+                .listUsageRecordsYearlyWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    category,
+                    startDate,
+                    endDate,
+                    includeSubaccounts,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
 
         /**
-         * Lists usage records for the previous day for the account identified by `AccountSid`. Use `Category`,
-         * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from
-         * subaccounts is included.
+         * Lists usage records for the previous day for the account identified by `AccountSid`. Use
+         * `Category`, `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to
+         * control whether usage from subaccounts is included.
          */
         suspend fun listYesterday(
             accountSid: String,
@@ -1077,21 +1165,23 @@ class UsageRecordsNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsYesterdayResponse> {
-            return dev.octri.showcase.twilio.methods.UsageRecords.listUsageRecordsYesterdayWithRawResponse(
-                clientConfig,
-                accountSid,
-                category,
-                startDate,
-                endDate,
-                includeSubaccounts,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.UsageRecords.ListUsageRecordsYesterdayResponse
+        > {
+            return dev.octri.showcase.twilio.methods.UsageRecords
+                .listUsageRecordsYesterdayWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    category,
+                    startDate,
+                    endDate,
+                    includeSubaccounts,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
-
     }
 }

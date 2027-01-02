@@ -9,8 +9,9 @@ import kotlinx.coroutines.flow.Flow
 
 class RecordingsAddOnResultsPayloadsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves a payload belonging to an AddOnResult for a recording. Use the account, recording, result, and payload
-     * SIDs to identify the payload and inspect its label, MIME type, and related resource URIs.
+     * Retrieves a payload belonging to an AddOnResult for a recording. Use the account, recording,
+     * result, and payload SIDs to identify the payload and inspect its label, MIME type, and
+     * related resource URIs.
      *
      * Fetch an instance of a result payload
      */
@@ -19,41 +20,43 @@ class RecordingsAddOnResultsPayloadsNamespace(private val clientConfig: ClientCo
         referenceSid: String,
         addOnResultSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload {
-        return dev.octri.showcase.twilio.methods.recordings.addOnResults.RecordingsAddOnResultsPayloads.fetchRecordingsAddOnResultsPayloads(
-            clientConfig,
-            accountSid,
-            referenceSid,
-            addOnResultSid,
-            sid,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.recordings.addOnResults
+            .RecordingsAddOnResultsPayloads
+            .fetchRecordingsAddOnResultsPayloads(
+                clientConfig,
+                accountSid,
+                referenceSid,
+                addOnResultSid,
+                sid,
+                options,
+            )
     }
 
-    /**
-     * Delete a payload from the result along with all associated Data
-     */
+    /** Delete a payload from the result along with all associated Data */
     suspend fun delete(
         accountSid: String,
         referenceSid: String,
         addOnResultSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.twilio.methods.recordings.addOnResults.RecordingsAddOnResultsPayloads.deleteRecordingsAddOnResultsPayloads(
-            clientConfig,
-            accountSid,
-            referenceSid,
-            addOnResultSid,
-            sid,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.recordings.addOnResults
+            .RecordingsAddOnResultsPayloads
+            .deleteRecordingsAddOnResultsPayloads(
+                clientConfig,
+                accountSid,
+                referenceSid,
+                addOnResultSid,
+                sid,
+                options,
+            )
     }
 
     /**
-     * Lists payloads belonging to an AddOnResult for a recording. Use `PageSize` and `PageToken` to control which
-     * payloads are returned and to navigate the paginated response.
+     * Lists payloads belonging to an AddOnResult for a recording. Use `PageSize` and `PageToken` to
+     * control which payloads are returned and to navigate the paginated response.
      *
      * Retrieve a list of payloads belonging to the AddOnResult
      */
@@ -64,23 +67,25 @@ class RecordingsAddOnResultsPayloadsNamespace(private val clientConfig: ClientCo
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.recordings.addOnResults.RecordingsAddOnResultsPayloads.ListRecordingsAddOnResultsPayloadsResponse {
-        return dev.octri.showcase.twilio.methods.recordings.addOnResults.RecordingsAddOnResultsPayloads.listRecordingsAddOnResultsPayloads(
-            clientConfig,
-            accountSid,
-            referenceSid,
-            addOnResultSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.recordings.addOnResults
+            .RecordingsAddOnResultsPayloads
+            .listRecordingsAddOnResultsPayloads(
+                clientConfig,
+                accountSid,
+                referenceSid,
+                addOnResultSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists payloads belonging to an AddOnResult for a recording. Use `PageSize` and `PageToken` to control which
-     * payloads are returned and to navigate the paginated response.
+     * Lists payloads belonging to an AddOnResult for a recording. Use `PageSize` and `PageToken` to
+     * control which payloads are returned and to navigate the paginated response.
      *
      * Retrieve a list of payloads belonging to the AddOnResult
      */
@@ -91,23 +96,25 @@ class RecordingsAddOnResultsPayloadsNamespace(private val clientConfig: ClientCo
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload> {
-        return dev.octri.showcase.twilio.methods.recordings.addOnResults.RecordingsAddOnResultsPayloads.listRecordingsAddOnResultsPayloadsPaginated(
-            clientConfig,
-            accountSid,
-            referenceSid,
-            addOnResultSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.recordings.addOnResults
+            .RecordingsAddOnResultsPayloads
+            .listRecordingsAddOnResultsPayloadsPaginated(
+                clientConfig,
+                accountSid,
+                referenceSid,
+                addOnResultSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists payloads belonging to an AddOnResult for a recording. Use `PageSize` and `PageToken` to control which
-     * payloads are returned and to navigate the paginated response.
+     * Lists payloads belonging to an AddOnResult for a recording. Use `PageSize` and `PageToken` to
+     * control which payloads are returned and to navigate the paginated response.
      *
      * Retrieve a list of payloads belonging to the AddOnResult
      */
@@ -118,24 +125,31 @@ class RecordingsAddOnResultsPayloadsNamespace(private val clientConfig: ClientCo
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.recordings.addOnResults.RecordingsAddOnResultsPayloads.ListRecordingsAddOnResultsPayloadsResponse, ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload>> {
-        return dev.octri.showcase.twilio.methods.recordings.addOnResults.RecordingsAddOnResultsPayloads.listRecordingsAddOnResultsPayloadsPages(
-            clientConfig,
-            accountSid,
-            referenceSid,
-            addOnResultSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.recordings.addOnResults.RecordingsAddOnResultsPayloads.ListRecordingsAddOnResultsPayloadsResponse,
+            ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload,
+        >
+    > {
+        return dev.octri.showcase.twilio.methods.recordings.addOnResults
+            .RecordingsAddOnResultsPayloads
+            .listRecordingsAddOnResultsPayloadsPages(
+                clientConfig,
+                accountSid,
+                referenceSid,
+                addOnResultSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Retrieves the stored data for a payload belonging to an AddOnResult for a recording. Use the account, recording,
-     * result, and payload SIDs to identify the data resource; the response provides a redirect to the stored payload
-     * data.
+     * Retrieves the stored data for a payload belonging to an AddOnResult for a recording. Use the
+     * account, recording, result, and payload SIDs to identify the data resource; the response
+     * provides a redirect to the stored payload data.
      *
      * Fetch an instance of a result payload
      */
@@ -144,29 +158,35 @@ class RecordingsAddOnResultsPayloadsNamespace(private val clientConfig: ClientCo
         referenceSid: String,
         addOnResultSid: String,
         payloadSid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadRecordingAddOnResultPayloadData {
-        return dev.octri.showcase.twilio.methods.recordings.addOnResults.RecordingsAddOnResultsPayloads.fetchRecordingsAddOnResultsPayloadsData(
-            clientConfig,
-            accountSid,
-            referenceSid,
-            addOnResultSid,
-            payloadSid,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.recordings.addOnResults
+            .RecordingsAddOnResultsPayloads
+            .fetchRecordingsAddOnResultsPayloadsData(
+                clientConfig,
+                accountSid,
+                referenceSid,
+                addOnResultSid,
+                payloadSid,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [RecordingsAddOnResultsPayloadsNamespace], returning the [SdkResponse] envelope around each
-     * result.
+     * The operations of [RecordingsAddOnResultsPayloadsNamespace], returning the [SdkResponse]
+     * envelope around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves a payload belonging to an AddOnResult for a recording. Use the account, recording, result, and
-         * payload SIDs to identify the payload and inspect its label, MIME type, and related resource URIs.
+         * Retrieves a payload belonging to an AddOnResult for a recording. Use the account,
+         * recording, result, and payload SIDs to identify the payload and inspect its label, MIME
+         * type, and related resource URIs.
          *
          * Fetch an instance of a result payload
          */
@@ -175,41 +195,44 @@ class RecordingsAddOnResultsPayloadsNamespace(private val clientConfig: ClientCo
             referenceSid: String,
             addOnResultSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload> {
-            return dev.octri.showcase.twilio.methods.recordings.addOnResults.RecordingsAddOnResultsPayloads.fetchRecordingsAddOnResultsPayloadsWithRawResponse(
-                clientConfig,
-                accountSid,
-                referenceSid,
-                addOnResultSid,
-                sid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.recordings.addOnResults
+                .RecordingsAddOnResultsPayloads
+                .fetchRecordingsAddOnResultsPayloadsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    referenceSid,
+                    addOnResultSid,
+                    sid,
+                    options,
+                )
         }
 
-        /**
-         * Delete a payload from the result along with all associated Data
-         */
+        /** Delete a payload from the result along with all associated Data */
         suspend fun delete(
             accountSid: String,
             referenceSid: String,
             addOnResultSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.twilio.methods.recordings.addOnResults.RecordingsAddOnResultsPayloads.deleteRecordingsAddOnResultsPayloadsWithRawResponse(
-                clientConfig,
-                accountSid,
-                referenceSid,
-                addOnResultSid,
-                sid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.recordings.addOnResults
+                .RecordingsAddOnResultsPayloads
+                .deleteRecordingsAddOnResultsPayloadsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    referenceSid,
+                    addOnResultSid,
+                    sid,
+                    options,
+                )
         }
 
         /**
-         * Lists payloads belonging to an AddOnResult for a recording. Use `PageSize` and `PageToken` to control which
-         * payloads are returned and to navigate the paginated response.
+         * Lists payloads belonging to an AddOnResult for a recording. Use `PageSize` and
+         * `PageToken` to control which payloads are returned and to navigate the paginated
+         * response.
          *
          * Retrieve a list of payloads belonging to the AddOnResult
          */
@@ -220,24 +243,28 @@ class RecordingsAddOnResultsPayloadsNamespace(private val clientConfig: ClientCo
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.recordings.addOnResults.RecordingsAddOnResultsPayloads.ListRecordingsAddOnResultsPayloadsResponse> {
-            return dev.octri.showcase.twilio.methods.recordings.addOnResults.RecordingsAddOnResultsPayloads.listRecordingsAddOnResultsPayloadsWithRawResponse(
-                clientConfig,
-                accountSid,
-                referenceSid,
-                addOnResultSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.recordings.addOnResults.RecordingsAddOnResultsPayloads.ListRecordingsAddOnResultsPayloadsResponse
+        > {
+            return dev.octri.showcase.twilio.methods.recordings.addOnResults
+                .RecordingsAddOnResultsPayloads
+                .listRecordingsAddOnResultsPayloadsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    referenceSid,
+                    addOnResultSid,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
 
         /**
-         * Retrieves the stored data for a payload belonging to an AddOnResult for a recording. Use the account,
-         * recording, result, and payload SIDs to identify the data resource; the response provides a redirect to the
-         * stored payload data.
+         * Retrieves the stored data for a payload belonging to an AddOnResult for a recording. Use
+         * the account, recording, result, and payload SIDs to identify the data resource; the
+         * response provides a redirect to the stored payload data.
          *
          * Fetch an instance of a result payload
          */
@@ -246,17 +273,20 @@ class RecordingsAddOnResultsPayloadsNamespace(private val clientConfig: ClientCo
             referenceSid: String,
             addOnResultSid: String,
             payloadSid: String,
-            options: RequestOptions? = null
-        ): SdkResponse<ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadRecordingAddOnResultPayloadData> {
-            return dev.octri.showcase.twilio.methods.recordings.addOnResults.RecordingsAddOnResultsPayloads.fetchRecordingsAddOnResultsPayloadsDataWithRawResponse(
-                clientConfig,
-                accountSid,
-                referenceSid,
-                addOnResultSid,
-                payloadSid,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadRecordingAddOnResultPayloadData
+        > {
+            return dev.octri.showcase.twilio.methods.recordings.addOnResults
+                .RecordingsAddOnResultsPayloads
+                .fetchRecordingsAddOnResultsPayloadsDataWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    referenceSid,
+                    addOnResultSid,
+                    payloadSid,
+                    options,
+                )
         }
-
     }
 }

@@ -6,11 +6,11 @@ package dev.octri.showcase.twilio.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class CallEnumEvent private constructor(
-    @get:JsonValue val value: String,
-) {
+class CallEnumEvent private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is CallEnumEvent && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -21,15 +21,17 @@ class CallEnumEvent private constructor(
         @JvmField val COMPLETED = CallEnumEvent("completed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CallEnumEvent(value)
+        @JvmStatic
+        fun fromValue(value: String) = CallEnumEvent(value)
     }
 }
 
-class CallEnumUpdateStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CallEnumUpdateStatus && value == other.value
+class CallEnumUpdateStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CallEnumUpdateStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -38,15 +40,17 @@ class CallEnumUpdateStatus private constructor(
         @JvmField val COMPLETED = CallEnumUpdateStatus("completed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CallEnumUpdateStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = CallEnumUpdateStatus(value)
     }
 }
 
-class ConferenceEnumUpdateStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ConferenceEnumUpdateStatus && value == other.value
+class ConferenceEnumUpdateStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ConferenceEnumUpdateStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -54,18 +58,18 @@ class ConferenceEnumUpdateStatus private constructor(
         @JvmField val COMPLETED = ConferenceEnumUpdateStatus("completed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConferenceEnumUpdateStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = ConferenceEnumUpdateStatus(value)
     }
 }
 
-/**
- * Determines if the address can be stored or obfuscated based on privacy settings
- */
-class MessageEnumAddressRetention private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MessageEnumAddressRetention && value == other.value
+/** Determines if the address can be stored or obfuscated based on privacy settings */
+class MessageEnumAddressRetention private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MessageEnumAddressRetention && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -74,18 +78,18 @@ class MessageEnumAddressRetention private constructor(
         @JvmField val OBFUSCATE = MessageEnumAddressRetention("obfuscate")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MessageEnumAddressRetention(value)
+        @JvmStatic
+        fun fromValue(value: String) = MessageEnumAddressRetention(value)
     }
 }
 
-/**
- * Determines if the message content can be stored or redacted based on privacy settings
- */
-class MessageEnumContentRetention private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MessageEnumContentRetention && value == other.value
+/** Determines if the message content can be stored or redacted based on privacy settings */
+class MessageEnumContentRetention private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MessageEnumContentRetention && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -94,18 +98,21 @@ class MessageEnumContentRetention private constructor(
         @JvmField val DISCARD = MessageEnumContentRetention("discard")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MessageEnumContentRetention(value)
+        @JvmStatic
+        fun fromValue(value: String) = MessageEnumContentRetention(value)
     }
 }
 
 /**
- * Include this parameter with a value of `disable` to skip any kind of risk check on the respective message request.
+ * Include this parameter with a value of `disable` to skip any kind of risk check on the respective
+ * message request.
  */
-class MessageEnumRiskCheck private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MessageEnumRiskCheck && value == other.value
+class MessageEnumRiskCheck private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MessageEnumRiskCheck && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -114,19 +121,21 @@ class MessageEnumRiskCheck private constructor(
         @JvmField val DISABLE = MessageEnumRiskCheck("disable")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MessageEnumRiskCheck(value)
+        @JvmStatic
+        fun fromValue(value: String) = MessageEnumRiskCheck(value)
     }
 }
 
 /**
- * For Messaging Services only: Include this parameter with a value of `fixed` in conjuction with the `send_time`
- * parameter in order to schedule a Message.
+ * For Messaging Services only: Include this parameter with a value of `fixed` in conjuction with
+ * the `send_time` parameter in order to schedule a Message.
  */
-class MessageEnumScheduleType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MessageEnumScheduleType && value == other.value
+class MessageEnumScheduleType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MessageEnumScheduleType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -134,15 +143,17 @@ class MessageEnumScheduleType private constructor(
         @JvmField val FIXED = MessageEnumScheduleType("fixed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MessageEnumScheduleType(value)
+        @JvmStatic
+        fun fromValue(value: String) = MessageEnumScheduleType(value)
     }
 }
 
-class MessageEnumTrafficType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MessageEnumTrafficType && value == other.value
+class MessageEnumTrafficType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MessageEnumTrafficType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -150,15 +161,17 @@ class MessageEnumTrafficType private constructor(
         @JvmField val FREE = MessageEnumTrafficType("free")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MessageEnumTrafficType(value)
+        @JvmStatic
+        fun fromValue(value: String) = MessageEnumTrafficType(value)
     }
 }
 
-class MessageEnumUpdateStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MessageEnumUpdateStatus && value == other.value
+class MessageEnumUpdateStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MessageEnumUpdateStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -166,7 +179,8 @@ class MessageEnumUpdateStatus private constructor(
         @JvmField val CANCELED = MessageEnumUpdateStatus("canceled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MessageEnumUpdateStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = MessageEnumUpdateStatus(value)
     }
 }
 
@@ -174,11 +188,12 @@ class MessageEnumUpdateStatus private constructor(
  * Type of bank account if payment source is ACH. One of `consumer-checking`, `consumer-savings`, or
  * `commercial-checking`. The default value is `consumer-checking`.
  */
-class PaymentsEnumBankAccountType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PaymentsEnumBankAccountType && value == other.value
+class PaymentsEnumBankAccountType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PaymentsEnumBankAccountType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -188,20 +203,22 @@ class PaymentsEnumBankAccountType private constructor(
         @JvmField val COMMERCIAL_CHECKING = PaymentsEnumBankAccountType("commercial-checking")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PaymentsEnumBankAccountType(value)
+        @JvmStatic
+        fun fromValue(value: String) = PaymentsEnumBankAccountType(value)
     }
 }
 
 /**
- * The piece of payment information that you wish the caller to enter. Must be one of `payment-card-number`,
- * `expiration-date`, `security-code`, `postal-code`, `bank-routing-number`, `bank-account-number`, or their `-matcher`
- * variants for input confirmation when `RequireMatchingInputs` is enabled.
+ * The piece of payment information that you wish the caller to enter. Must be one of
+ * `payment-card-number`, `expiration-date`, `security-code`, `postal-code`, `bank-routing-number`,
+ * `bank-account-number`, or their `-matcher` variants for input confirmation when
+ * `RequireMatchingInputs` is enabled.
  */
-class PaymentsEnumCapture private constructor(
-    @get:JsonValue val value: String,
-) {
+class PaymentsEnumCapture private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is PaymentsEnumCapture && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -212,24 +229,28 @@ class PaymentsEnumCapture private constructor(
         @JvmField val POSTAL_CODE = PaymentsEnumCapture("postal-code")
         @JvmField val BANK_ROUTING_NUMBER = PaymentsEnumCapture("bank-routing-number")
         @JvmField val BANK_ACCOUNT_NUMBER = PaymentsEnumCapture("bank-account-number")
-        @JvmField val PAYMENT_CARD_NUMBER_MATCHER = PaymentsEnumCapture("payment-card-number-matcher")
+        @JvmField
+        val PAYMENT_CARD_NUMBER_MATCHER = PaymentsEnumCapture("payment-card-number-matcher")
         @JvmField val EXPIRATION_DATE_MATCHER = PaymentsEnumCapture("expiration-date-matcher")
         @JvmField val SECURITY_CODE_MATCHER = PaymentsEnumCapture("security-code-matcher")
         @JvmField val POSTAL_CODE_MATCHER = PaymentsEnumCapture("postal-code-matcher")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PaymentsEnumCapture(value)
+        @JvmStatic
+        fun fromValue(value: String) = PaymentsEnumCapture(value)
     }
 }
 
 /**
- * Type of payment being captured. One of `credit-card` or `ach-debit`. The default value is `credit-card`.
+ * Type of payment being captured. One of `credit-card` or `ach-debit`. The default value is
+ * `credit-card`.
  */
-class PaymentsEnumPaymentMethod private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PaymentsEnumPaymentMethod && value == other.value
+class PaymentsEnumPaymentMethod private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PaymentsEnumPaymentMethod && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -238,19 +259,21 @@ class PaymentsEnumPaymentMethod private constructor(
         @JvmField val ACH_DEBIT = PaymentsEnumPaymentMethod("ach-debit")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PaymentsEnumPaymentMethod(value)
+        @JvmStatic
+        fun fromValue(value: String) = PaymentsEnumPaymentMethod(value)
     }
 }
 
 /**
- * Indicates whether the current payment session should be cancelled or completed. When `cancel` the payment session is
- * cancelled. When `complete`, Twilio sends the payment information to the selected Pay Connector for processing.
+ * Indicates whether the current payment session should be cancelled or completed. When `cancel` the
+ * payment session is cancelled. When `complete`, Twilio sends the payment information to the
+ * selected Pay Connector for processing.
  */
-class PaymentsEnumStatus private constructor(
-    @get:JsonValue val value: String,
-) {
+class PaymentsEnumStatus private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is PaymentsEnumStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -259,20 +282,22 @@ class PaymentsEnumStatus private constructor(
         @JvmField val CANCEL = PaymentsEnumStatus("cancel")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PaymentsEnumStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = PaymentsEnumStatus(value)
     }
 }
 
 /**
- * Indicates whether the payment method should be tokenized as a `one-time`, `reusable`, or `payment-method` token. The
- * default value is `reusable`. Do not enter a charge amount when tokenizing. If a charge amount is entered, the payment
- * method will be charged and not tokenized.
+ * Indicates whether the payment method should be tokenized as a `one-time`, `reusable`, or
+ * `payment-method` token. The default value is `reusable`. Do not enter a charge amount when
+ * tokenizing. If a charge amount is entered, the payment method will be charged and not tokenized.
  */
-class PaymentsEnumTokenType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PaymentsEnumTokenType && value == other.value
+class PaymentsEnumTokenType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PaymentsEnumTokenType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -282,18 +307,18 @@ class PaymentsEnumTokenType private constructor(
         @JvmField val PAYMENT_METHOD = PaymentsEnumTokenType("payment-method")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PaymentsEnumTokenType(value)
+        @JvmStatic
+        fun fromValue(value: String) = PaymentsEnumTokenType(value)
     }
 }
 
-/**
- * One of `inbound_track`, `outbound_track`, `both_tracks`.
- */
-class RealtimeTranscriptionEnumTrack private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RealtimeTranscriptionEnumTrack && value == other.value
+/** One of `inbound_track`, `outbound_track`, `both_tracks`. */
+class RealtimeTranscriptionEnumTrack private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RealtimeTranscriptionEnumTrack && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -303,15 +328,17 @@ class RealtimeTranscriptionEnumTrack private constructor(
         @JvmField val BOTH_TRACKS = RealtimeTranscriptionEnumTrack("both_tracks")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeTranscriptionEnumTrack(value)
+        @JvmStatic
+        fun fromValue(value: String) = RealtimeTranscriptionEnumTrack(value)
     }
 }
 
-class RealtimeTranscriptionEnumUpdateStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RealtimeTranscriptionEnumUpdateStatus && value == other.value
+class RealtimeTranscriptionEnumUpdateStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RealtimeTranscriptionEnumUpdateStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -319,18 +346,17 @@ class RealtimeTranscriptionEnumUpdateStatus private constructor(
         @JvmField val STOPPED = RealtimeTranscriptionEnumUpdateStatus("stopped")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeTranscriptionEnumUpdateStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = RealtimeTranscriptionEnumUpdateStatus(value)
     }
 }
 
-/**
- * One of `inbound_track`, `outbound_track`, `both_tracks`.
- */
-class SiprecEnumTrack private constructor(
-    @get:JsonValue val value: String,
-) {
+/** One of `inbound_track`, `outbound_track`, `both_tracks`. */
+class SiprecEnumTrack private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is SiprecEnumTrack && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -340,15 +366,17 @@ class SiprecEnumTrack private constructor(
         @JvmField val BOTH_TRACKS = SiprecEnumTrack("both_tracks")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SiprecEnumTrack(value)
+        @JvmStatic
+        fun fromValue(value: String) = SiprecEnumTrack(value)
     }
 }
 
-class SiprecEnumUpdateStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SiprecEnumUpdateStatus && value == other.value
+class SiprecEnumUpdateStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SiprecEnumUpdateStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -356,15 +384,17 @@ class SiprecEnumUpdateStatus private constructor(
         @JvmField val STOPPED = SiprecEnumUpdateStatus("stopped")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SiprecEnumUpdateStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = SiprecEnumUpdateStatus(value)
     }
 }
 
-class SmsFeedbackEnumOutcome private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SmsFeedbackEnumOutcome && value == other.value
+class SmsFeedbackEnumOutcome private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SmsFeedbackEnumOutcome && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -376,15 +406,17 @@ class SmsFeedbackEnumOutcome private constructor(
         @JvmField val DELAYED = SmsFeedbackEnumOutcome("delayed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SmsFeedbackEnumOutcome(value)
+        @JvmStatic
+        fun fromValue(value: String) = SmsFeedbackEnumOutcome(value)
     }
 }
 
-class SmsMessageEnumDirection private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SmsMessageEnumDirection && value == other.value
+class SmsMessageEnumDirection private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SmsMessageEnumDirection && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -395,15 +427,17 @@ class SmsMessageEnumDirection private constructor(
         @JvmField val OUTBOUND_REPLY = SmsMessageEnumDirection("outbound-reply")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SmsMessageEnumDirection(value)
+        @JvmStatic
+        fun fromValue(value: String) = SmsMessageEnumDirection(value)
     }
 }
 
-class SmsMessageEnumStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SmsMessageEnumStatus && value == other.value
+class SmsMessageEnumStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SmsMessageEnumStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -423,15 +457,17 @@ class SmsMessageEnumStatus private constructor(
         @JvmField val CANCELED = SmsMessageEnumStatus("canceled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SmsMessageEnumStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = SmsMessageEnumStatus(value)
     }
 }
 
-class SmsMessageEnumUpdateStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SmsMessageEnumUpdateStatus && value == other.value
+class SmsMessageEnumUpdateStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SmsMessageEnumUpdateStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -439,19 +475,20 @@ class SmsMessageEnumUpdateStatus private constructor(
         @JvmField val CANCELED = SmsMessageEnumUpdateStatus("canceled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SmsMessageEnumUpdateStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = SmsMessageEnumUpdateStatus(value)
     }
 }
 
 /**
- * The tracks to be included in the Stream. Possible values are `inbound_track`, `outbound_track`, `both_tracks`.
- * Default value is `inbound_track`.
+ * The tracks to be included in the Stream. Possible values are `inbound_track`, `outbound_track`,
+ * `both_tracks`. Default value is `inbound_track`.
  */
-class StreamEnumTrack private constructor(
-    @get:JsonValue val value: String,
-) {
+class StreamEnumTrack private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is StreamEnumTrack && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -461,15 +498,17 @@ class StreamEnumTrack private constructor(
         @JvmField val BOTH_TRACKS = StreamEnumTrack("both_tracks")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = StreamEnumTrack(value)
+        @JvmStatic
+        fun fromValue(value: String) = StreamEnumTrack(value)
     }
 }
 
-class StreamEnumUpdateStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is StreamEnumUpdateStatus && value == other.value
+class StreamEnumUpdateStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is StreamEnumUpdateStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -477,6 +516,7 @@ class StreamEnumUpdateStatus private constructor(
         @JvmField val STOPPED = StreamEnumUpdateStatus("stopped")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = StreamEnumUpdateStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = StreamEnumUpdateStatus(value)
     }
 }

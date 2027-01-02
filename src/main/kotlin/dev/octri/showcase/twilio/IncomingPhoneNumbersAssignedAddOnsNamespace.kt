@@ -8,12 +8,14 @@ import kotlinx.coroutines.flow.Flow
 
 class IncomingPhoneNumbersAssignedAddOnsNamespace(private val clientConfig: ClientConfig) {
     val extensions: IncomingPhoneNumbersAssignedAddOnsExtensionsNamespace
+
     init {
         extensions = IncomingPhoneNumbersAssignedAddOnsExtensionsNamespace(clientConfig)
     }
+
     /**
-     * Retrieves an add-on installation assigned to an incoming phone number. Use the account SID, phone number SID, and
-     * add-on installation SID to identify the resource.
+     * Retrieves an add-on installation assigned to an incoming phone number. Use the account SID,
+     * phone number SID, and add-on installation SID to identify the resource.
      *
      * Fetch an instance of an Add-on installation currently assigned to this Number.
      */
@@ -21,33 +23,40 @@ class IncomingPhoneNumbersAssignedAddOnsNamespace(private val clientConfig: Clie
         accountSid: String,
         resourceSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn {
-        return dev.octri.showcase.twilio.methods.incomingPhoneNumbers.IncomingPhoneNumbersAssignedAddOns.fetchIncomingPhoneNumbersAssignedAddOns(
-            clientConfig,
-            accountSid,
-            resourceSid,
-            sid,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.incomingPhoneNumbers
+            .IncomingPhoneNumbersAssignedAddOns
+            .fetchIncomingPhoneNumbersAssignedAddOns(
+                clientConfig,
+                accountSid,
+                resourceSid,
+                sid,
+                options,
+            )
+    }
+
+    /** Remove the assignment of an Add-on installation from the Number specified. */
+    suspend fun delete(
+        accountSid: String,
+        resourceSid: String,
+        sid: String,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.twilio.methods.incomingPhoneNumbers
+            .IncomingPhoneNumbersAssignedAddOns
+            .deleteIncomingPhoneNumbersAssignedAddOns(
+                clientConfig,
+                accountSid,
+                resourceSid,
+                sid,
+                options,
+            )
     }
 
     /**
-     * Remove the assignment of an Add-on installation from the Number specified.
-     */
-    suspend fun delete(accountSid: String, resourceSid: String, sid: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.twilio.methods.incomingPhoneNumbers.IncomingPhoneNumbersAssignedAddOns.deleteIncomingPhoneNumbersAssignedAddOns(
-            clientConfig,
-            accountSid,
-            resourceSid,
-            sid,
-            options
-        )
-    }
-
-    /**
-     * Lists add-on installations assigned to an incoming phone number. Use the account SID and phone number SID to
-     * scope the results, and use the page parameters to navigate the list.
+     * Lists add-on installations assigned to an incoming phone number. Use the account SID and
+     * phone number SID to scope the results, and use the page parameters to navigate the list.
      *
      * Retrieve a list of Add-on installations currently assigned to this Number.
      */
@@ -57,22 +66,24 @@ class IncomingPhoneNumbersAssignedAddOnsNamespace(private val clientConfig: Clie
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.incomingPhoneNumbers.IncomingPhoneNumbersAssignedAddOns.ListIncomingPhoneNumbersAssignedAddOnsResponse {
-        return dev.octri.showcase.twilio.methods.incomingPhoneNumbers.IncomingPhoneNumbersAssignedAddOns.listIncomingPhoneNumbersAssignedAddOns(
-            clientConfig,
-            accountSid,
-            resourceSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.incomingPhoneNumbers
+            .IncomingPhoneNumbersAssignedAddOns
+            .listIncomingPhoneNumbersAssignedAddOns(
+                clientConfig,
+                accountSid,
+                resourceSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists add-on installations assigned to an incoming phone number. Use the account SID and phone number SID to
-     * scope the results, and use the page parameters to navigate the list.
+     * Lists add-on installations assigned to an incoming phone number. Use the account SID and
+     * phone number SID to scope the results, and use the page parameters to navigate the list.
      *
      * Retrieve a list of Add-on installations currently assigned to this Number.
      */
@@ -82,22 +93,24 @@ class IncomingPhoneNumbersAssignedAddOnsNamespace(private val clientConfig: Clie
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn> {
-        return dev.octri.showcase.twilio.methods.incomingPhoneNumbers.IncomingPhoneNumbersAssignedAddOns.listIncomingPhoneNumbersAssignedAddOnsPaginated(
-            clientConfig,
-            accountSid,
-            resourceSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.incomingPhoneNumbers
+            .IncomingPhoneNumbersAssignedAddOns
+            .listIncomingPhoneNumbersAssignedAddOnsPaginated(
+                clientConfig,
+                accountSid,
+                resourceSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists add-on installations assigned to an incoming phone number. Use the account SID and phone number SID to
-     * scope the results, and use the page parameters to navigate the list.
+     * Lists add-on installations assigned to an incoming phone number. Use the account SID and
+     * phone number SID to scope the results, and use the page parameters to navigate the list.
      *
      * Retrieve a list of Add-on installations currently assigned to this Number.
      */
@@ -107,48 +120,58 @@ class IncomingPhoneNumbersAssignedAddOnsNamespace(private val clientConfig: Clie
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.incomingPhoneNumbers.IncomingPhoneNumbersAssignedAddOns.ListIncomingPhoneNumbersAssignedAddOnsResponse, ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn>> {
-        return dev.octri.showcase.twilio.methods.incomingPhoneNumbers.IncomingPhoneNumbersAssignedAddOns.listIncomingPhoneNumbersAssignedAddOnsPages(
-            clientConfig,
-            accountSid,
-            resourceSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.incomingPhoneNumbers.IncomingPhoneNumbersAssignedAddOns.ListIncomingPhoneNumbersAssignedAddOnsResponse,
+            ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn,
+        >
+    > {
+        return dev.octri.showcase.twilio.methods.incomingPhoneNumbers
+            .IncomingPhoneNumbersAssignedAddOns
+            .listIncomingPhoneNumbersAssignedAddOnsPages(
+                clientConfig,
+                accountSid,
+                resourceSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
-    /**
-     * Assign an Add-on installation to the Number specified.
-     */
+    /** Assign an Add-on installation to the Number specified. */
     suspend fun create(
         accountSid: String,
         resourceSid: String,
         installedAddOnSid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn {
-        return dev.octri.showcase.twilio.methods.incomingPhoneNumbers.IncomingPhoneNumbersAssignedAddOns.createIncomingPhoneNumbersAssignedAddOns(
-            clientConfig,
-            accountSid,
-            resourceSid,
-            installedAddOnSid,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.incomingPhoneNumbers
+            .IncomingPhoneNumbersAssignedAddOns
+            .createIncomingPhoneNumbersAssignedAddOns(
+                clientConfig,
+                accountSid,
+                resourceSid,
+                installedAddOnSid,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [IncomingPhoneNumbersAssignedAddOnsNamespace], returning the [SdkResponse] envelope around each
-     * result.
+     * The operations of [IncomingPhoneNumbersAssignedAddOnsNamespace], returning the [SdkResponse]
+     * envelope around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves an add-on installation assigned to an incoming phone number. Use the account SID, phone number SID,
-         * and add-on installation SID to identify the resource.
+         * Retrieves an add-on installation assigned to an incoming phone number. Use the account
+         * SID, phone number SID, and add-on installation SID to identify the resource.
          *
          * Fetch an instance of an Add-on installation currently assigned to this Number.
          */
@@ -156,38 +179,40 @@ class IncomingPhoneNumbersAssignedAddOnsNamespace(private val clientConfig: Clie
             accountSid: String,
             resourceSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn> {
-            return dev.octri.showcase.twilio.methods.incomingPhoneNumbers.IncomingPhoneNumbersAssignedAddOns.fetchIncomingPhoneNumbersAssignedAddOnsWithRawResponse(
-                clientConfig,
-                accountSid,
-                resourceSid,
-                sid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.incomingPhoneNumbers
+                .IncomingPhoneNumbersAssignedAddOns
+                .fetchIncomingPhoneNumbersAssignedAddOnsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    resourceSid,
+                    sid,
+                    options,
+                )
         }
 
-        /**
-         * Remove the assignment of an Add-on installation from the Number specified.
-         */
+        /** Remove the assignment of an Add-on installation from the Number specified. */
         suspend fun delete(
             accountSid: String,
             resourceSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.twilio.methods.incomingPhoneNumbers.IncomingPhoneNumbersAssignedAddOns.deleteIncomingPhoneNumbersAssignedAddOnsWithRawResponse(
-                clientConfig,
-                accountSid,
-                resourceSid,
-                sid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.incomingPhoneNumbers
+                .IncomingPhoneNumbersAssignedAddOns
+                .deleteIncomingPhoneNumbersAssignedAddOnsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    resourceSid,
+                    sid,
+                    options,
+                )
         }
 
         /**
-         * Lists add-on installations assigned to an incoming phone number. Use the account SID and phone number SID to
-         * scope the results, and use the page parameters to navigate the list.
+         * Lists add-on installations assigned to an incoming phone number. Use the account SID and
+         * phone number SID to scope the results, and use the page parameters to navigate the list.
          *
          * Retrieve a list of Add-on installations currently assigned to this Number.
          */
@@ -197,36 +222,39 @@ class IncomingPhoneNumbersAssignedAddOnsNamespace(private val clientConfig: Clie
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.incomingPhoneNumbers.IncomingPhoneNumbersAssignedAddOns.ListIncomingPhoneNumbersAssignedAddOnsResponse> {
-            return dev.octri.showcase.twilio.methods.incomingPhoneNumbers.IncomingPhoneNumbersAssignedAddOns.listIncomingPhoneNumbersAssignedAddOnsWithRawResponse(
-                clientConfig,
-                accountSid,
-                resourceSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.incomingPhoneNumbers.IncomingPhoneNumbersAssignedAddOns.ListIncomingPhoneNumbersAssignedAddOnsResponse
+        > {
+            return dev.octri.showcase.twilio.methods.incomingPhoneNumbers
+                .IncomingPhoneNumbersAssignedAddOns
+                .listIncomingPhoneNumbersAssignedAddOnsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    resourceSid,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
 
-        /**
-         * Assign an Add-on installation to the Number specified.
-         */
+        /** Assign an Add-on installation to the Number specified. */
         suspend fun create(
             accountSid: String,
             resourceSid: String,
             installedAddOnSid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn> {
-            return dev.octri.showcase.twilio.methods.incomingPhoneNumbers.IncomingPhoneNumbersAssignedAddOns.createIncomingPhoneNumbersAssignedAddOnsWithRawResponse(
-                clientConfig,
-                accountSid,
-                resourceSid,
-                installedAddOnSid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.incomingPhoneNumbers
+                .IncomingPhoneNumbersAssignedAddOns
+                .createIncomingPhoneNumbersAssignedAddOnsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    resourceSid,
+                    installedAddOnSid,
+                    options,
+                )
         }
-
     }
 }

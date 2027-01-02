@@ -29,18 +29,18 @@ object SipIpAccessControlLists {
         val start: Long? = null,
         val uri: String? = null,
         @JsonProperty("ip_access_control_lists")
-        val ipAccessControlLists: List<ApiV2010AccountSipSipIpAccessControlList>? = null
+        val ipAccessControlLists: List<ApiV2010AccountSipSipIpAccessControlList>? = null,
     ) : SdkResource()
 
     /**
-     * Lists IP access control lists belonging to an account. Use the page parameters to control which results you
-     * retrieve and how many lists appear in each page.
+     * Lists IP access control lists belonging to an account. Use the page parameters to control
+     * which results you retrieve and how many lists appear in each page.
      *
      * Retrieve a list of IpAccessControlLists that belong to the account used to make the request
      *
      * @param accountSid The unique id of the Account responsible for this resource.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -50,21 +50,22 @@ object SipIpAccessControlLists {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListSipIpAccessControlListsResponse {
         return listSipIpAccessControlListsWithRawResponse(
-            clientConfig,
-            accountSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listSipIpAccessControlLists], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listSipIpAccessControlLists], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listSipIpAccessControlListsWithRawResponse(
         clientConfig: ClientConfig,
@@ -72,13 +73,21 @@ object SipIpAccessControlLists {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListSipIpAccessControlListsResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -92,26 +101,27 @@ object SipIpAccessControlLists {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/SIP" +
                     "/IpAccessControlLists.json",
                 config = clientConfig,
-                query = mapOf(
-                    "PageSize" to SdkClient.queryValue(pageSize),
-                    "Page" to SdkClient.queryValue(page),
-                    "PageToken" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "PageSize" to SdkClient.queryValue(pageSize),
+                        "Page" to SdkClient.queryValue(page),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listSipIpAccessControlLists",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists IP access control lists belonging to an account. Use the page parameters to control which results you
-     * retrieve and how many lists appear in each page.
+     * Lists IP access control lists belonging to an account. Use the page parameters to control
+     * which results you retrieve and how many lists appear in each page.
      *
      * Retrieve a list of IpAccessControlLists that belong to the account used to make the request
      *
      * @param accountSid The unique id of the Account responsible for this resource.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -121,9 +131,18 @@ object SipIpAccessControlLists {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountSipSipIpAccessControlList> =
-        sdkItems(listSipIpAccessControlListsPages(clientConfig, accountSid, pageSize, page, pageToken, options))
+        sdkItems(
+            listSipIpAccessControlListsPages(
+                clientConfig,
+                accountSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+        )
 
     /** The pages of [listSipIpAccessControlListsPaginated], each with the answer it came in. */
     fun listSipIpAccessControlListsPages(
@@ -132,63 +151,80 @@ object SipIpAccessControlLists {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListSipIpAccessControlListsResponse, ApiV2010AccountSipSipIpAccessControlList>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<ListSipIpAccessControlListsResponse, ApiV2010AccountSipSipIpAccessControlList>
+    > =
         sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listSipIpAccessControlListsWithRawResponse(
-                clientConfig,
-                accountSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<ListSipIpAccessControlListsResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listSipIpAccessControlLists",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.ipAccessControlLists.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
+            val response =
+                if (position == null)
+                    listSipIpAccessControlListsWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<ListSipIpAccessControlListsResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listSipIpAccessControlLists",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.ipAccessControlLists.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates an IP access control list for an account. Provide a `FriendlyName` to identify the list; the response
-     * includes its generated SID and resource URI.
+     * Creates an IP access control list for an account. Provide a `FriendlyName` to identify the
+     * list; the response includes its generated SID and resource URI.
      *
      * Create a new IpAccessControlList resource
      *
      * @param accountSid The unique id of the Account responsible for this resource.
-     * @param friendlyName A human readable descriptive text that describes the
-     *   IpAccessControlList, up to 255 characters long.
+     * @param friendlyName A human readable descriptive text that describes the IpAccessControlList,
+     *   up to 255 characters long.
      */
     suspend fun createSipIpAccessControlLists(
         clientConfig: ClientConfig,
         accountSid: String,
         friendlyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountSipSipIpAccessControlList {
-        return createSipIpAccessControlListsWithRawResponse(clientConfig, accountSid, friendlyName, options).data
+        return createSipIpAccessControlListsWithRawResponse(
+                clientConfig,
+                accountSid,
+                friendlyName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createSipIpAccessControlLists], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createSipIpAccessControlLists], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createSipIpAccessControlListsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         friendlyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountSipSipIpAccessControlList> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         return SdkClient.request<ApiV2010AccountSipSipIpAccessControlList>(
@@ -201,41 +237,46 @@ object SipIpAccessControlLists {
                 body = SdkClient.bodyMap("FriendlyName" to friendlyName),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "createSipIpAccessControlLists",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves a specific IP access control list for an account. Use `AccountSid` and `Sid` to identify the account
-     * and list; both values must use their resource-specific 34-character identifier format.
+     * Retrieves a specific IP access control list for an account. Use `AccountSid` and `Sid` to
+     * identify the account and list; both values must use their resource-specific 34-character
+     * identifier format.
      *
      * Fetch a specific instance of an IpAccessControlList
      *
      * @param accountSid The unique id of the Account responsible for this resource.
-     * @param sid A 34 character string that uniquely identifies the resource to
-     *   fetch.
+     * @param sid A 34 character string that uniquely identifies the resource to fetch.
      */
     suspend fun fetchSipIpAccessControlLists(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountSipSipIpAccessControlList {
-        return fetchSipIpAccessControlListsWithRawResponse(clientConfig, accountSid, sid, options).data
+        return fetchSipIpAccessControlListsWithRawResponse(clientConfig, accountSid, sid, options)
+            .data
     }
 
     /**
-     * [fetchSipIpAccessControlLists], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [fetchSipIpAccessControlLists], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun fetchSipIpAccessControlListsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountSipSipIpAccessControlList> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -249,46 +290,55 @@ object SipIpAccessControlLists {
                     "/IpAccessControlLists/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
                 operationId = "fetchSipIpAccessControlLists",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates the name of an IP access control list associated with an account. Submit `FriendlyName` to set the
-     * human-readable name, which can be up to 255 characters. Use the account and list identifiers to select the
-     * resource to update.
+     * Updates the name of an IP access control list associated with an account. Submit
+     * `FriendlyName` to set the human-readable name, which can be up to 255 characters. Use the
+     * account and list identifiers to select the resource to update.
      *
      * Rename an IpAccessControlList
      *
      * @param accountSid The unique id of the Account responsible for this resource.
-     * @param sid A 34 character string that uniquely identifies the resource to
-     *   udpate.
-     * @param friendlyName A human readable descriptive text, up to 255 characters
-     *   long.
+     * @param sid A 34 character string that uniquely identifies the resource to udpate.
+     * @param friendlyName A human readable descriptive text, up to 255 characters long.
      */
     suspend fun updateSipIpAccessControlLists(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
         friendlyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountSipSipIpAccessControlList {
-        return updateSipIpAccessControlListsWithRawResponse(clientConfig, accountSid, sid, friendlyName, options).data
+        return updateSipIpAccessControlListsWithRawResponse(
+                clientConfig,
+                accountSid,
+                sid,
+                friendlyName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateSipIpAccessControlLists], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateSipIpAccessControlLists], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateSipIpAccessControlListsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
         friendlyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountSipSipIpAccessControlList> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -304,7 +354,7 @@ object SipIpAccessControlLists {
                 body = SdkClient.bodyMap("FriendlyName" to friendlyName),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "updateSipIpAccessControlLists",
-                options = options
+                options = options,
             )
         )
     }
@@ -313,29 +363,33 @@ object SipIpAccessControlLists {
      * Delete an IpAccessControlList from the requested account
      *
      * @param accountSid The unique id of the Account responsible for this resource.
-     * @param sid A 34 character string that uniquely identifies the resource to
-     *   delete.
+     * @param sid A 34 character string that uniquely identifies the resource to delete.
      */
     suspend fun deleteSipIpAccessControlLists(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return deleteSipIpAccessControlListsWithRawResponse(clientConfig, accountSid, sid, options).data
+        return deleteSipIpAccessControlListsWithRawResponse(clientConfig, accountSid, sid, options)
+            .data
     }
 
     /**
-     * [deleteSipIpAccessControlLists], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deleteSipIpAccessControlLists], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteSipIpAccessControlListsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -350,9 +404,8 @@ object SipIpAccessControlLists {
                 config = clientConfig,
                 operationId = "deleteSipIpAccessControlLists",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
-
 }

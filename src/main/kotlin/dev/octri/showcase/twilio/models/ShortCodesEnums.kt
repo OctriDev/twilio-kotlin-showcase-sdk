@@ -6,14 +6,13 @@ package dev.octri.showcase.twilio.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The HTTP method that we should use to call the `sms_fallback_url`. Can be: `GET` or `POST`.
- */
-class UpdateShortCodesSmsFallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateShortCodesSmsFallbackMethodEnum && value == other.value
+/** The HTTP method that we should use to call the `sms_fallback_url`. Can be: `GET` or `POST`. */
+class UpdateShortCodesSmsFallbackMethodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateShortCodesSmsFallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -22,18 +21,18 @@ class UpdateShortCodesSmsFallbackMethodEnum private constructor(
         @JvmField val POST = UpdateShortCodesSmsFallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateShortCodesSmsFallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateShortCodesSmsFallbackMethodEnum(value)
     }
 }
 
-/**
- * The HTTP method we should use when calling the `sms_url`. Can be: `GET` or `POST`.
- */
-class UpdateShortCodesSmsMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateShortCodesSmsMethodEnum && value == other.value
+/** The HTTP method we should use when calling the `sms_url`. Can be: `GET` or `POST`. */
+class UpdateShortCodesSmsMethodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateShortCodesSmsMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -42,6 +41,7 @@ class UpdateShortCodesSmsMethodEnum private constructor(
         @JvmField val POST = UpdateShortCodesSmsMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateShortCodesSmsMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateShortCodesSmsMethodEnum(value)
     }
 }

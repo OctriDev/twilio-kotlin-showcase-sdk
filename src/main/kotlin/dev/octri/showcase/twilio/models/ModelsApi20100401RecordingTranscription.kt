@@ -9,69 +9,44 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.twilio.SdkResource
 
 data class ApiV2010AccountRecordingRecordingTranscription(
-    /**
-     * The SID of the Account that created the Transcription resource.
-     */
+    /** The SID of the Account that created the Transcription resource. */
     @JsonProperty("account_sid") val accountSid: String? = null,
-    /**
-     * The API version used to create the transcription.
-     */
+    /** The API version used to create the transcription. */
     @JsonProperty("api_version") val apiVersion: String? = null,
-    /**
-     * The date and time in GMT that the resource was created specified in RFC 2822 format.
-     */
+    /** The date and time in GMT that the resource was created specified in RFC 2822 format. */
     @JsonProperty("date_created") val dateCreated: String? = null,
-    /**
-     * The date and time in GMT that the resource was last updated specified in RFC 2822 format.
-     */
+    /** The date and time in GMT that the resource was last updated specified in RFC 2822 format. */
     @JsonProperty("date_updated") val dateUpdated: String? = null,
-    /**
-     * The duration of the transcribed audio in seconds.
-     */
+    /** The duration of the transcribed audio in seconds. */
     val duration: String? = null,
     /**
-     * The charge for the transcript in the currency associated with the account. This value is populated after the
-     * transcript is complete so it may not be available immediately.
+     * The charge for the transcript in the currency associated with the account. This value is
+     * populated after the transcript is complete so it may not be available immediately.
      */
     val price: Double? = null,
-    /**
-     * The currency in which `price` is measured, in ISO 4127 format (e.g. `usd`, `eur`, `jpy`).
-     */
+    /** The currency in which `price` is measured, in ISO 4127 format (e.g. `usd`, `eur`, `jpy`). */
     @JsonProperty("price_unit") val priceUnit: String? = null,
-    /**
-     * The SID of the Recording from which the transcription was created.
-     */
+    /** The SID of the Recording from which the transcription was created. */
     @JsonProperty("recording_sid") val recordingSid: String? = null,
-    /**
-     * The unique string that that we created to identify the Transcription resource.
-     */
+    /** The unique string that that we created to identify the Transcription resource. */
     val sid: String? = null,
-    /**
-     * The status of the transcription. Can be: `in-progress`, `completed`, `failed`.
-     */
+    /** The status of the transcription. Can be: `in-progress`, `completed`, `failed`. */
     val status: RecordingTranscriptionEnumStatus? = null,
-    /**
-     * The text content of the transcription.
-     */
+    /** The text content of the transcription. */
     @JsonProperty("transcription_text") val transcriptionText: String? = null,
-    /**
-     * The transcription type.
-     */
+    /** The transcription type. */
     val type: String? = null,
-    /**
-     * The URI of the resource, relative to `api.twilio.com`.
-     */
-    val uri: String? = null
+    /** The URI of the resource, relative to `api.twilio.com`. */
+    val uri: String? = null,
 ) : SdkResource()
 
-/**
- * The status of the transcription. Can be: `in-progress`, `completed`, `failed`.
- */
-class RecordingTranscriptionEnumStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RecordingTranscriptionEnumStatus && value == other.value
+/** The status of the transcription. Can be: `in-progress`, `completed`, `failed`. */
+class RecordingTranscriptionEnumStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RecordingTranscriptionEnumStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -81,6 +56,7 @@ class RecordingTranscriptionEnumStatus private constructor(
         @JvmField val FAILED = RecordingTranscriptionEnumStatus("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RecordingTranscriptionEnumStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = RecordingTranscriptionEnumStatus(value)
     }
 }

@@ -12,28 +12,28 @@ import kotlinx.coroutines.flow.Flow
 
 class UsageTriggersNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves a specific usage trigger for the account identified by `AccountSid`. Use the `Sid` value to select the
-     * trigger whose configuration and current state you need to inspect.
+     * Retrieves a specific usage trigger for the account identified by `AccountSid`. Use the `Sid`
+     * value to select the trigger whose configuration and current state you need to inspect.
      *
      * Fetch and instance of a usage-trigger
      */
     suspend fun fetch(
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountUsageUsageTrigger {
         return dev.octri.showcase.twilio.methods.UsageTriggers.fetchUsageTriggers(
             clientConfig,
             accountSid,
             sid,
-            options
+            options,
         )
     }
 
     /**
-     * Updates an existing usage trigger for an account. Supply the trigger fields you want to change, such as
-     * `CallbackUrl`, `CallbackMethod`, or `FriendlyName`; the request body is optional. The callback URL is used when
-     * the trigger fires.
+     * Updates an existing usage trigger for an account. Supply the trigger fields you want to
+     * change, such as `CallbackUrl`, `CallbackMethod`, or `FriendlyName`; the request body is
+     * optional. The callback URL is used when the trigger fires.
      *
      * Update an instance of a usage trigger
      */
@@ -43,7 +43,7 @@ class UsageTriggersNamespace(private val clientConfig: ClientConfig) {
         callbackMethod: UpdateUsageTriggersCallbackMethodEnum? = null,
         callbackUrl: String? = null,
         friendlyName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountUsageUsageTrigger {
         return dev.octri.showcase.twilio.methods.UsageTriggers.updateUsageTriggers(
             clientConfig,
@@ -52,27 +52,28 @@ class UsageTriggersNamespace(private val clientConfig: ClientConfig) {
             callbackMethod,
             callbackUrl,
             friendlyName,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a specific usage trigger from an account. Use the account and trigger SIDs to identify the resource to
-     * remove. The deletion response has no content.
+     * Deletes a specific usage trigger from an account. Use the account and trigger SIDs to
+     * identify the resource to remove. The deletion response has no content.
      */
     suspend fun delete(accountSid: String, sid: String, options: RequestOptions? = null): Unit {
         return dev.octri.showcase.twilio.methods.UsageTriggers.deleteUsageTriggers(
             clientConfig,
             accountSid,
             sid,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a usage trigger for an account to monitor a usage category and value. Supply `CallbackUrl`,
-     * `TriggerValue`, and `UsageCategory`; choose `TriggerBy` and `Recurring` to configure what the trigger monitors
-     * and how often it can fire. The callback method defaults to `POST` when omitted.
+     * Creates a usage trigger for an account to monitor a usage category and value. Supply
+     * `CallbackUrl`, `TriggerValue`, and `UsageCategory`; choose `TriggerBy` and `Recurring` to
+     * configure what the trigger monitors and how often it can fire. The callback method defaults
+     * to `POST` when omitted.
      *
      * Create a new UsageTrigger
      */
@@ -85,7 +86,7 @@ class UsageTriggersNamespace(private val clientConfig: ClientConfig) {
         friendlyName: String? = null,
         recurring: UsageTriggerEnumRecurring? = null,
         triggerBy: UsageTriggerEnumTriggerField? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountUsageUsageTrigger {
         return dev.octri.showcase.twilio.methods.UsageTriggers.createUsageTriggers(
             clientConfig,
@@ -97,14 +98,14 @@ class UsageTriggersNamespace(private val clientConfig: ClientConfig) {
             friendlyName,
             recurring,
             triggerBy,
-            options
+            options,
         )
     }
 
     /**
-     * Lists usage triggers belonging to an account. Filter the results by recurrence, trigger field, or usage category,
-     * and use the page parameters to navigate the results. The response includes pagination metadata and the matching
-     * usage triggers.
+     * Lists usage triggers belonging to an account. Filter the results by recurrence, trigger
+     * field, or usage category, and use the page parameters to navigate the results. The response
+     * includes pagination metadata and the matching usage triggers.
      *
      * Retrieve a list of usage-triggers belonging to the account used to make the request
      */
@@ -116,7 +117,7 @@ class UsageTriggersNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.UsageTriggers.ListUsageTriggersResponse {
         return dev.octri.showcase.twilio.methods.UsageTriggers.listUsageTriggers(
             clientConfig,
@@ -127,14 +128,14 @@ class UsageTriggersNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists usage triggers belonging to an account. Filter the results by recurrence, trigger field, or usage category,
-     * and use the page parameters to navigate the results. The response includes pagination metadata and the matching
-     * usage triggers.
+     * Lists usage triggers belonging to an account. Filter the results by recurrence, trigger
+     * field, or usage category, and use the page parameters to navigate the results. The response
+     * includes pagination metadata and the matching usage triggers.
      *
      * Retrieve a list of usage-triggers belonging to the account used to make the request
      */
@@ -146,7 +147,7 @@ class UsageTriggersNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountUsageUsageTrigger> {
         return dev.octri.showcase.twilio.methods.UsageTriggers.listUsageTriggersPaginated(
             clientConfig,
@@ -157,14 +158,14 @@ class UsageTriggersNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists usage triggers belonging to an account. Filter the results by recurrence, trigger field, or usage category,
-     * and use the page parameters to navigate the results. The response includes pagination metadata and the matching
-     * usage triggers.
+     * Lists usage triggers belonging to an account. Filter the results by recurrence, trigger
+     * field, or usage category, and use the page parameters to navigate the results. The response
+     * includes pagination metadata and the matching usage triggers.
      *
      * Retrieve a list of usage-triggers belonging to the account used to make the request
      */
@@ -176,8 +177,13 @@ class UsageTriggersNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.UsageTriggers.ListUsageTriggersResponse, ApiV2010AccountUsageUsageTrigger>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.UsageTriggers.ListUsageTriggersResponse,
+            ApiV2010AccountUsageUsageTrigger,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.UsageTriggers.listUsageTriggersPages(
             clientConfig,
             accountSid,
@@ -187,38 +193,46 @@ class UsageTriggersNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [UsageTriggersNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [UsageTriggersNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves a specific usage trigger for the account identified by `AccountSid`. Use the `Sid` value to select
-         * the trigger whose configuration and current state you need to inspect.
+         * Retrieves a specific usage trigger for the account identified by `AccountSid`. Use the
+         * `Sid` value to select the trigger whose configuration and current state you need to
+         * inspect.
          *
          * Fetch and instance of a usage-trigger
          */
         suspend fun fetch(
             accountSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountUsageUsageTrigger> {
-            return dev.octri.showcase.twilio.methods.UsageTriggers.fetchUsageTriggersWithRawResponse(
-                clientConfig,
-                accountSid,
-                sid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.UsageTriggers
+                .fetchUsageTriggersWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    sid,
+                    options,
+                )
         }
 
         /**
-         * Updates an existing usage trigger for an account. Supply the trigger fields you want to change, such as
-         * `CallbackUrl`, `CallbackMethod`, or `FriendlyName`; the request body is optional. The callback URL is used
-         * when the trigger fires.
+         * Updates an existing usage trigger for an account. Supply the trigger fields you want to
+         * change, such as `CallbackUrl`, `CallbackMethod`, or `FriendlyName`; the request body is
+         * optional. The callback URL is used when the trigger fires.
          *
          * Update an instance of a usage trigger
          */
@@ -228,36 +242,43 @@ class UsageTriggersNamespace(private val clientConfig: ClientConfig) {
             callbackMethod: UpdateUsageTriggersCallbackMethodEnum? = null,
             callbackUrl: String? = null,
             friendlyName: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountUsageUsageTrigger> {
-            return dev.octri.showcase.twilio.methods.UsageTriggers.updateUsageTriggersWithRawResponse(
-                clientConfig,
-                accountSid,
-                sid,
-                callbackMethod,
-                callbackUrl,
-                friendlyName,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.UsageTriggers
+                .updateUsageTriggersWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    sid,
+                    callbackMethod,
+                    callbackUrl,
+                    friendlyName,
+                    options,
+                )
         }
 
         /**
-         * Deletes a specific usage trigger from an account. Use the account and trigger SIDs to identify the resource
-         * to remove. The deletion response has no content.
+         * Deletes a specific usage trigger from an account. Use the account and trigger SIDs to
+         * identify the resource to remove. The deletion response has no content.
          */
-        suspend fun delete(accountSid: String, sid: String, options: RequestOptions? = null): SdkResponse<Unit> {
-            return dev.octri.showcase.twilio.methods.UsageTriggers.deleteUsageTriggersWithRawResponse(
-                clientConfig,
-                accountSid,
-                sid,
-                options
-            )
+        suspend fun delete(
+            accountSid: String,
+            sid: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
+            return dev.octri.showcase.twilio.methods.UsageTriggers
+                .deleteUsageTriggersWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    sid,
+                    options,
+                )
         }
 
         /**
-         * Creates a usage trigger for an account to monitor a usage category and value. Supply `CallbackUrl`,
-         * `TriggerValue`, and `UsageCategory`; choose `TriggerBy` and `Recurring` to configure what the trigger
-         * monitors and how often it can fire. The callback method defaults to `POST` when omitted.
+         * Creates a usage trigger for an account to monitor a usage category and value. Supply
+         * `CallbackUrl`, `TriggerValue`, and `UsageCategory`; choose `TriggerBy` and `Recurring` to
+         * configure what the trigger monitors and how often it can fire. The callback method
+         * defaults to `POST` when omitted.
          *
          * Create a new UsageTrigger
          */
@@ -270,26 +291,27 @@ class UsageTriggersNamespace(private val clientConfig: ClientConfig) {
             friendlyName: String? = null,
             recurring: UsageTriggerEnumRecurring? = null,
             triggerBy: UsageTriggerEnumTriggerField? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountUsageUsageTrigger> {
-            return dev.octri.showcase.twilio.methods.UsageTriggers.createUsageTriggersWithRawResponse(
-                clientConfig,
-                accountSid,
-                callbackUrl,
-                triggerValue,
-                usageCategory,
-                callbackMethod,
-                friendlyName,
-                recurring,
-                triggerBy,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.UsageTriggers
+                .createUsageTriggersWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    callbackUrl,
+                    triggerValue,
+                    usageCategory,
+                    callbackMethod,
+                    friendlyName,
+                    recurring,
+                    triggerBy,
+                    options,
+                )
         }
 
         /**
-         * Lists usage triggers belonging to an account. Filter the results by recurrence, trigger field, or usage
-         * category, and use the page parameters to navigate the results. The response includes pagination metadata and
-         * the matching usage triggers.
+         * Lists usage triggers belonging to an account. Filter the results by recurrence, trigger
+         * field, or usage category, and use the page parameters to navigate the results. The
+         * response includes pagination metadata and the matching usage triggers.
          *
          * Retrieve a list of usage-triggers belonging to the account used to make the request
          */
@@ -301,7 +323,7 @@ class UsageTriggersNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.twilio.methods.UsageTriggers.ListUsageTriggersResponse> {
             return dev.octri.showcase.twilio.methods.UsageTriggers.listUsageTriggersWithRawResponse(
                 clientConfig,
@@ -312,9 +334,8 @@ class UsageTriggersNamespace(private val clientConfig: ClientConfig) {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         }
-
     }
 }

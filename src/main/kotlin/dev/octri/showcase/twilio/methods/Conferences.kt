@@ -32,37 +32,43 @@ object Conferences {
         @JsonProperty("previous_page_uri") val previousPageUri: String? = null,
         val start: Long? = null,
         val uri: String? = null,
-        val conferences: List<ApiV2010AccountConference>? = null
+        val conferences: List<ApiV2010AccountConference>? = null,
     ) : SdkResource()
 
     /**
-     * Retrieves a specific conference for an account. Use the conference SID to identify it and inspect its status,
-     * region, and reason for ending.
+     * Retrieves a specific conference for an account. Use the conference SID to identify it and
+     * inspect its status, region, and reason for ending.
      *
      * Fetch an instance of a conference
      *
-     * @param accountSid The SID of the Account that created the Conference
-     *   resource(s) to fetch.
-     * @param sid The Twilio-provided string that uniquely identifies the Conference
-     *   resource to fetch
+     * @param accountSid The SID of the Account that created the Conference resource(s) to fetch.
+     * @param sid The Twilio-provided string that uniquely identifies the Conference resource to
+     *   fetch
      */
     suspend fun fetchConferences(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountConference {
         return fetchConferencesWithRawResponse(clientConfig, accountSid, sid, options).data
     }
 
-    /** [fetchConferences], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [fetchConferences], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun fetchConferencesWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountConference> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -76,24 +82,24 @@ object Conferences {
                     "/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
                 operationId = "fetchConferences",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates a conference's status or announcement configuration. Set `Status` to `completed` to end the conference,
-     * or provide an announcement URL and its HTTP method. The response contains the updated conference resource.
+     * Updates a conference's status or announcement configuration. Set `Status` to `completed` to
+     * end the conference, or provide an announcement URL and its HTTP method. The response contains
+     * the updated conference resource.
      *
-     * @param accountSid The SID of the Account that created the Conference
-     *   resource(s) to update.
-     * @param sid The Twilio-provided string that uniquely identifies the Conference
-     *   resource to update
-     * @param announceUrl The URL we should call to announce something into the
-     *   conference. The URL may return an MP3 file, a WAV file, or a TwiML document
-     *   that contains `<Play>`, `<Say>`, `<Pause>`, or `<Redirect>` verbs.
-     * @param announceMethod The HTTP method used to call `announce_url`. Can be:
-     *   `GET` or `POST` and the default is `POST`
+     * @param accountSid The SID of the Account that created the Conference resource(s) to update.
+     * @param sid The Twilio-provided string that uniquely identifies the Conference resource to
+     *   update
+     * @param announceUrl The URL we should call to announce something into the conference. The URL
+     *   may return an MP3 file, a WAV file, or a TwiML document that contains `<Play>`, `<Say>`,
+     *   `<Pause>`, or `<Redirect>` verbs.
+     * @param announceMethod The HTTP method used to call `announce_url`. Can be: `GET` or `POST`
+     *   and the default is `POST`
      */
     suspend fun updateConferences(
         clientConfig: ClientConfig,
@@ -102,20 +108,24 @@ object Conferences {
         status: ConferenceEnumUpdateStatus? = null,
         announceUrl: String? = null,
         announceMethod: UpdateConferencesAnnounceMethodEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountConference {
         return updateConferencesWithRawResponse(
-            clientConfig,
-            accountSid,
-            sid,
-            status,
-            announceUrl,
-            announceMethod,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                sid,
+                status,
+                announceUrl,
+                announceMethod,
+                options,
+            )
+            .data
     }
 
-    /** [updateConferences], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateConferences], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateConferencesWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
@@ -123,9 +133,13 @@ object Conferences {
         status: ConferenceEnumUpdateStatus? = null,
         announceUrl: String? = null,
         announceMethod: UpdateConferencesAnnounceMethodEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountConference> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         if (announceUrl != null) {
@@ -139,72 +153,68 @@ object Conferences {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/Conferences" +
                     "/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "Status" to SdkClient.omitIfNull(status),
-                    "AnnounceUrl" to SdkClient.omitIfNull(announceUrl),
-                    "AnnounceMethod" to SdkClient.omitIfNull(announceMethod)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "Status" to SdkClient.omitIfNull(status),
+                        "AnnounceUrl" to SdkClient.omitIfNull(announceUrl),
+                        "AnnounceMethod" to SdkClient.omitIfNull(announceMethod),
+                    ),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "updateConferences",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists conferences belonging to the specified account. Filter results by creation or update date, friendly name,
-     * or status, and use the page parameters to navigate the results.
+     * Lists conferences belonging to the specified account. Filter results by creation or update
+     * date, friendly name, or status, and use the page parameters to navigate the results.
      *
      * Retrieve a list of conferences belonging to the account used to make the request
      *
-     * @param accountSid The SID of the Account that created the Conference
-     *   resource(s) to read.
-     * @param dateCreated Only include conferences that were created on this date.
-     *   Specify a date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only
-     *   conferences that were created on this date. You can also specify an
-     *   inequality, such as `DateCreated<=YYYY-MM-DD`, to read conferences that were
-     *   created on or before midnight of this date, and `DateCreated>=YYYY-MM-DD` to
-     *   read conferences that were created on or after midnight of this date.
-     * @param dateCreated2 Only include conferences that were created on this date.
-     *   Specify a date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only
-     *   conferences that were created on this date. You can also specify an
-     *   inequality, such as `DateCreated<=YYYY-MM-DD`, to read conferences that were
-     *   created on or before midnight of this date, and `DateCreated>=YYYY-MM-DD` to
-     *   read conferences that were created on or after midnight of this date.
-     * @param dateCreated3 Only include conferences that were created on this date.
-     *   Specify a date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only
-     *   conferences that were created on this date. You can also specify an
-     *   inequality, such as `DateCreated<=YYYY-MM-DD`, to read conferences that were
-     *   created on or before midnight of this date, and `DateCreated>=YYYY-MM-DD` to
-     *   read conferences that were created on or after midnight of this date.
-     * @param dateUpdated Only include conferences that were last updated on this
-     *   date. Specify a date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to
-     *   read only conferences that were last updated on this date. You can also
-     *   specify an inequality, such as `DateUpdated<=YYYY-MM-DD`, to read conferences
-     *   that were last updated on or before midnight of this date, and
-     *   `DateUpdated>=YYYY-MM-DD` to read conferences that were last updated on or
-     *   after midnight of this date.
-     * @param dateUpdated2 Only include conferences that were last updated on this
-     *   date. Specify a date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to
-     *   read only conferences that were last updated on this date. You can also
-     *   specify an inequality, such as `DateUpdated<=YYYY-MM-DD`, to read conferences
-     *   that were last updated on or before midnight of this date, and
-     *   `DateUpdated>=YYYY-MM-DD` to read conferences that were last updated on or
-     *   after midnight of this date.
-     * @param dateUpdated3 Only include conferences that were last updated on this
-     *   date. Specify a date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to
-     *   read only conferences that were last updated on this date. You can also
-     *   specify an inequality, such as `DateUpdated<=YYYY-MM-DD`, to read conferences
-     *   that were last updated on or before midnight of this date, and
-     *   `DateUpdated>=YYYY-MM-DD` to read conferences that were last updated on or
-     *   after midnight of this date.
-     * @param friendlyName The string that identifies the Conference resources to
-     *   read.
-     * @param status The status of the resources to read. Can be: `init`,
-     *   `in-progress`, or `completed`. Starting from September 30th, 2026, the default
-     *   is `in-progress`. To read completed conferences, set `Status` to `completed`.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the Conference resource(s) to read.
+     * @param dateCreated Only include conferences that were created on this date. Specify a date as
+     *   `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only conferences that were created
+     *   on this date. You can also specify an inequality, such as `DateCreated<=YYYY-MM-DD`, to
+     *   read conferences that were created on or before midnight of this date, and
+     *   `DateCreated>=YYYY-MM-DD` to read conferences that were created on or after midnight of
+     *   this date.
+     * @param dateCreated2 Only include conferences that were created on this date. Specify a date
+     *   as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only conferences that were
+     *   created on this date. You can also specify an inequality, such as
+     *   `DateCreated<=YYYY-MM-DD`, to read conferences that were created on or before midnight of
+     *   this date, and `DateCreated>=YYYY-MM-DD` to read conferences that were created on or after
+     *   midnight of this date.
+     * @param dateCreated3 Only include conferences that were created on this date. Specify a date
+     *   as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only conferences that were
+     *   created on this date. You can also specify an inequality, such as
+     *   `DateCreated<=YYYY-MM-DD`, to read conferences that were created on or before midnight of
+     *   this date, and `DateCreated>=YYYY-MM-DD` to read conferences that were created on or after
+     *   midnight of this date.
+     * @param dateUpdated Only include conferences that were last updated on this date. Specify a
+     *   date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only conferences that were
+     *   last updated on this date. You can also specify an inequality, such as
+     *   `DateUpdated<=YYYY-MM-DD`, to read conferences that were last updated on or before midnight
+     *   of this date, and `DateUpdated>=YYYY-MM-DD` to read conferences that were last updated on
+     *   or after midnight of this date.
+     * @param dateUpdated2 Only include conferences that were last updated on this date. Specify a
+     *   date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only conferences that were
+     *   last updated on this date. You can also specify an inequality, such as
+     *   `DateUpdated<=YYYY-MM-DD`, to read conferences that were last updated on or before midnight
+     *   of this date, and `DateUpdated>=YYYY-MM-DD` to read conferences that were last updated on
+     *   or after midnight of this date.
+     * @param dateUpdated3 Only include conferences that were last updated on this date. Specify a
+     *   date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only conferences that were
+     *   last updated on this date. You can also specify an inequality, such as
+     *   `DateUpdated<=YYYY-MM-DD`, to read conferences that were last updated on or before midnight
+     *   of this date, and `DateUpdated>=YYYY-MM-DD` to read conferences that were last updated on
+     *   or after midnight of this date.
+     * @param friendlyName The string that identifies the Conference resources to read.
+     * @param status The status of the resources to read. Can be: `init`, `in-progress`, or
+     *   `completed`. Starting from September 30th, 2026, the default is `in-progress`. To read
+     *   completed conferences, set `Status` to `completed`.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -222,27 +232,31 @@ object Conferences {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListConferencesResponse {
         return listConferencesWithRawResponse(
-            clientConfig,
-            accountSid,
-            dateCreated,
-            dateCreated2,
-            dateCreated3,
-            dateUpdated,
-            dateUpdated2,
-            dateUpdated3,
-            friendlyName,
-            status,
-            pageSize,
-            page,
-            pageToken,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                dateCreated,
+                dateCreated2,
+                dateCreated3,
+                dateUpdated,
+                dateUpdated2,
+                dateUpdated3,
+                friendlyName,
+                status,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
-    /** [listConferences], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listConferences], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listConferencesWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
@@ -257,9 +271,13 @@ object Conferences {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListConferencesResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         if (dateCreated != null) {
@@ -287,7 +305,11 @@ object Conferences {
         }
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -301,78 +323,75 @@ object Conferences {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}" +
                     "/Conferences.json",
                 config = clientConfig,
-                query = mapOf("DateCreated" to
-                        SdkClient.queryValue(dateCreated, format = "date"), "DateCreated<" to
-                        SdkClient.queryValue(dateCreated2, format = "date"), "DateCreated>" to
-                        SdkClient.queryValue(dateCreated3, format = "date"), "DateUpdated" to
-                        SdkClient.queryValue(dateUpdated, format = "date"), "DateUpdated<" to
-                        SdkClient.queryValue(dateUpdated2, format = "date"), "DateUpdated>" to
-                        SdkClient.queryValue(dateUpdated3, format = "date"),
+                query =
+                    mapOf(
+                        "DateCreated" to SdkClient.queryValue(dateCreated, format = "date"),
+                        "DateCreated<" to SdkClient.queryValue(dateCreated2, format = "date"),
+                        "DateCreated>" to SdkClient.queryValue(dateCreated3, format = "date"),
+                        "DateUpdated" to SdkClient.queryValue(dateUpdated, format = "date"),
+                        "DateUpdated<" to SdkClient.queryValue(dateUpdated2, format = "date"),
+                        "DateUpdated>" to SdkClient.queryValue(dateUpdated3, format = "date"),
                         "FriendlyName" to SdkClient.queryValue(friendlyName),
                         "Status" to SdkClient.queryValue(status),
                         "PageSize" to SdkClient.queryValue(pageSize),
                         "Page" to SdkClient.queryValue(page),
-                        "PageToken" to SdkClient.queryValue(pageToken)),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listConferences",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists conferences belonging to the specified account. Filter results by creation or update date, friendly name,
-     * or status, and use the page parameters to navigate the results.
+     * Lists conferences belonging to the specified account. Filter results by creation or update
+     * date, friendly name, or status, and use the page parameters to navigate the results.
      *
      * Retrieve a list of conferences belonging to the account used to make the request
      *
-     * @param accountSid The SID of the Account that created the Conference
-     *   resource(s) to read.
-     * @param dateCreated Only include conferences that were created on this date.
-     *   Specify a date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only
-     *   conferences that were created on this date. You can also specify an
-     *   inequality, such as `DateCreated<=YYYY-MM-DD`, to read conferences that were
-     *   created on or before midnight of this date, and `DateCreated>=YYYY-MM-DD` to
-     *   read conferences that were created on or after midnight of this date.
-     * @param dateCreated2 Only include conferences that were created on this date.
-     *   Specify a date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only
-     *   conferences that were created on this date. You can also specify an
-     *   inequality, such as `DateCreated<=YYYY-MM-DD`, to read conferences that were
-     *   created on or before midnight of this date, and `DateCreated>=YYYY-MM-DD` to
-     *   read conferences that were created on or after midnight of this date.
-     * @param dateCreated3 Only include conferences that were created on this date.
-     *   Specify a date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only
-     *   conferences that were created on this date. You can also specify an
-     *   inequality, such as `DateCreated<=YYYY-MM-DD`, to read conferences that were
-     *   created on or before midnight of this date, and `DateCreated>=YYYY-MM-DD` to
-     *   read conferences that were created on or after midnight of this date.
-     * @param dateUpdated Only include conferences that were last updated on this
-     *   date. Specify a date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to
-     *   read only conferences that were last updated on this date. You can also
-     *   specify an inequality, such as `DateUpdated<=YYYY-MM-DD`, to read conferences
-     *   that were last updated on or before midnight of this date, and
-     *   `DateUpdated>=YYYY-MM-DD` to read conferences that were last updated on or
-     *   after midnight of this date.
-     * @param dateUpdated2 Only include conferences that were last updated on this
-     *   date. Specify a date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to
-     *   read only conferences that were last updated on this date. You can also
-     *   specify an inequality, such as `DateUpdated<=YYYY-MM-DD`, to read conferences
-     *   that were last updated on or before midnight of this date, and
-     *   `DateUpdated>=YYYY-MM-DD` to read conferences that were last updated on or
-     *   after midnight of this date.
-     * @param dateUpdated3 Only include conferences that were last updated on this
-     *   date. Specify a date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to
-     *   read only conferences that were last updated on this date. You can also
-     *   specify an inequality, such as `DateUpdated<=YYYY-MM-DD`, to read conferences
-     *   that were last updated on or before midnight of this date, and
-     *   `DateUpdated>=YYYY-MM-DD` to read conferences that were last updated on or
-     *   after midnight of this date.
-     * @param friendlyName The string that identifies the Conference resources to
-     *   read.
-     * @param status The status of the resources to read. Can be: `init`,
-     *   `in-progress`, or `completed`. Starting from September 30th, 2026, the default
-     *   is `in-progress`. To read completed conferences, set `Status` to `completed`.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the Conference resource(s) to read.
+     * @param dateCreated Only include conferences that were created on this date. Specify a date as
+     *   `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only conferences that were created
+     *   on this date. You can also specify an inequality, such as `DateCreated<=YYYY-MM-DD`, to
+     *   read conferences that were created on or before midnight of this date, and
+     *   `DateCreated>=YYYY-MM-DD` to read conferences that were created on or after midnight of
+     *   this date.
+     * @param dateCreated2 Only include conferences that were created on this date. Specify a date
+     *   as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only conferences that were
+     *   created on this date. You can also specify an inequality, such as
+     *   `DateCreated<=YYYY-MM-DD`, to read conferences that were created on or before midnight of
+     *   this date, and `DateCreated>=YYYY-MM-DD` to read conferences that were created on or after
+     *   midnight of this date.
+     * @param dateCreated3 Only include conferences that were created on this date. Specify a date
+     *   as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only conferences that were
+     *   created on this date. You can also specify an inequality, such as
+     *   `DateCreated<=YYYY-MM-DD`, to read conferences that were created on or before midnight of
+     *   this date, and `DateCreated>=YYYY-MM-DD` to read conferences that were created on or after
+     *   midnight of this date.
+     * @param dateUpdated Only include conferences that were last updated on this date. Specify a
+     *   date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only conferences that were
+     *   last updated on this date. You can also specify an inequality, such as
+     *   `DateUpdated<=YYYY-MM-DD`, to read conferences that were last updated on or before midnight
+     *   of this date, and `DateUpdated>=YYYY-MM-DD` to read conferences that were last updated on
+     *   or after midnight of this date.
+     * @param dateUpdated2 Only include conferences that were last updated on this date. Specify a
+     *   date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only conferences that were
+     *   last updated on this date. You can also specify an inequality, such as
+     *   `DateUpdated<=YYYY-MM-DD`, to read conferences that were last updated on or before midnight
+     *   of this date, and `DateUpdated>=YYYY-MM-DD` to read conferences that were last updated on
+     *   or after midnight of this date.
+     * @param dateUpdated3 Only include conferences that were last updated on this date. Specify a
+     *   date as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only conferences that were
+     *   last updated on this date. You can also specify an inequality, such as
+     *   `DateUpdated<=YYYY-MM-DD`, to read conferences that were last updated on or before midnight
+     *   of this date, and `DateUpdated>=YYYY-MM-DD` to read conferences that were last updated on
+     *   or after midnight of this date.
+     * @param friendlyName The string that identifies the Conference resources to read.
+     * @param status The status of the resources to read. Can be: `init`, `in-progress`, or
+     *   `completed`. Starting from September 30th, 2026, the default is `in-progress`. To read
+     *   completed conferences, set `Status` to `completed`.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -390,7 +409,7 @@ object Conferences {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountConference> =
         sdkItems(
             listConferencesPages(
@@ -407,7 +426,7 @@ object Conferences {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         )
 
@@ -426,38 +445,43 @@ object Conferences {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListConferencesResponse, ApiV2010AccountConference>> = sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listConferencesWithRawResponse(
-                clientConfig,
-                accountSid,
-                dateCreated,
-                dateCreated2,
-                dateCreated3,
-                dateUpdated,
-                dateUpdated2,
-                dateUpdated3,
-                friendlyName,
-                status,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<ListConferencesResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listConferences",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.conferences.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListConferencesResponse, ApiV2010AccountConference>> =
+        sdkPages(null as String?) { position ->
+            val response =
+                if (position == null)
+                    listConferencesWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        dateCreated,
+                        dateCreated2,
+                        dateCreated3,
+                        dateUpdated,
+                        dateUpdated2,
+                        dateUpdated3,
+                        friendlyName,
+                        status,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<ListConferencesResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listConferences",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.conferences.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 }

@@ -7,49 +7,29 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.twilio.SdkResource
 
 data class ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn(
-    /**
-     * The unique string that that we created to identify the resource.
-     */
+    /** The unique string that that we created to identify the resource. */
     val sid: String? = null,
-    /**
-     * The SID of the Account that created the resource.
-     */
+    /** The SID of the Account that created the resource. */
     @JsonProperty("account_sid") val accountSid: String? = null,
-    /**
-     * The SID of the Phone Number to which the Add-on is assigned.
-     */
+    /** The SID of the Phone Number to which the Add-on is assigned. */
     @JsonProperty("resource_sid") val resourceSid: String? = null,
-    /**
-     * The string that you assigned to describe the resource.
-     */
+    /** The string that you assigned to describe the resource. */
     @JsonProperty("friendly_name") val friendlyName: String? = null,
-    /**
-     * A short description of the functionality that the Add-on provides.
-     */
+    /** A short description of the functionality that the Add-on provides. */
     val description: String? = null,
-    /**
-     * A JSON string that represents the current configuration of this Add-on installation.
-     */
+    /** A JSON string that represents the current configuration of this Add-on installation. */
     val configuration: Any? = null,
     /**
-     * An application-defined string that uniquely identifies the resource. It can be used in place of the resource's
-     * `sid` in the URL to address the resource.
+     * An application-defined string that uniquely identifies the resource. It can be used in place
+     * of the resource's `sid` in the URL to address the resource.
      */
     @JsonProperty("unique_name") val uniqueName: String? = null,
-    /**
-     * The date and time in GMT that the resource was created specified in RFC 2822 format.
-     */
+    /** The date and time in GMT that the resource was created specified in RFC 2822 format. */
     @JsonProperty("date_created") val dateCreated: String? = null,
-    /**
-     * The date and time in GMT that the resource was last updated specified in RFC 2822 format.
-     */
+    /** The date and time in GMT that the resource was last updated specified in RFC 2822 format. */
     @JsonProperty("date_updated") val dateUpdated: String? = null,
-    /**
-     * The URI of the resource, relative to `api.twilio.com`.
-     */
+    /** The URI of the resource, relative to `api.twilio.com`. */
     val uri: String? = null,
-    /**
-     * A list of related resources identified by their relative URIs.
-     */
-    @JsonProperty("subresource_uris") val subresourceUris: Map<String, Any>? = null
+    /** A list of related resources identified by their relative URIs. */
+    @JsonProperty("subresource_uris") val subresourceUris: Map<String, Any>? = null,
 ) : SdkResource()

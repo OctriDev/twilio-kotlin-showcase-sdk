@@ -30,38 +30,44 @@ object Notifications {
         @JsonProperty("previous_page_uri") val previousPageUri: String? = null,
         val start: Long? = null,
         val uri: String? = null,
-        val notifications: List<ApiV2010AccountNotification>? = null
+        val notifications: List<ApiV2010AccountNotification>? = null,
     ) : SdkResource()
 
     /**
-     * Retrieves a notification belonging to an account. Supply the account SID and notification SID to identify the
-     * resource. The response includes notification details such as the message, error information, and originating
-     * request data.
+     * Retrieves a notification belonging to an account. Supply the account SID and notification SID
+     * to identify the resource. The response includes notification details such as the message,
+     * error information, and originating request data.
      *
      * Fetch a notification belonging to the account used to make the request
      *
-     * @param accountSid The SID of the Account that created the Notification
-     *   resource to fetch.
-     * @param sid The Twilio-provided string that uniquely identifies the
-     *   Notification resource to fetch.
+     * @param accountSid The SID of the Account that created the Notification resource to fetch.
+     * @param sid The Twilio-provided string that uniquely identifies the Notification resource to
+     *   fetch.
      */
     suspend fun fetchNotifications(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountNotificationInstance {
         return fetchNotificationsWithRawResponse(clientConfig, accountSid, sid, options).data
     }
 
-    /** [fetchNotifications], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [fetchNotifications], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun fetchNotificationsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountNotificationInstance> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -75,36 +81,35 @@ object Notifications {
                     "/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
                 operationId = "fetchNotifications",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists notifications belonging to an account. Filter results by log level or message date, and use the paging
-     * parameters to navigate the results. The response contains notification records and page metadata.
+     * Lists notifications belonging to an account. Filter results by log level or message date, and
+     * use the paging parameters to navigate the results. The response contains notification records
+     * and page metadata.
      *
      * Retrieve a list of notifications belonging to the account used to make the request
      *
-     * @param accountSid The SID of the Account that created the Notification
-     *   resources to read.
-     * @param log Only read notifications of the specified log level. Can be: `0` to
-     *   read only ERROR notifications or `1` to read only WARNING notifications. By
-     *   default, all notifications are read.
-     * @param messageDate Only show notifications for the specified date, formatted
-     *   as `YYYY-MM-DD`. You can also specify an inequality, such as `<=YYYY-MM-DD`
-     *   for messages logged at or before midnight on a date, or `>=YYYY-MM-DD` for
-     *   messages logged at or after midnight on a date.
-     * @param messageDate2 Only show notifications for the specified date, formatted
-     *   as `YYYY-MM-DD`. You can also specify an inequality, such as `<=YYYY-MM-DD`
-     *   for messages logged at or before midnight on a date, or `>=YYYY-MM-DD` for
-     *   messages logged at or after midnight on a date.
-     * @param messageDate3 Only show notifications for the specified date, formatted
-     *   as `YYYY-MM-DD`. You can also specify an inequality, such as `<=YYYY-MM-DD`
-     *   for messages logged at or before midnight on a date, or `>=YYYY-MM-DD` for
-     *   messages logged at or after midnight on a date.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the Notification resources to read.
+     * @param log Only read notifications of the specified log level. Can be: `0` to read only ERROR
+     *   notifications or `1` to read only WARNING notifications. By default, all notifications are
+     *   read.
+     * @param messageDate Only show notifications for the specified date, formatted as `YYYY-MM-DD`.
+     *   You can also specify an inequality, such as `<=YYYY-MM-DD` for messages logged at or before
+     *   midnight on a date, or `>=YYYY-MM-DD` for messages logged at or after midnight on a date.
+     * @param messageDate2 Only show notifications for the specified date, formatted as
+     *   `YYYY-MM-DD`. You can also specify an inequality, such as `<=YYYY-MM-DD` for messages
+     *   logged at or before midnight on a date, or `>=YYYY-MM-DD` for messages logged at or after
+     *   midnight on a date.
+     * @param messageDate3 Only show notifications for the specified date, formatted as
+     *   `YYYY-MM-DD`. You can also specify an inequality, such as `<=YYYY-MM-DD` for messages
+     *   logged at or before midnight on a date, or `>=YYYY-MM-DD` for messages logged at or after
+     *   midnight on a date.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -118,23 +123,27 @@ object Notifications {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListNotificationsResponse {
         return listNotificationsWithRawResponse(
-            clientConfig,
-            accountSid,
-            log,
-            messageDate,
-            messageDate2,
-            messageDate3,
-            pageSize,
-            page,
-            pageToken,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                log,
+                messageDate,
+                messageDate2,
+                messageDate3,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
-    /** [listNotifications], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listNotifications], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listNotificationsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
@@ -145,9 +154,13 @@ object Notifications {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListNotificationsResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         if (messageDate != null) {
@@ -163,7 +176,11 @@ object Notifications {
         }
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -177,44 +194,46 @@ object Notifications {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}" +
                     "/Notifications.json",
                 config = clientConfig,
-                query = mapOf("Log" to SdkClient.queryValue(log), "MessageDate" to
-                        SdkClient.queryValue(messageDate, format = "date"), "MessageDate<" to
-                        SdkClient.queryValue(messageDate2, format = "date"), "MessageDate>" to
-                        SdkClient.queryValue(messageDate3, format = "date"),
+                query =
+                    mapOf(
+                        "Log" to SdkClient.queryValue(log),
+                        "MessageDate" to SdkClient.queryValue(messageDate, format = "date"),
+                        "MessageDate<" to SdkClient.queryValue(messageDate2, format = "date"),
+                        "MessageDate>" to SdkClient.queryValue(messageDate3, format = "date"),
                         "PageSize" to SdkClient.queryValue(pageSize),
                         "Page" to SdkClient.queryValue(page),
-                        "PageToken" to SdkClient.queryValue(pageToken)),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listNotifications",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists notifications belonging to an account. Filter results by log level or message date, and use the paging
-     * parameters to navigate the results. The response contains notification records and page metadata.
+     * Lists notifications belonging to an account. Filter results by log level or message date, and
+     * use the paging parameters to navigate the results. The response contains notification records
+     * and page metadata.
      *
      * Retrieve a list of notifications belonging to the account used to make the request
      *
-     * @param accountSid The SID of the Account that created the Notification
-     *   resources to read.
-     * @param log Only read notifications of the specified log level. Can be: `0` to
-     *   read only ERROR notifications or `1` to read only WARNING notifications. By
-     *   default, all notifications are read.
-     * @param messageDate Only show notifications for the specified date, formatted
-     *   as `YYYY-MM-DD`. You can also specify an inequality, such as `<=YYYY-MM-DD`
-     *   for messages logged at or before midnight on a date, or `>=YYYY-MM-DD` for
-     *   messages logged at or after midnight on a date.
-     * @param messageDate2 Only show notifications for the specified date, formatted
-     *   as `YYYY-MM-DD`. You can also specify an inequality, such as `<=YYYY-MM-DD`
-     *   for messages logged at or before midnight on a date, or `>=YYYY-MM-DD` for
-     *   messages logged at or after midnight on a date.
-     * @param messageDate3 Only show notifications for the specified date, formatted
-     *   as `YYYY-MM-DD`. You can also specify an inequality, such as `<=YYYY-MM-DD`
-     *   for messages logged at or before midnight on a date, or `>=YYYY-MM-DD` for
-     *   messages logged at or after midnight on a date.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the Notification resources to read.
+     * @param log Only read notifications of the specified log level. Can be: `0` to read only ERROR
+     *   notifications or `1` to read only WARNING notifications. By default, all notifications are
+     *   read.
+     * @param messageDate Only show notifications for the specified date, formatted as `YYYY-MM-DD`.
+     *   You can also specify an inequality, such as `<=YYYY-MM-DD` for messages logged at or before
+     *   midnight on a date, or `>=YYYY-MM-DD` for messages logged at or after midnight on a date.
+     * @param messageDate2 Only show notifications for the specified date, formatted as
+     *   `YYYY-MM-DD`. You can also specify an inequality, such as `<=YYYY-MM-DD` for messages
+     *   logged at or before midnight on a date, or `>=YYYY-MM-DD` for messages logged at or after
+     *   midnight on a date.
+     * @param messageDate3 Only show notifications for the specified date, formatted as
+     *   `YYYY-MM-DD`. You can also specify an inequality, such as `<=YYYY-MM-DD` for messages
+     *   logged at or before midnight on a date, or `>=YYYY-MM-DD` for messages logged at or after
+     *   midnight on a date.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -228,7 +247,7 @@ object Notifications {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountNotification> =
         sdkItems(
             listNotificationsPages(
@@ -241,7 +260,7 @@ object Notifications {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         )
 
@@ -256,34 +275,39 @@ object Notifications {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListNotificationsResponse, ApiV2010AccountNotification>> = sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listNotificationsWithRawResponse(
-                clientConfig,
-                accountSid,
-                log,
-                messageDate,
-                messageDate2,
-                messageDate3,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<ListNotificationsResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listNotifications",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.notifications.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListNotificationsResponse, ApiV2010AccountNotification>> =
+        sdkPages(null as String?) { position ->
+            val response =
+                if (position == null)
+                    listNotificationsWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        log,
+                        messageDate,
+                        messageDate2,
+                        messageDate3,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<ListNotificationsResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listNotifications",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.notifications.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 }

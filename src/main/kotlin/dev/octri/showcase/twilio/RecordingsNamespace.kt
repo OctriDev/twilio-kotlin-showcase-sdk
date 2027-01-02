@@ -10,13 +10,15 @@ import kotlinx.coroutines.flow.Flow
 class RecordingsNamespace(private val clientConfig: ClientConfig) {
     val addOnResults: RecordingsAddOnResultsNamespace
     val transcriptions: RecordingsTranscriptionsNamespace
+
     init {
         addOnResults = RecordingsAddOnResultsNamespace(clientConfig)
         transcriptions = RecordingsTranscriptionsNamespace(clientConfig)
     }
+
     /**
-     * Retrieves a recording by its SID. Set `IncludeSoftDeleted` to include metadata for recordings that have been
-     * deleted; that metadata is retained for 40 days.
+     * Retrieves a recording by its SID. Set `IncludeSoftDeleted` to include metadata for recordings
+     * that have been deleted; that metadata is retained for 40 days.
      *
      * Fetch an instance of a recording
      */
@@ -24,29 +26,36 @@ class RecordingsNamespace(private val clientConfig: ClientConfig) {
         accountSid: String,
         sid: String,
         includeSoftDeleted: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountRecording {
         return dev.octri.showcase.twilio.methods.Recordings.fetchRecordings(
             clientConfig,
             accountSid,
             sid,
             includeSoftDeleted,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a recording from an account. Use `AccountSid` and `Sid` to identify the account and recording to remove.
+     * Deletes a recording from an account. Use `AccountSid` and `Sid` to identify the account and
+     * recording to remove.
      *
      * Delete a recording from your account
      */
     suspend fun delete(accountSid: String, sid: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.twilio.methods.Recordings.deleteRecordings(clientConfig, accountSid, sid, options)
+        return dev.octri.showcase.twilio.methods.Recordings.deleteRecordings(
+            clientConfig,
+            accountSid,
+            sid,
+            options,
+        )
     }
 
     /**
-     * Lists recordings belonging to the account identified by `AccountSid`. Filter results by creation date, call,
-     * conference, or soft-deletion status, and use `PageSize` and `PageToken` to control pagination.
+     * Lists recordings belonging to the account identified by `AccountSid`. Filter results by
+     * creation date, call, conference, or soft-deletion status, and use `PageSize` and `PageToken`
+     * to control pagination.
      *
      * Retrieve a list of recordings belonging to the account used to make the request
      */
@@ -61,7 +70,7 @@ class RecordingsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.Recordings.ListRecordingsResponse {
         return dev.octri.showcase.twilio.methods.Recordings.listRecordings(
             clientConfig,
@@ -75,13 +84,14 @@ class RecordingsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists recordings belonging to the account identified by `AccountSid`. Filter results by creation date, call,
-     * conference, or soft-deletion status, and use `PageSize` and `PageToken` to control pagination.
+     * Lists recordings belonging to the account identified by `AccountSid`. Filter results by
+     * creation date, call, conference, or soft-deletion status, and use `PageSize` and `PageToken`
+     * to control pagination.
      *
      * Retrieve a list of recordings belonging to the account used to make the request
      */
@@ -96,7 +106,7 @@ class RecordingsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountRecording> {
         return dev.octri.showcase.twilio.methods.Recordings.listRecordingsPaginated(
             clientConfig,
@@ -110,13 +120,14 @@ class RecordingsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists recordings belonging to the account identified by `AccountSid`. Filter results by creation date, call,
-     * conference, or soft-deletion status, and use `PageSize` and `PageToken` to control pagination.
+     * Lists recordings belonging to the account identified by `AccountSid`. Filter results by
+     * creation date, call, conference, or soft-deletion status, and use `PageSize` and `PageToken`
+     * to control pagination.
      *
      * Retrieve a list of recordings belonging to the account used to make the request
      */
@@ -131,8 +142,13 @@ class RecordingsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.Recordings.ListRecordingsResponse, ApiV2010AccountRecording>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.Recordings.ListRecordingsResponse,
+            ApiV2010AccountRecording,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.Recordings.listRecordingsPages(
             clientConfig,
             accountSid,
@@ -145,18 +161,24 @@ class RecordingsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [RecordingsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [RecordingsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves a recording by its SID. Set `IncludeSoftDeleted` to include metadata for recordings that have been
-         * deleted; that metadata is retained for 40 days.
+         * Retrieves a recording by its SID. Set `IncludeSoftDeleted` to include metadata for
+         * recordings that have been deleted; that metadata is retained for 40 days.
          *
          * Fetch an instance of a recording
          */
@@ -164,35 +186,40 @@ class RecordingsNamespace(private val clientConfig: ClientConfig) {
             accountSid: String,
             sid: String,
             includeSoftDeleted: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountRecording> {
             return dev.octri.showcase.twilio.methods.Recordings.fetchRecordingsWithRawResponse(
                 clientConfig,
                 accountSid,
                 sid,
                 includeSoftDeleted,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a recording from an account. Use `AccountSid` and `Sid` to identify the account and recording to
-         * remove.
+         * Deletes a recording from an account. Use `AccountSid` and `Sid` to identify the account
+         * and recording to remove.
          *
          * Delete a recording from your account
          */
-        suspend fun delete(accountSid: String, sid: String, options: RequestOptions? = null): SdkResponse<Unit> {
+        suspend fun delete(
+            accountSid: String,
+            sid: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
             return dev.octri.showcase.twilio.methods.Recordings.deleteRecordingsWithRawResponse(
                 clientConfig,
                 accountSid,
                 sid,
-                options
+                options,
             )
         }
 
         /**
-         * Lists recordings belonging to the account identified by `AccountSid`. Filter results by creation date, call,
-         * conference, or soft-deletion status, and use `PageSize` and `PageToken` to control pagination.
+         * Lists recordings belonging to the account identified by `AccountSid`. Filter results by
+         * creation date, call, conference, or soft-deletion status, and use `PageSize` and
+         * `PageToken` to control pagination.
          *
          * Retrieve a list of recordings belonging to the account used to make the request
          */
@@ -207,7 +234,7 @@ class RecordingsNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.twilio.methods.Recordings.ListRecordingsResponse> {
             return dev.octri.showcase.twilio.methods.Recordings.listRecordingsWithRawResponse(
                 clientConfig,
@@ -221,9 +248,8 @@ class RecordingsNamespace(private val clientConfig: ClientConfig) {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         }
-
     }
 }

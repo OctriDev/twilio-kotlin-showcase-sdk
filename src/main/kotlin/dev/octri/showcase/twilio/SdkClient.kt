@@ -73,9 +73,9 @@ import okio.BufferedSink
 import okio.BufferedSource
 
 /**
- * The request context passed to an operation's beforeRequest hook. Mutate
- * [query], [body], or [headers] (or read [params]), then return it — the
- * returned context is what the SDK sends. (SDK Studio "custom code".)
+ * The request context passed to an operation's beforeRequest hook. Mutate [query], [body], or
+ * [headers] (or read [params]), then return it — the returned context is what the SDK sends. (SDK
+ * Studio "custom code".)
  */
 data class RequestContext(
     val params: MutableMap<String, Any?> = mutableMapOf(),
@@ -85,21 +85,33 @@ data class RequestContext(
 )
 
 /**
- * Single execution path for every generated method. Returns a typed
- * [SdkResponse] on 2xx; throws [SdkHttpException], [SdkNetworkException], or
- * [SdkTimeoutException] otherwise.
+ * Single execution path for every generated method. Returns a typed [SdkResponse] on 2xx; throws
+ * [SdkHttpException], [SdkNetworkException], or [SdkTimeoutException] otherwise.
  */
 object SdkClient {
 
-    enum class ResponseDecoder { JSON, TEXT, BYTES, EMPTY }
+    enum class ResponseDecoder {
+        JSON,
+        TEXT,
+        BYTES,
+        EMPTY,
+    }
 
     data class UploadFile(
         val data: ByteArray,
         val filename: String,
-        val contentType: String = "application/octet-stream"
+        val contentType: String = "application/octet-stream",
     )
+
     data class MultipartPart(val data: ByteArray, val contentType: String)
-    data class QueryValue(val value: Any?, val style: String, val explode: Boolean, val format: String? = null)
+
+    data class QueryValue(
+        val value: Any?,
+        val style: String,
+        val explode: Boolean,
+        val format: String? = null,
+    )
+
     /** Marks an optional body field the caller left out. */
     internal object Omitted
 
@@ -110,7 +122,10 @@ object SdkClient {
         val query: Map<String, Any?> = emptyMap(),
         val body: Any? = null,
         val contentType: String = "application/json",
-        /** The form fields sent in brackets, as their encoding declares. Any other object in a form is sent as JSON. */
+        /**
+         * The form fields sent in brackets, as their encoding declares. Any other object in a form
+         * is sent as JSON.
+         */
         val bracketFields: Set<String> = emptySet(),
         val operationId: String = "",
         val streamFormat: String = "sse",
@@ -124,20 +139,25 @@ object SdkClient {
     )
 
     /**
-     * A structure as a JSON part. A member of a union is what it holds: the content of a file is a file
-     * part and a text is a plain one.
+     * A structure as a JSON part. A member of a union is what it holds: the content of a file is a
+     * file part and a text is a plain one.
      */
     fun multipartJson(value: Any?, contentType: String = "application/json"): Any {
         val node = mapper.valueToTree<JsonNode>(value)
         return when {
             node.isBinary -> node.binaryValue()
-            node.isTextual && value !is CharSequence && contentType == "application/json" -> node.asText()
+            node.isTextual && value !is CharSequence && contentType == "application/json" ->
+                node.asText()
             else -> MultipartPart(mapper.writeValueAsBytes(node), contentType)
         }
     }
 
-    fun queryValue(value: Any?, style: String = "form", explode: Boolean = true, format: String? = null) =
-        QueryValue(value, style, explode, format)
+    fun queryValue(
+        value: Any?,
+        style: String = "form",
+        explode: Boolean = true,
+        format: String? = null,
+    ) = QueryValue(value, style, explode, format)
 
     fun omitIfNull(value: Any?): Any = value ?: Omitted
 
@@ -146,100 +166,118 @@ object SdkClient {
     /** The operation's header map, with its cookies joined into one Cookie header. */
     fun headers(
         vararg pairs: Pair<String, Any?>,
-        cookies: List<List<String>> = emptyList()
+        cookies: List<List<String>> = emptyList(),
     ): MutableMap<String, String> {
-        val headers = pairs.mapNotNull { (name, value) -> value?.let { name to it.toString() } }.toMap().toMutableMap()
+        val headers =
+            pairs
+                .mapNotNull { (name, value) -> value?.let { name to it.toString() } }
+                .toMap()
+                .toMutableMap()
         val cookieValues = cookies.flatten()
         if (cookieValues.isNotEmpty()) headers["Cookie"] = cookieValues.joinToString("; ")
         return headers
     }
 
     /**
-     * Renders a header parameter in OpenAPI's simple style: array items join with
-     * commas and object members become key,value pairs, or key=value pairs when
-     * exploded.
+     * Renders a header parameter in OpenAPI's simple style: array items join with commas and object
+     * members become key,value pairs, or key=value pairs when exploded.
      */
     fun headerValue(value: Any?, explode: Boolean = false, format: String? = null): String? =
         simpleHeaderText(value, explode) { parameterWireValue(it, format) }
 
     /**
-     * One cookie parameter in OpenAPI's form style, percent-encoded: an exploded
-     * array repeats the name and an exploded object sends one pair per member.
+     * One cookie parameter in OpenAPI's form style, percent-encoded: an exploded array repeats the
+     * name and an exploded object sends one pair per member.
      */
     fun cookie(name: String, value: Any?, explode: Boolean = true): List<String> =
         cookiePairs(name, value, explode) { parameterWireValue(it) }
 
     /** The JSON text of a parameter whose content is application/json. */
-    fun jsonParameter(value: Any?): String? =
-        value?.let { mapper.writeValueAsString(it) }
+    fun jsonParameter(value: Any?): String? = value?.let { mapper.writeValueAsString(it) }
 
-    fun parameterWireValue(value: Any?, format: String? = null): String = when {
-        format == "date" && value is LocalDate -> value.toString()
-        // `toString()` drops zero seconds, which RFC 3339 requires.
-        value is OffsetDateTime -> DateTimeFormatter.ISO_OFFSET_DATE_TIME.format(value)
-        value is JsonNode && !value.isDouble -> if (value.isValueNode) value.asText() else value.toString()
-        else -> plainValue(value).let { if (it is Double) numberText(it) else it.toString() }
-    }
+    fun parameterWireValue(value: Any?, format: String? = null): String =
+        when {
+            format == "date" && value is LocalDate -> value.toString()
+            // `toString()` drops zero seconds, which RFC 3339 requires.
+            value is OffsetDateTime -> DateTimeFormatter.ISO_OFFSET_DATE_TIME.format(value)
+            value is JsonNode && !value.isDouble ->
+                if (value.isValueNode) value.asText() else value.toString()
+            else -> plainValue(value).let { if (it is Double) numberText(it) else it.toString() }
+        }
 
     /**
-     * A path segment in its declared style: `simple` ("a,b"), `label` (".a,b") or `matrix` (";id=a,b").
-     * An object is its "k,v" pairs, or "k=v" members when exploded. Each item is encoded on its own,
-     * so the delimiters stay literal and a comma inside an item is "%2C". An empty segment, `.` and
-     * `..` would address another resource than the caller means, so they are refused.
+     * A path segment in its declared style: `simple` ("a,b"), `label` (".a,b") or `matrix`
+     * (";id=a,b"). An object is its "k,v" pairs, or "k=v" members when exploded. Each item is
+     * encoded on its own, so the delimiters stay literal and a comma inside an item is "%2C". An
+     * empty segment, `.` and `..` would address another resource than the caller means, so they are
+     * refused.
      */
     fun encodePathSegment(
         value: Any?,
         format: String? = null,
         name: String = "",
         style: String = "simple",
-        explode: Boolean = false
+        explode: Boolean = false,
     ): String {
         val given = plainValue(value)
-        val objectNode = given?.takeUnless { it is Iterable<*> }?.let {
-            mapper.valueToTree<JsonNode>(it)
-        }?.takeIf { it.isObject }
-        val pairs = when {
-            objectNode != null -> objectNode.properties().filterNot { it.value.isNull }.map {
-                (key, member) -> key to simpleValue(member, false)
+        val objectNode =
+            given
+                ?.takeUnless { it is Iterable<*> }
+                ?.let {
+                    mapper.valueToTree<JsonNode>(it)
+                }
+                ?.takeIf { it.isObject }
+        val pairs =
+            when {
+                objectNode != null ->
+                    objectNode
+                        .properties()
+                        .filterNot { it.value.isNull }
+                        .map { (key, member) ->
+                            key to simpleValue(member, false)
+                        }
+                given is Iterable<*> -> given.map { name to parameterWireValue(it, format) }
+                else -> listOf(name to parameterWireValue(given, format))
             }
-            given is Iterable<*> -> given.map { name to parameterWireValue(it, format) }
-            else -> listOf(name to parameterWireValue(given, format))
-        }
         val texts = pairs.flatMap { (key, item) ->
             when {
-                !explode && objectNode != null -> listOf(encodeComponent(key), encodeComponent(item))
-                explode && (objectNode != null || style == "matrix") -> listOf(
-                    encodeComponent(key) + "=" + encodeComponent(item)
-                )
+                !explode && objectNode != null ->
+                    listOf(encodeComponent(key), encodeComponent(item))
+                explode && (objectNode != null || style == "matrix") ->
+                    listOf(encodeComponent(key) + "=" + encodeComponent(item))
                 else -> listOf(encodeComponent(item))
             }
         }
-        val segment = when (style) {
-            "label" -> "." + texts.joinToString(if (explode) "." else ",")
-            "matrix" -> if (explode) texts.joinToString("") { ";$it" } else ";$name=" + texts.joinToString(",")
-            else -> texts.joinToString(",")
-        }
+        val segment =
+            when (style) {
+                "label" -> "." + texts.joinToString(if (explode) "." else ",")
+                "matrix" ->
+                    if (explode) texts.joinToString("") { ";$it" }
+                    else ";$name=" + texts.joinToString(",")
+                else -> texts.joinToString(",")
+            }
         if (segment in REFUSED_SEGMENTS) {
             throw SdkValidationException(
                 name,
                 "path",
-                "Validation failed for '$name': it may not be empty, '.' or '..'"
+                "Validation failed for '$name': it may not be empty, '.' or '..'",
             )
         }
         return segment
     }
 
     /** Jackson mapper shared across all SDK calls. */
-    val mapper = jacksonObjectMapper().apply {
-        registerModule(JavaTimeModule())
-        configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
-        // A required number left out is refused, not read as 0 (Plaid's `risk_tier`).
-        enable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES)
-        disable(DeserializationFeature.ADJUST_DATES_TO_CONTEXT_TIME_ZONE)
-        disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
-        registerModule(sdkDateTimeModule)
-        registerModule(sdkUnionBranchModule)
-    }
+    val mapper =
+        jacksonObjectMapper().apply {
+            registerModule(JavaTimeModule())
+            configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
+            // A required number left out is refused, not read as 0 (Plaid's `risk_tier`).
+            enable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES)
+            disable(DeserializationFeature.ADJUST_DATES_TO_CONTEXT_TIME_ZONE)
+            disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
+            registerModule(sdkDateTimeModule)
+            registerModule(sdkUnionBranchModule)
+        }
 
     private val JSON_TYPE = "application/json; charset=utf-8".toMediaType()
     private val IDEMPOTENT_METHODS = setOf("GET", "HEAD", "PUT", "DELETE", "OPTIONS")
@@ -253,7 +291,8 @@ object SdkClient {
     /** The longest wait a server can ask for, unless the longest backoff is longer. */
     private val MAX_RETRY_AFTER: Duration = Duration.ofMinutes(1)
     private val REFUSED_SEGMENTS = setOf("", ".", "..")
-    private val REQUEST_ID_HEADERS = listOf("x-request-id", "openai-request-id", "x-amzn-requestid", "request-id")
+    private val REQUEST_ID_HEADERS =
+        listOf("x-request-id", "openai-request-id", "x-amzn-requestid", "request-id")
     private const val HTTP_SUCCESS_MIN = 200
     private const val HTTP_SUCCESS_MAX = 299
     private const val DEFAULT_WAIT_MAX_SECONDS = 30L
@@ -263,9 +302,9 @@ object SdkClient {
     private val client: OkHttpClient = SdkClientRedirectRuntime.client()
 
     /**
-     * Jackson wraps exceptions thrown by model constructors while hydrating a
-     * response. Preserve the SDK's typed model-validation error at the public
-     * request boundary instead of leaking the Jackson wrapper.
+     * Jackson wraps exceptions thrown by model constructors while hydrating a response. Preserve
+     * the SDK's typed model-validation error at the public request boundary instead of leaking the
+     * Jackson wrapper.
      */
     @PublishedApi
     internal fun rethrowModelValidation(error: Throwable): Nothing {
@@ -275,23 +314,25 @@ object SdkClient {
     @PublishedApi
     internal fun rethrowEventDecode(
         error: Throwable,
-        data: String
+        data: String,
     ): Nothing = SdkClientDecodeRuntime.rethrowEvent(error, data)
 
     /**
-     * The text of an SSE event declared as a plain string. A JSON string literal is unquoted,
-     * since a server that encodes every payload as JSON sends a string that way; anything else
-     * (a JSON object such a stream often carries, or bare text) is the data exactly as sent.
-     * Its own object, since detekt caps the functions [SdkClient] itself holds.
+     * The text of an SSE event declared as a plain string. A JSON string literal is unquoted, since
+     * a server that encodes every payload as JSON sends a string that way; anything else (a JSON
+     * object such a stream often carries, or bare text) is the data exactly as sent. Its own
+     * object, since detekt caps the functions [SdkClient] itself holds.
      */
     object SseText {
         fun decode(data: String): String =
             if (data.length >= 2 && data.startsWith('"') && data.endsWith('"')) {
                 runCatching {
-                    mapper.readerFor(String::class.java)
+                    mapper
+                        .readerFor(String::class.java)
                         .with(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
                         .readValue<String>(data)
-                }.getOrNull() ?: data
+                }
+                    .getOrNull() ?: data
             } else {
                 data
             }
@@ -309,13 +350,17 @@ object SdkClient {
             }
             when (spec.decoder) {
                 ResponseDecoder.EMPTY -> @Suppress("UNCHECKED_CAST") (Unit as T)
-                ResponseDecoder.TEXT -> mapper.convertValue(bytes.toString(StandardCharsets.UTF_8), typeRef)
+                ResponseDecoder.TEXT ->
+                    mapper.convertValue(bytes.toString(StandardCharsets.UTF_8), typeRef)
                 ResponseDecoder.BYTES -> mapper.convertValue(bytes, typeRef)
-                ResponseDecoder.JSON -> try {
-                    mapper.readValue(bytes, typeRef).also { SdkResource.attachSources(it, bytes) }
-                } catch (error: JsonProcessingException) {
-                    rethrowModelValidation(error)
-                }
+                ResponseDecoder.JSON ->
+                    try {
+                        mapper.readValue(bytes, typeRef).also {
+                            SdkResource.attachSources(it, bytes)
+                        }
+                    } catch (error: JsonProcessingException) {
+                        rethrowModelValidation(error)
+                    }
             }
         }
     }
@@ -333,7 +378,8 @@ object SdkClient {
         // Pre-resolve auth (OAuth2 fetch happens here, once per request).
         val baseUrl = cfg.baseUrl ?: OPERATION_SERVERS[operationId] ?: DEFAULT_BASE_URL
         val foreign = leavesOrigin(baseUrl, path)
-        val authResolved = if (foreign) AuthResolved() else withContext(Dispatchers.IO) { resolveAuth(cfg, spec) }
+        val authResolved =
+            if (foreign) AuthResolved() else withContext(Dispatchers.IO) { resolveAuth(cfg, spec) }
         val mergedQuery = if (authResolved.query.isEmpty()) query else query + authResolved.query
         val url = buildUrl(baseUrl, path, mergedQuery)
 
@@ -343,8 +389,9 @@ object SdkClient {
         val idempotencyKey = SdkClientHeaderRuntime.idempotencyKey(spec, idem)
         // A lost response or a failed one may follow an applied request, so a non-idempotent method
         // is repeated only with a key the operation declares it deduplicates on.
-        val mayRepeat = upperMethod in IDEMPOTENT_METHODS ||
-            (idempotencyKey != null && operationId in IDEMPOTENCY_KEY_OPERATIONS)
+        val mayRepeat =
+            upperMethod in IDEMPOTENT_METHODS ||
+                (idempotencyKey != null && operationId in IDEMPOTENCY_KEY_OPERATIONS)
 
         // Compose the user middleware chain around the OkHttp terminal handler.
         val terminal: SdkNext = { sdkReq -> coreTransport(httpClient, sdkReq) }
@@ -356,54 +403,60 @@ object SdkClient {
             // A cancelled caller gets no further attempt and no delivered response.
             coroutineContext.ensureActive()
             // Auth headers re-applied per attempt to tolerate OAuth refresh.
-            val headers = headersFor(
-                foreign,
-                cfg.auth?.headers,
-                authResolved.headers,
-                spec.extraHeaders,
-                spec.options?.headers
-            )
+            val headers =
+                headersFor(
+                    foreign,
+                    cfg.auth?.headers,
+                    authResolved.headers,
+                    spec.extraHeaders,
+                    spec.options?.headers,
+                )
             SdkClientHeaderRuntime.putIdempotencyKey(headers, idem.headerName, idempotencyKey)
             val encodedBody = encodeRequestBody(body, spec.contentType)
             if (body != null) headers["Content-Type"] = encodedBody.contentType
-            val sdkReq = SdkRequest(
-                method = upperMethod,
-                url = url,
-                headers = headers,
-                body = encodedBody.payload,
-                bodyBytes = encodedBody.bytes,
-                contentType = encodedBody.contentType,
-                operationId = operationId,
-                attempt = attempt,
-            )
+            val sdkReq =
+                SdkRequest(
+                    method = upperMethod,
+                    url = url,
+                    headers = headers,
+                    body = encodedBody.payload,
+                    bodyBytes = encodedBody.bytes,
+                    contentType = encodedBody.contentType,
+                    operationId = operationId,
+                    attempt = attempt,
+                )
             try {
                 val raw = withContext(Dispatchers.IO) { dispatch(sdkReq) }
                 if (raw.statusCode in HTTP_SUCCESS_MIN..HTTP_SUCCESS_MAX) {
                     val data = SdkClientDecodeRuntime.decode(raw, operationId, mapper, decode)
-                    val envelope = SdkResponse(
-                        data,
-                        raw.statusCode,
-                        raw.headers,
-                        raw.requestId,
-                        raw.latency,
-                        raw.attempt,
-                        raw.url.ifEmpty { url }
-                    )
+                    val envelope =
+                        SdkResponse(
+                            data,
+                            raw.statusCode,
+                            raw.headers,
+                            raw.requestId,
+                            raw.latency,
+                            raw.attempt,
+                            raw.url.ifEmpty { url },
+                        )
                     @Suppress("UNCHECKED_CAST")
                     cfg.onResponse?.invoke(envelope as SdkResponse<Any?>)
                     return envelope
                 }
-                val failure = SdkHttpException.forStatus(
-                    raw.statusCode,
-                    raw.statusText,
-                    raw.body,
-                    raw.headers,
-                    raw.requestId,
-                    spec.errors
-                ).advised(headers.keys, url, foreign)
-                val repeats = attempt < retry.maxAttempts && raw.statusCode in retry.retryOn && (
-                    mayRepeat || raw.statusCode in ALWAYS_RETRYABLE
-                )
+                val failure =
+                    SdkHttpException.forStatus(
+                            raw.statusCode,
+                            raw.statusText,
+                            raw.body,
+                            raw.headers,
+                            raw.requestId,
+                            spec.errors,
+                        )
+                        .advised(headers.keys, url, foreign)
+                val repeats =
+                    attempt < retry.maxAttempts &&
+                        raw.statusCode in retry.retryOn &&
+                        (mayRepeat || raw.statusCode in ALWAYS_RETRYABLE)
                 val wait = if (repeats) retryDelay(retry, attempt, failure.retryAfter) else null
                 if (wait == null) throw failure
                 pause(wait)
@@ -411,12 +464,14 @@ object SdkClient {
                 throw logError(cfg, upperMethod, path, operationId, e)
             } catch (e: SdkTimeoutException) {
                 if (attempt < retry.maxAttempts && mayRepeat) {
-                    pause(backoff(retry, attempt)); continue
+                    pause(backoff(retry, attempt))
+                    continue
                 }
                 throw logError(cfg, upperMethod, path, operationId, e)
             } catch (e: SdkNetworkException) {
                 if (attempt < retry.maxAttempts && mayRepeat) {
-                    pause(backoff(retry, attempt)); continue
+                    pause(backoff(retry, attempt))
+                    continue
                 }
                 throw logError(cfg, upperMethod, path, operationId, e)
             }
@@ -428,7 +483,9 @@ object SdkClient {
             upperMethod,
             path,
             operationId,
-            SdkNetworkException(IllegalStateException("Request '$operationId' produced no attempts")),
+            SdkNetworkException(
+                IllegalStateException("Request '$operationId' produced no attempts")
+            ),
         )
     }
 
@@ -439,10 +496,9 @@ object SdkClient {
         SdkClientBodyRuntime.encodeMultipart(fields, boundary)
 
     /**
-     * Fires the error logger (when configured) and returns the error unchanged
-     * so terminal failures can be wrapped inline at each throw site. Delivery is
-     * fire-and-forget on a daemon thread; a logging failure never masks the
-     * originating error.
+     * Fires the error logger (when configured) and returns the error unchanged so terminal failures
+     * can be wrapped inline at each throw site. Delivery is fire-and-forget on a daemon thread; a
+     * logging failure never masks the originating error.
      */
     private fun <E : SdkException> logError(
         cfg: ClientConfig,
@@ -455,13 +511,15 @@ object SdkClient {
     }
 
     private fun findRequestId(headers: Map<String, String>): String? {
-        for (name in REQUEST_ID_HEADERS) headers[name]?.let { return it }
+        for (name in REQUEST_ID_HEADERS) headers[name]?.let {
+            return it
+        }
         return null
     }
 
     /**
-     * Composes a middleware stack around a terminal handler. The first
-     * middleware is outermost. Returns the terminal when the stack is empty.
+     * Composes a middleware stack around a terminal handler. The first middleware is outermost.
+     * Returns the terminal when the stack is empty.
      */
     fun composeMiddleware(stack: List<Middleware>, terminal: SdkNext): SdkNext {
         if (stack.isEmpty()) return terminal
@@ -475,32 +533,34 @@ object SdkClient {
     }
 
     /**
-     * Innermost handler: converts SdkRequest → OkHttp Request, executes, and
-     * assembles an SdkRawResponse. Non-2xx is returned as-is so middleware
-     * can inspect it.
+     * Innermost handler: converts SdkRequest → OkHttp Request, executes, and assembles an
+     * SdkRawResponse. Non-2xx is returned as-is so middleware can inspect it.
      */
     private fun coreTransport(httpClient: OkHttpClient, req: SdkRequest): SdkRawResponse {
         val builder = Request.Builder().url(req.url)
         req.headers.forEach { (k, v) -> SdkClientHeaderRuntime.set(builder, k, v) }
-        val request = when {
-            req.bodyBytes != null -> {
-                val mediaType = req.contentType.toMediaType()
-                builder.method(req.method, req.bodyBytes!!.toRequestBody(mediaType)).build()
+        val request =
+            when {
+                req.bodyBytes != null -> {
+                    val mediaType = req.contentType.toMediaType()
+                    builder.method(req.method, req.bodyBytes!!.toRequestBody(mediaType)).build()
+                }
+
+                req.body != null -> {
+                    val mediaType =
+                        if (req.contentType == "application/json") JSON_TYPE
+                        else req.contentType.toMediaType()
+                    builder.method(req.method, req.body!!.toRequestBody(mediaType)).build()
+                }
+
+                req.method == "GET" -> builder.get().build()
+
+                req.method == "HEAD" -> builder.head().build()
+
+                req.method == "DELETE" -> builder.delete().build()
+
+                else -> builder.method(req.method, "".toRequestBody()).build()
             }
-
-            req.body != null -> {
-                val mediaType = if (req.contentType == "application/json") JSON_TYPE else req.contentType.toMediaType()
-                builder.method(req.method, req.body!!.toRequestBody(mediaType)).build()
-            }
-
-            req.method == "GET" -> builder.get().build()
-
-            req.method == "HEAD" -> builder.head().build()
-
-            req.method == "DELETE" -> builder.delete().build()
-
-            else -> builder.method(req.method, "".toRequestBody()).build()
-        }
         val started = Instant.now()
         try {
             httpClient.newCall(request).execute().use { response ->
@@ -527,8 +587,8 @@ object SdkClient {
     }
 
     /**
-     * One Server-Sent Event yielded by [stream]. [data] is the raw event
-     * payload; consumers can JSON-decode it themselves when applicable.
+     * One Server-Sent Event yielded by [stream]. [data] is the raw event payload; consumers can
+     * JSON-decode it themselves when applicable.
      */
     data class SdkStreamEvent(
         val event: String,
@@ -539,10 +599,9 @@ object SdkClient {
     )
 
     /**
-     * Opens an SSE connection and returns its events, each as it arrives. The
-     * timeout limits the wait for the answer to start, not a silence in it.
-     * Bypasses the retry loop and idempotency layer: a stream is long-lived,
-     * and opening it again is the caller's decision.
+     * Opens an SSE connection and returns its events, each as it arrives. The timeout limits the
+     * wait for the answer to start, not a silence in it. Bypasses the retry loop and idempotency
+     * layer: a stream is long-lived, and opening it again is the caller's decision.
      */
     fun stream(spec: RequestSpec): SdkStream<SdkStreamEvent> {
         val method = spec.method
@@ -559,61 +618,77 @@ object SdkClient {
         val mergedQuery = if (authResolved.query.isEmpty()) query else query + authResolved.query
         val url = buildUrl(baseUrl, path, mergedQuery)
         val builder = Request.Builder().url(url).header("Accept", spec.streamMediaType)
-        headersFor(foreign, cfg.auth?.headers, authResolved.headers, spec.extraHeaders, spec.options?.headers).forEach {
-            (k, v) -> SdkClientHeaderRuntime.set(builder, k, v)
-        }
+        headersFor(
+                foreign,
+                cfg.auth?.headers,
+                authResolved.headers,
+                spec.extraHeaders,
+                spec.options?.headers,
+            )
+            .forEach { (k, v) ->
+                SdkClientHeaderRuntime.set(builder, k, v)
+            }
         val multipartBody = body as? Map<*, *>
         val isMultipart = multipartBody != null && contentType.startsWith("multipart/form-data")
-        val boundary = if (isMultipart) "octri-" + UUID.randomUUID().toString().replace("-", "") else null
-        val bodyBytes = when {
-            isMultipart -> encodeMultipart(multipartBody, boundary!!)
-            body is ByteArray -> body
-            else -> null
-        }
-        val payload: String? = when {
-            body == null || bodyBytes != null -> null
-            else -> SdkClientBodyRuntime.encodeTextBody(body, contentType, mapper)
-        }
-        val effectiveContentType = if (isMultipart) "multipart/form-data; boundary=$boundary" else contentType
-        if (body != null) builder.header("Content-Type", effectiveContentType)
-        val request = when {
-            payload != null || bodyBytes != null -> {
-                val mediaType = if (
-                    effectiveContentType == "application/json"
-                ) JSON_TYPE else effectiveContentType.toMediaType()
-                val requestBody = bodyBytes?.toRequestBody(mediaType) ?: payload!!.toRequestBody(mediaType)
-                builder.method(upperMethod, requestBody).build()
+        val boundary =
+            if (isMultipart) "octri-" + UUID.randomUUID().toString().replace("-", "") else null
+        val bodyBytes =
+            when {
+                isMultipart -> encodeMultipart(multipartBody, boundary!!)
+                body is ByteArray -> body
+                else -> null
             }
+        val payload: String? =
+            when {
+                body == null || bodyBytes != null -> null
+                else -> SdkClientBodyRuntime.encodeTextBody(body, contentType, mapper)
+            }
+        val effectiveContentType =
+            if (isMultipart) "multipart/form-data; boundary=$boundary" else contentType
+        if (body != null) builder.header("Content-Type", effectiveContentType)
+        val request =
+            when {
+                payload != null || bodyBytes != null -> {
+                    val mediaType =
+                        if (effectiveContentType == "application/json") JSON_TYPE
+                        else effectiveContentType.toMediaType()
+                    val requestBody =
+                        bodyBytes?.toRequestBody(mediaType) ?: payload!!.toRequestBody(mediaType)
+                    builder.method(upperMethod, requestBody).build()
+                }
 
-            upperMethod == "GET" -> builder.get().build()
+                upperMethod == "GET" -> builder.get().build()
 
-            else -> builder.method(upperMethod, "".toRequestBody()).build()
-        }
-        val response = SdkClientStreamRuntime.open(client, request, spec.options?.timeout ?: cfg.timeout)
+                else -> builder.method(upperMethod, "".toRequestBody()).build()
+            }
+        val response =
+            SdkClientStreamRuntime.open(client, request, spec.options?.timeout ?: cfg.timeout)
         if (response.code !in HTTP_SUCCESS_MIN..HTTP_SUCCESS_MAX) {
             val headers = flattenHeaders(response)
             val bytes = response.body?.bytes() ?: ByteArray(0)
             response.close()
             throw SdkHttpException.forStatus(
-                response.code,
-                response.message,
-                bytes,
-                headers,
-                findRequestId(headers),
-                spec.errors
-            ).advised(request.headers.names(), url, foreign)
+                    response.code,
+                    response.message,
+                    bytes,
+                    headers,
+                    findRequestId(headers),
+                    spec.errors,
+                )
+                .advised(request.headers.names(), url, foreign)
         }
         val streamHeaders = flattenHeaders(response)
         SdkClientDecodeRuntime.refuseJsonAnswer(
             spec.streamFormat,
             response.code,
             streamHeaders,
-            findRequestId(streamHeaders)
+            findRequestId(streamHeaders),
         ) {
             response.body?.bytes() ?: ByteArray(0)
         }
-        val source = response.body?.source()
-            ?: throw SdkNetworkException(IllegalStateException("stream: empty response body"))
+        val source =
+            response.body?.source()
+                ?: throw SdkNetworkException(IllegalStateException("stream: empty response body"))
         return SdkStream(SdkClientStreamRuntime.events(source, spec), response)
     }
 
@@ -624,28 +699,39 @@ object SdkClient {
         val timeout: Duration = Duration.ofMinutes(DEFAULT_WAIT_TIMEOUT_MINUTES),
     )
 
-    data class TerminalState(val done: Boolean, val failed: Boolean = false, val reason: String? = null) {
+    data class TerminalState(
+        val done: Boolean,
+        val failed: Boolean = false,
+        val reason: String? = null,
+    ) {
         companion object {
             fun pending() = TerminalState(false)
+
             fun success() = TerminalState(true)
+
             fun failure(reason: String?) = TerminalState(true, failed = true, reason = reason)
         }
     }
 
     /**
-     * Polls a long-running operation until terminal. [isTerminal] classifies
-     * each result. Throws [SdkTimeoutException] on deadline.
+     * Polls a long-running operation until terminal. [isTerminal] classifies each result. Throws
+     * [SdkTimeoutException] on deadline.
      */
-    fun <T> waitFor(poll: () -> T, isTerminal: (T) -> TerminalState, config: WaitForConfig = WaitForConfig()): T {
+    fun <T> waitFor(
+        poll: () -> T,
+        isTerminal: (T) -> TerminalState,
+        config: WaitForConfig = WaitForConfig(),
+    ): T {
         val deadline = Instant.now().plus(config.timeout)
         var interval = config.interval
         while (true) {
             val result = poll()
             val state = isTerminal(result)
             if (state.done) {
-                if (state.failed) throw SdkNetworkException(
-                    IllegalStateException("operation failed: ${state.reason ?: "unknown"}")
-                )
+                if (state.failed)
+                    throw SdkNetworkException(
+                        IllegalStateException("operation failed: ${state.reason ?: "unknown"}")
+                    )
                 return result
             }
             if (Instant.now().isAfter(deadline)) throw SdkTimeoutException(config.timeout)
@@ -655,7 +741,8 @@ object SdkClient {
             try {
                 java.lang.Thread.sleep(wait.toMillis())
             } catch (ie: InterruptedException) {
-                java.lang.Thread.currentThread().interrupt(); throw SdkNetworkException(ie)
+                java.lang.Thread.currentThread().interrupt()
+                throw SdkNetworkException(ie)
             }
             interval = interval.multipliedBy(2)
             if (interval > config.maxInterval) interval = config.maxInterval
@@ -669,13 +756,15 @@ object SdkClient {
     }
 
     /**
-     * The wait before the next attempt: as long as the server asks for. Null when
-     * that is more than the SDK waits, since an earlier attempt would fail too.
+     * The wait before the next attempt: as long as the server asks for. Null when that is more than
+     * the SDK waits, since an earlier attempt would fail too.
      */
     private fun retryDelay(retry: RetryConfig, attempt: Int, asked: Duration?): Duration? =
-        if (asked == null || asked.isZero) backoff(retry, attempt) else asked.takeIf {
-            it <= maxOf(retry.maxBackoff, MAX_RETRY_AFTER)
-        }
+        if (asked == null || asked.isZero) backoff(retry, attempt)
+        else
+            asked.takeIf {
+                it <= maxOf(retry.maxBackoff, MAX_RETRY_AFTER)
+            }
 
     private fun backoff(retry: RetryConfig, attempt: Int): Duration {
         val backoffMs = retry.backoff.toMillis()
@@ -693,12 +782,13 @@ object SdkClient {
     )
 
     /**
-     * Resolves all configured auth into headers + query params. OAuth2 fetch
-     * happens here, before the retry loop starts.
+     * Resolves all configured auth into headers + query params. OAuth2 fetch happens here, before
+     * the retry loop starts.
      */
     private fun resolveAuth(cfg: ClientConfig, spec: RequestSpec): AuthResolved {
         val resolved = AuthResolved()
-        val auth = credentialsOf(cfg.auth, spec.extraHeaders, spec.options?.headers) ?: return resolved
+        val auth =
+            credentialsOf(cfg.auth, spec.extraHeaders, spec.options?.headers) ?: return resolved
 
         auth.accountSidAuthToken?.let { creds ->
             val raw = "${creds.username}:${creds.password}"
@@ -708,7 +798,6 @@ object SdkClient {
 
         return resolved
     }
-
 }
 
 // Go writes the zone twice, as in "+0200 CEST".
@@ -716,7 +805,7 @@ private val sdkIsoDatePattern =
     Regex(
         """(?<day>\d{4}-\d\d-\d\d|\d{8}(?=[Tt]))""" +
             """(?:[Tt ](?<hour>\d\d):?(?<minute>\d\d)(?::?(?<second>[0-5]\d|60)(?:(?<fraction>\.\d{1,9})\d*)?)?""" +
-            """ ?(?:[Zz]|UTC|GMT|(?<zoneHour>[+-]\d\d):?(?<zoneMinute>\d\d)?)?(?: [A-Z]+)?)?""",
+            """ ?(?:[Zz]|UTC|GMT|(?<zoneHour>[+-]\d\d):?(?<zoneMinute>\d\d)?)?(?: [A-Z]+)?)?"""
     )
 
 /**
@@ -745,10 +834,11 @@ private fun readIsoDateTime(part: (String) -> String?): OffsetDateTime {
         .atOffset(zone ?: ZoneOffset.UTC)
 }
 
-/** Reads a date. One that cannot be read is null in an optional field, and an error in any other. */
+/**
+ * Reads a date. One that cannot be read is null in an optional field, and an error in any other.
+ */
 private class DateTimeDeserializer(private val isOptional: Boolean = false) :
-    JsonDeserializer<OffsetDateTime>(),
-    ContextualDeserializer {
+    JsonDeserializer<OffsetDateTime>(), ContextualDeserializer {
     override fun createContextual(
         context: DeserializationContext,
         property: BeanProperty?,
@@ -786,33 +876,38 @@ private class DateTimeDeserializer(private val isOptional: Boolean = false) :
 }
 
 private val sdkDateTimeModule =
-    SimpleModule()
-        .addDeserializer(OffsetDateTime::class.java, DateTimeDeserializer())
+    SimpleModule().addDeserializer(OffsetDateTime::class.java, DateTimeDeserializer())
 
 /**
  * An untyped union decodes an object as a plain map, so the model branches named on the property
  * are tried, and a map every one of them refuses is refused.
  */
 private val sdkUnionBranchModule =
-    SimpleModule().setDeserializerModifier(
-        object : BeanDeserializerModifier() {
-            override fun modifyDeserializer(
-                config: DeserializationConfig,
-                description: BeanDescription,
-                deserializer: JsonDeserializer<*>,
-            ): JsonDeserializer<*> {
-                val unions =
-                    description.findProperties().mapNotNull { property ->
-                        listOfNotNull(property.constructorParameter, property.field, property.getter)
-                            .firstNotNullOfOrNull {
-                                it.getAnnotation(JsonSubTypes::class.java)
-                            }
-                            ?.let { property to it }
-                    }
-                return if (unions.isEmpty()) deserializer else UnionBranchDeserializer(deserializer, unions)
+    SimpleModule()
+        .setDeserializerModifier(
+            object : BeanDeserializerModifier() {
+                override fun modifyDeserializer(
+                    config: DeserializationConfig,
+                    description: BeanDescription,
+                    deserializer: JsonDeserializer<*>,
+                ): JsonDeserializer<*> {
+                    val unions =
+                        description.findProperties().mapNotNull { property ->
+                            listOfNotNull(
+                                    property.constructorParameter,
+                                    property.field,
+                                    property.getter,
+                                )
+                                .firstNotNullOfOrNull {
+                                    it.getAnnotation(JsonSubTypes::class.java)
+                                }
+                                ?.let { property to it }
+                        }
+                    return if (unions.isEmpty()) deserializer
+                    else UnionBranchDeserializer(deserializer, unions)
+                }
             }
-        }
-    )
+        )
 
 private class UnionBranchDeserializer(
     delegate: JsonDeserializer<*>,
@@ -824,9 +919,8 @@ private class UnionBranchDeserializer(
             >
         >,
 ) : DelegatingDeserializer(delegate) {
-    override fun newDelegatingInstance(
-        delegate: JsonDeserializer<*>
-    ): JsonDeserializer<*> = UnionBranchDeserializer(delegate, unions)
+    override fun newDelegatingInstance(delegate: JsonDeserializer<*>): JsonDeserializer<*> =
+        UnionBranchDeserializer(delegate, unions)
 
     override fun deserialize(
         parser: JsonParser,
@@ -843,7 +937,8 @@ private class UnionBranchDeserializer(
             val refusal = refusals.firstOrNull()
             if (refusal == null || refusals.size < branches.value.size) continue
             val error =
-                runCatching { SdkModelValidationRuntime.rethrow(refusal) }.exceptionOrNull() as SdkValidationException
+                runCatching { SdkModelValidationRuntime.rethrow(refusal) }.exceptionOrNull()
+                    as SdkValidationException
             throw SdkValidationException(
                 "${property.name}.${error.field}",
                 error.code,
@@ -856,11 +951,10 @@ private class UnionBranchDeserializer(
 }
 
 /**
- * Frames Server-Sent Events from body chunks split anywhere. CR, LF and CRLF
- * each end a line, even when a CRLF straddles two chunks; a blank line
- * dispatches the pending event when it has data and always resets the event
- * name, so a data-less `event: ping` never renames the next event. The id and
- * retry persist across events.
+ * Frames Server-Sent Events from body chunks split anywhere. CR, LF and CRLF each end a line, even
+ * when a CRLF straddles two chunks; a blank line dispatches the pending event when it has data and
+ * always resets the event name, so a data-less `event: ping` never renames the next event. The id
+ * and retry persist across events.
  */
 class SseParser {
     private val line = ByteArrayOutputStream()
@@ -893,7 +987,10 @@ class SseParser {
         return events
     }
 
-    /** Ends the body: an unterminated last line is still a line, and the event it leaves pending is dispatched. */
+    /**
+     * Ends the body: an unterminated last line is still a line, and the event it leaves pending is
+     * dispatched.
+     */
     fun finish(): List<SdkClient.SdkStreamEvent> =
         listOfNotNull(if (line.size() > 0) takeLine() else null, dispatch())
 
@@ -915,20 +1012,22 @@ class SseParser {
             "event" -> eventName = value
             "data" -> dataLines.add(value)
             "id" -> if ('\u0000' !in value) eventId = value
-            "retry" -> if (
-                value.isNotEmpty() && value.all { it in '0'..'9' }
-            ) eventRetry = value.toIntOrNull() ?: eventRetry
+            "retry" ->
+                if (value.isNotEmpty() && value.all { it in '0'..'9' })
+                    eventRetry = value.toIntOrNull() ?: eventRetry
         }
     }
 
     private fun dispatch(): SdkClient.SdkStreamEvent? {
         val event =
-            if (dataLines.isEmpty()) null else SdkClient.SdkStreamEvent(
-                eventName ?: "message",
-                dataLines.joinToString("\n"),
-                eventId,
-                eventRetry
-            )
+            if (dataLines.isEmpty()) null
+            else
+                SdkClient.SdkStreamEvent(
+                    eventName ?: "message",
+                    dataLines.joinToString("\n"),
+                    eventId,
+                    eventRetry,
+                )
         eventName = null
         dataLines.clear()
         return event
@@ -940,9 +1039,15 @@ class SseParser {
     }
 }
 
-/** Decodes 2xx bodies: an error envelope raises [SdkApiException], an undecodable body [SdkResponseDecodeException]. */
+/**
+ * Decodes 2xx bodies: an error envelope raises [SdkApiException], an undecodable body
+ * [SdkResponseDecodeException].
+ */
 private object SdkClientDecodeRuntime {
-    /** A success body that reports an error: the field, the value marking an error, and the field holding its code. */
+    /**
+     * A success body that reports an error: the field, the value marking an error, and the field
+     * holding its code.
+     */
     data class ErrorEnvelope(val field: String, val equals: Any?, val code: String?)
 
     // A stream event arrives inside a response that already succeeded.
@@ -958,11 +1063,22 @@ private object SdkClientDecodeRuntime {
     ): T {
         val envelope = errorEnvelopes[operationId]
         val tree = envelope?.let { runCatching { mapper.readTree(raw.body) }.getOrNull() }
-        if (envelope != null && tree != null && tree.isObject && tree.has(envelope.field) &&
-            tree.get(envelope.field) == mapper.valueToTree<JsonNode>(envelope.equals)
+        if (
+            envelope != null &&
+                tree != null &&
+                tree.isObject &&
+                tree.has(envelope.field) &&
+                tree.get(envelope.field) == mapper.valueToTree<JsonNode>(envelope.equals)
         ) {
             val code = envelope.code?.let { tree.get(it) }?.takeUnless { it.isNull }?.asText()
-            throw SdkApiException(raw.statusCode, raw.statusText, raw.body, raw.headers, raw.requestId, code)
+            throw SdkApiException(
+                raw.statusCode,
+                raw.statusText,
+                raw.body,
+                raw.headers,
+                raw.requestId,
+                code,
+            )
         }
         return try {
             decode(raw.body)
@@ -974,40 +1090,46 @@ private object SdkClientDecodeRuntime {
                 raw.body,
                 raw.requestId,
                 error.field,
-                error
+                error,
             )
         }
     }
 
     /**
-     * Fails an event stream answered with plain JSON, as by a server that ignored the stream flag: its parser would
-     * yield no events at all.
+     * Fails an event stream answered with plain JSON, as by a server that ignored the stream flag:
+     * its parser would yield no events at all.
      */
     inline fun refuseJsonAnswer(
         streamFormat: String,
         statusCode: Int,
         headers: Map<String, String>,
         requestId: String?,
-        body: () -> ByteArray
+        body: () -> ByteArray,
     ) {
         val contentType = headers["content-type"].orEmpty()
         val mediaType = contentType.substringBefore(';').trim().lowercase()
-        if (streamFormat != "sse" || (mediaType != "application/json" && !mediaType.endsWith("+json"))) return
+        if (
+            streamFormat != "sse" ||
+                (mediaType != "application/json" && !mediaType.endsWith("+json"))
+        )
+            return
         throw SdkResponseDecodeException(
             "Expected an event stream, received $contentType",
             statusCode,
             headers,
             body(),
             requestId,
-            null
+            null,
         )
     }
 
     /** A stream event that does not decode, reported with its data. */
     fun rethrowEvent(error: Throwable, data: String): Nothing {
-        val refusal = runCatching {
-            SdkModelValidationRuntime.rethrow(error)
-        }.exceptionOrNull() as? SdkValidationException
+        val refusal =
+            runCatching {
+                SdkModelValidationRuntime.rethrow(error)
+            }
+                .exceptionOrNull() as? SdkValidationException
         throw SdkResponseDecodeException(
             refusal?.message ?: error.message.orEmpty(),
             EVENT_STATUS,
@@ -1029,40 +1151,43 @@ private object SdkModelValidationRuntime {
         }
         val detail = error.message.orEmpty()
         val field =
-            (error as? JsonMappingException)
-                ?.path
-                ?.lastOrNull()
-                ?.fieldName
-                ?: Regex("parameter ([A-Za-z_][A-Za-z0-9_]*)")
-                    .find(detail)
-                    ?.groupValues
-                    ?.get(1)
+            (error as? JsonMappingException)?.path?.lastOrNull()?.fieldName
+                ?: Regex("parameter ([A-Za-z_][A-Za-z0-9_]*)").find(detail)?.groupValues?.get(1)
                 ?: "response"
-        val code = when {
-            detail.contains("missing", ignoreCase = true) ||
-                detail.contains("required", ignoreCase = true) -> "required"
-            detail.contains("java.time.LocalDate") -> "format:date"
-            detail.contains("java.time.OffsetDateTime") -> "format:date-time"
-            detail.contains("`byte[]`") -> "format:byte"
-            else -> "decode"
-        }
-        // Jackson names its own classes and calls, which say nothing to a caller; the cause keeps them.
-        val reason = when {
-            code == "required" -> "it is required, and the API left it out"
-            code.startsWith("format:") -> "it is not a valid ${code.removePrefix("format:")}"
-            else -> "it does not have the declared type"
-        }
+        val code =
+            when {
+                detail.contains("missing", ignoreCase = true) ||
+                    detail.contains("required", ignoreCase = true) -> "required"
+                detail.contains("java.time.LocalDate") -> "format:date"
+                detail.contains("java.time.OffsetDateTime") -> "format:date-time"
+                detail.contains("`byte[]`") -> "format:byte"
+                else -> "decode"
+            }
+        // Jackson names its own classes and calls, which say nothing to a caller; the cause keeps
+        // them.
+        val reason =
+            when {
+                code == "required" -> "it is required, and the API left it out"
+                code.startsWith("format:") -> "it is not a valid ${code.removePrefix("format:")}"
+                else -> "it does not have the declared type"
+            }
         throw SdkValidationException(
             field,
             code,
             "Response model validation failed for '$field': $reason",
-            cause = error
+            cause = error,
         )
     }
 }
 
-/** The headers of all [sources], without the ones that carry a credential when they go to a [foreign] origin. */
-private fun headersFor(foreign: Boolean, vararg sources: Map<String, String>?): MutableMap<String, String> {
+/**
+ * The headers of all [sources], without the ones that carry a credential when they go to a
+ * [foreign] origin.
+ */
+private fun headersFor(
+    foreign: Boolean,
+    vararg sources: Map<String, String>?,
+): MutableMap<String, String> {
     val headers = headersOf(*sources)
     if (foreign) headers.keys.removeAll { it.lowercase() in CREDENTIAL_HEADERS }
     return headers
@@ -1071,14 +1196,15 @@ private fun headersFor(foreign: Boolean, vararg sources: Map<String, String>?): 
 /** Whether [path] is a link the API returned (a next page) that leaves the origin of [baseUrl]. */
 private fun leavesOrigin(baseUrl: String, path: String): Boolean {
     val link = path.startsWith("http://") || path.startsWith("https://")
-    return link && baseUrl.toHttpUrlOrNull()?.let(::originOf) != path.toHttpUrlOrNull()?.let(::originOf)
+    return link &&
+        baseUrl.toHttpUrlOrNull()?.let(::originOf) != path.toHttpUrlOrNull()?.let(::originOf)
 }
 
 private fun originOf(url: HttpUrl) = Triple(url.scheme, url.host, url.port)
 
 /**
- * Follows redirects in place of OkHttp, which passes every header but
- * Authorization on to the host a redirect names, a declared API key included.
+ * Follows redirects in place of OkHttp, which passes every header but Authorization on to the host
+ * a redirect names, a declared API key included.
  */
 private object SdkClientRedirectRuntime {
     private val REDIRECT_STATUSES = setOf(300, 301, 302, 303, 307, 308)
@@ -1131,7 +1257,8 @@ private object SdkClientRedirectRuntime {
 
     private fun follow(chain: Interceptor.Chain): Response {
         val given = chain.request()
-        var request = given.newBuilder().method(given.method, given.body?.let(::BodySentOnce)).build()
+        var request =
+            given.newBuilder().method(given.method, given.body?.let(::BodySentOnce)).build()
         var response = send(chain, request)
         repeat(MAX_REDIRECTS) {
             val next = nextHop(response, request) ?: return response
@@ -1150,13 +1277,15 @@ private object SdkClientRedirectRuntime {
         if (target == null || (request.isHttps && !target.isHttps)) return null
         val foreign = originOf(target) != originOf(request.url)
 
-        val next = request.newBuilder().url(
-            if (foreign) withoutCredentialQuery(target.toString()).toHttpUrl() else target
-        )
+        val next =
+            request
+                .newBuilder()
+                .url(if (foreign) withoutCredentialQuery(target.toString()).toHttpUrl() else target)
         if (foreign) CREDENTIAL_HEADERS.forEach(next::removeHeader)
         if (request.method !in BODILESS_METHODS && response.code !in METHOD_KEEPING_STATUSES) {
             next.get()
-            listOf("Transfer-Encoding", "Content-Length", "Content-Type").forEach(next::removeHeader)
+            listOf("Transfer-Encoding", "Content-Length", "Content-Type")
+                .forEach(next::removeHeader)
         }
         return next.build()
     }
@@ -1177,14 +1306,20 @@ private fun simpleHeaderText(value: Any?, explode: Boolean, scalarText: (Any) ->
     return if (node.isContainerNode) simpleValue(node, explode) else scalarText(present)
 }
 
-private fun cookiePairs(name: String, value: Any?, explode: Boolean, scalarText: (Any) -> String): List<String> {
+private fun cookiePairs(
+    name: String,
+    value: Any?,
+    explode: Boolean,
+    scalarText: (Any) -> String,
+): List<String> {
     val present = plainValue(value) ?: return emptyList()
     val node = SdkClient.mapper.valueToTree<JsonNode>(present)
     return when {
         explode && node.isArray -> node.map { "$name=${encodeComponent(simpleValue(it, false))}" }
-        explode && node.isObject -> node.properties().map { (key, member) ->
-            "$key=${encodeComponent(simpleValue(member, false))}"
-        }
+        explode && node.isObject ->
+            node.properties().map { (key, member) ->
+                "$key=${encodeComponent(simpleValue(member, false))}"
+            }
         node.isContainerNode -> listOf("$name=${encodeComponent(simpleValue(node, false))}")
         else -> listOf("$name=${encodeComponent(scalarText(present))}")
     }
@@ -1194,68 +1329,83 @@ private fun buildUrl(base: String, path: String, queryParams: Map<String, Any?>)
     val baseClean = base.trimEnd('/')
     val pathClean = if (path.startsWith("/")) path else "/$path"
     // Absolute URLs (used by url-style pagination follow links) bypass the base URL.
-    val url = when {
-        leavesOrigin(base, path) -> withoutCredentialQuery(path)
-        path.startsWith("http://") || path.startsWith("https://") -> path
-        else -> "$baseClean$pathClean"
-    }
+    val url =
+        when {
+            leavesOrigin(base, path) -> withoutCredentialQuery(path)
+            path.startsWith("http://") || path.startsWith("https://") -> path
+            else -> "$baseClean$pathClean"
+        }
 
     val encoded = mutableListOf<String>()
     for ((name, raw) in queryParams) {
         val descriptor = raw as? SdkClient.QueryValue ?: SdkClient.QueryValue(raw, "form", true)
         val value = plainValue(descriptor.value) ?: continue
-        val delimiter = when (descriptor.style) {
-            "spaceDelimited" -> " "
-            "pipeDelimited" -> "|"
-            else -> ","
-        }
-        val items = when (value) {
-            is Iterable<*> -> value.map { SdkClient.parameterWireValue(it, descriptor.format) }
-            is Array<*> -> value.map { SdkClient.parameterWireValue(it, descriptor.format) }
-            else -> null
-        }
-        val pairs = when {
-            descriptor.style == "deepObject" -> bracketPairs(name, SdkClient.mapper.valueToTree<JsonNode>(value))
-            items == null -> objectQueryPairs(name, value, descriptor, delimiter) ?: listOf(
-                name to SdkClient.parameterWireValue(value, descriptor.format)
-            )
-            descriptor.explode -> items.map { name to it }
-            else -> listOf(name to items.joinToString(delimiter))
-        }
+        val delimiter =
+            when (descriptor.style) {
+                "spaceDelimited" -> " "
+                "pipeDelimited" -> "|"
+                else -> ","
+            }
+        val items =
+            when (value) {
+                is Iterable<*> -> value.map { SdkClient.parameterWireValue(it, descriptor.format) }
+                is Array<*> -> value.map { SdkClient.parameterWireValue(it, descriptor.format) }
+                else -> null
+            }
+        val pairs =
+            when {
+                descriptor.style == "deepObject" ->
+                    bracketPairs(name, SdkClient.mapper.valueToTree<JsonNode>(value))
+                items == null ->
+                    objectQueryPairs(name, value, descriptor, delimiter)
+                        ?: listOf(name to SdkClient.parameterWireValue(value, descriptor.format))
+                descriptor.explode -> items.map { name to it }
+                else -> listOf(name to items.joinToString(delimiter))
+            }
         for ((key, item) in pairs) {
             encoded += "${URLEncoder.encode(key, "UTF-8")}=${URLEncoder.encode(item, "UTF-8")}"
         }
     }
-    return if (encoded.isEmpty()) url else "$url${if (url.contains('?')) '&' else '?'}${encoded.joinToString("&")}"
+    return if (encoded.isEmpty()) url
+    else "$url${if (url.contains('?')) '&' else '?'}${encoded.joinToString("&")}"
 }
 
 /**
- * The pairs of a value in `deepObject` style: `name[key]=value` for an object,
- * `name[]=value` for a list, and `name[0][key]=value` for a list of objects.
+ * The pairs of a value in `deepObject` style: `name[key]=value` for an object, `name[]=value` for a
+ * list, and `name[0][key]=value` for a list of objects.
  */
-private fun bracketPairs(name: String, node: JsonNode): List<Pair<String, String>> = when {
-    node.isObject -> node.properties().flatMap { (key, member) -> bracketPairs("$name[$key]", member) }
-    node.isArray -> {
-        val numbered = node.any { it.isContainerNode }
-        node.flatMapIndexed { index, item -> bracketPairs("$name[${if (numbered) index else ""}]", item) }
+private fun bracketPairs(name: String, node: JsonNode): List<Pair<String, String>> =
+    when {
+        node.isObject ->
+            node.properties().flatMap { (key, member) -> bracketPairs("$name[$key]", member) }
+        node.isArray -> {
+            val numbered = node.any { it.isContainerNode }
+            node.flatMapIndexed { index, item ->
+                bracketPairs("$name[${if (numbered) index else ""}]", item)
+            }
+        }
+        node.isNull -> emptyList()
+        else -> listOf(name to simpleValue(node, false))
     }
-    node.isNull -> emptyList()
-    else -> listOf(name to simpleValue(node, false))
-}
 
 /**
- * An object query value's pairs: one per member (exploded form), or its
- * members and values joined. Null for any other value.
+ * An object query value's pairs: one per member (exploded form), or its members and values joined.
+ * Null for any other value.
  */
 private fun objectQueryPairs(
     name: String,
     value: Any,
     descriptor: SdkClient.QueryValue,
-    delimiter: String
+    delimiter: String,
 ): List<Pair<String, String>>? {
     if (
-        value is CharSequence || value is Number || value is Boolean || value is Enum<*> || value is Temporal
-    ) return null
+        value is CharSequence ||
+            value is Number ||
+            value is Boolean ||
+            value is Enum<*> ||
+            value is Temporal
+    )
+        return null
     val node = SdkClient.mapper.valueToTree<JsonNode>(value).takeIf { it.isObject } ?: return null
     return objectNodePairs(name, node, descriptor, delimiter)
 }
@@ -1264,7 +1414,7 @@ private fun objectNodePairs(
     name: String,
     node: JsonNode,
     descriptor: SdkClient.QueryValue,
-    delimiter: String
+    delimiter: String,
 ): List<Pair<String, String>> {
     val pairs = mutableListOf<Pair<String, String>>()
     val joined = mutableListOf<String>()
@@ -1279,21 +1429,26 @@ private fun objectNodePairs(
     return pairs
 }
 
-private fun simpleValue(node: JsonNode, explode: Boolean): String = when {
-    node.isArray -> node.joinToString(",") { simpleValue(it, false) }
-    node.isObject -> node.properties().joinToString(",") { (key, member) ->
-        key + (if (explode) "=" else ",") + simpleValue(member, false)
+private fun simpleValue(node: JsonNode, explode: Boolean): String =
+    when {
+        node.isArray -> node.joinToString(",") { simpleValue(it, false) }
+        node.isObject ->
+            node.properties().joinToString(",") { (key, member) ->
+                key + (if (explode) "=" else ",") + simpleValue(member, false)
+            }
+        node.isValueNode -> SdkClient.parameterWireValue(node)
+        else -> node.toString()
     }
-    node.isValueNode -> SdkClient.parameterWireValue(node)
-    else -> node.toString()
-}
 
 // A second Cookie joins the first, so an apiKey cookie and the operation's
 // cookies travel together.
 private fun putHeader(headers: MutableMap<String, String>, name: String, value: String) {
-    val cookieKey = headers.keys.firstOrNull { it.equals(name, ignoreCase = true) }
-        ?.takeIf { name.equals("Cookie", ignoreCase = true) }
-    if (cookieKey != null) headers[cookieKey] = "${headers[cookieKey]}; $value" else headers[name] = value
+    val cookieKey =
+        headers.keys
+            .firstOrNull { it.equals(name, ignoreCase = true) }
+            ?.takeIf { name.equals("Cookie", ignoreCase = true) }
+    if (cookieKey != null) headers[cookieKey] = "${headers[cookieKey]}; $value"
+    else headers[name] = value
 }
 
 private fun headersOf(vararg sources: Map<String, String>?): MutableMap<String, String> {
@@ -1313,8 +1468,8 @@ private object SdkClientHeaderRuntime {
 
     /** The value the first of [sources] gives the header [name], in any case. */
     private fun headerNamed(name: String, vararg sources: Map<String, String>?): String? =
-        sources.firstNotNullOfOrNull {
-            source -> source?.entries?.firstOrNull { it.key.equals(name, ignoreCase = true) }?.value
+        sources.firstNotNullOfOrNull { source ->
+            source?.entries?.firstOrNull { it.key.equals(name, ignoreCase = true) }?.value
         }
 
     /**
@@ -1327,7 +1482,8 @@ private object SdkClientHeaderRuntime {
         return when {
             options?.idempotencyKey != null -> options.idempotencyKey.ifEmpty { null }
             given != null -> given
-            policy.enabled && spec.method.uppercase() in policy.methods -> UUID.randomUUID().toString()
+            policy.enabled && spec.method.uppercase() in policy.methods ->
+                UUID.randomUUID().toString()
             else -> null
         }
     }
@@ -1346,13 +1502,14 @@ private object SdkClientHeaderRuntime {
             throw SdkValidationException(
                 name,
                 "header",
-                "Validation failed for header '$name': its name or value is not allowed"
+                "Validation failed for header '$name': its name or value is not allowed",
             )
         }
     }
 }
 
-private fun encodeComponent(text: String): String = URLEncoder.encode(text, StandardCharsets.UTF_8).replace("+", "%20")
+private fun encodeComponent(text: String): String =
+    URLEncoder.encode(text, StandardCharsets.UTF_8).replace("+", "%20")
 
 private fun flattenHeaders(response: Response): Map<String, String> {
     val out = HashMap<String, String>()
@@ -1373,23 +1530,35 @@ private object SdkClientBodyRuntime {
     // ByteArray values, sent as file parts, and a nested object is a JSON part.
     fun formFields(body: Any?, contentType: String, mapper: ObjectMapper): Any? {
         if (
-            !contentType.startsWith(MULTIPART) && !contentType.startsWith("application/x-www-form-urlencoded")
-        ) return body
+            !contentType.startsWith(MULTIPART) &&
+                !contentType.startsWith("application/x-www-form-urlencoded")
+        )
+            return body
         return when (body) {
-            null, is Map<*, *>, is ByteArray, is String -> body
+            null,
+            is Map<*, *>,
+            is ByteArray,
+            is String -> body
             else -> {
                 // A field the model leaves null is unset, so it is left out: as a part
                 // a server reads it as the text "null" (OpenAI's image edit `background`).
-                val fields = mapper.convertValue(body, object : TypeReference<LinkedHashMap<String, Any?>>() {})
-                    .filterValues { it != null }
+                val fields =
+                    mapper
+                        .convertValue(
+                            body,
+                            object : TypeReference<LinkedHashMap<String, Any?>>() {},
+                        )
+                        .filterValues { it != null }
                 if (!contentType.startsWith(MULTIPART)) {
                     fields
                 } else {
                     fields.mapValues { (_, value) ->
-                        if (value is Map<*, *>) SdkClient.MultipartPart(
-                            mapper.writeValueAsBytes(value),
-                            "application/json"
-                        ) else value
+                        if (value is Map<*, *>)
+                            SdkClient.MultipartPart(
+                                mapper.writeValueAsBytes(value),
+                                "application/json",
+                            )
+                        else value
                     }
                 }
             }
@@ -1410,13 +1579,16 @@ private object SdkClientBodyRuntime {
                 formFields(withNulls(spec), spec.contentType, mapper),
                 spec.operationId,
                 spec.contentType,
-                mapper
+                mapper,
             ),
             spec,
             mapper,
         )
 
-    /** The body without the fields the caller left out, except those `RequestOptions.nullFields` sends as null. */
+    /**
+     * The body without the fields the caller left out, except those `RequestOptions.nullFields`
+     * sends as null.
+     */
     private fun withNulls(spec: SdkClient.RequestSpec): Any? {
         val fields = spec.body as? Map<*, *> ?: emptyMap<Any?, Any?>()
         val nulls = spec.options?.nullFields.orEmpty()
@@ -1425,11 +1597,12 @@ private object SdkClientBodyRuntime {
             throw SdkValidationException(
                 unknown,
                 "nullFields",
-                "RequestOptions.nullFields names '$unknown', which is no optional body field left out of this call"
+                "RequestOptions.nullFields names '$unknown', which is no optional body field left out of this call",
             )
         }
         if (spec.body !is Map<*, *>) return spec.body
-        return fields.filter { (key, value) -> value !== SdkClient.Omitted || key in nulls }
+        return fields
+            .filter { (key, value) -> value !== SdkClient.Omitted || key in nulls }
             .mapValues { (_, value) -> value.takeUnless { it === SdkClient.Omitted } }
     }
 
@@ -1441,8 +1614,11 @@ private object SdkClientBodyRuntime {
     ): Any? {
         val names = spec.bracketFields
         if (
-            names.isEmpty() || body !is Map<*, *> || !spec.contentType.startsWith("application/x-www-form-urlencoded")
-        ) return body
+            names.isEmpty() ||
+                body !is Map<*, *> ||
+                !spec.contentType.startsWith("application/x-www-form-urlencoded")
+        )
+            return body
         val fields = LinkedHashMap<Any?, Any?>()
         for ((key, value) in body) {
             if (key !in names) {
@@ -1470,11 +1646,12 @@ private object SdkClientBodyRuntime {
             return fields
         }
         val json = contentType.startsWith("application/json") || contentType.contains("+json")
-        val fields = if (json && body != null && body !is ByteArray) {
-            mapper.valueToTree<JsonNode>(body) as? ObjectNode
-        } else {
-            null
-        }
+        val fields =
+            if (json && body != null && body !is ByteArray) {
+                mapper.valueToTree<JsonNode>(body) as? ObjectNode
+            } else {
+                null
+            }
         if (fields == null) return body
         val value = mapper.valueToTree<JsonNode>(selector.value)
         if (selector.streaming) fields.set<JsonNode>(selector.name, value)
@@ -1482,14 +1659,15 @@ private object SdkClientBodyRuntime {
         return fields
     }
 
-    private val jsonSequenceMediaTypes = setOf(
-        "application/x-ndjson",
-        "application/ndjson",
-        "application/jsonl",
-        "application/json-lines",
-        "application/x-jsonlines",
-        "application/json-seq",
-    )
+    private val jsonSequenceMediaTypes =
+        setOf(
+            "application/x-ndjson",
+            "application/ndjson",
+            "application/jsonl",
+            "application/json-lines",
+            "application/x-jsonlines",
+            "application/json-seq",
+        )
 
     fun encodeTextBody(body: Any, contentType: String, mapper: ObjectMapper): String {
         val mediaType = contentType.substringBefore(';').trim().lowercase()
@@ -1501,8 +1679,10 @@ private object SdkClientBodyRuntime {
                     separator + mapper.writeValueAsString(record) + "\n"
                 }
             }
-            mediaType == "application/json" || mediaType.endsWith("+json") -> mapper.writeValueAsString(body)
-            mediaType == "application/x-www-form-urlencoded" && body is Map<*, *> -> encodeForm(body, mapper)
+            mediaType == "application/json" || mediaType.endsWith("+json") ->
+                mapper.writeValueAsString(body)
+            mediaType == "application/x-www-form-urlencoded" && body is Map<*, *> ->
+                encodeForm(body, mapper)
             plainValue(body) is String || body is Number || body is Boolean || body is Enum<*> ->
                 plainValue(body).toString()
             // A structured body under a media type with no encoder of its own (XML,
@@ -1515,14 +1695,17 @@ private object SdkClientBodyRuntime {
         fields.entries
             .flatMap { (key, value) ->
                 val plain = plainValue(value)
-                val values = if (plain is Iterable<*>) plain.filterNotNull() else listOfNotNull(plain)
+                val values =
+                    if (plain is Iterable<*>) plain.filterNotNull() else listOfNotNull(plain)
                 values.map { item ->
                     val node = mapper.valueToTree<JsonNode>(item)
                     // A structured value in a form is its JSON text.
-                    val text = if (node.isContainerNode) node.toString() else SdkClient.parameterWireValue(item)
+                    val text =
+                        if (node.isContainerNode) node.toString()
+                        else SdkClient.parameterWireValue(item)
                     URLEncoder.encode(
                         key.toString(),
-                        StandardCharsets.UTF_8
+                        StandardCharsets.UTF_8,
                     ) + "=" + URLEncoder.encode(text, StandardCharsets.UTF_8)
                 }
             }
@@ -1533,16 +1716,19 @@ private object SdkClientBodyRuntime {
         val isMultipart = multipartBody != null && contentType.startsWith("multipart/form-data")
         val boundary =
             if (isMultipart) "octri-" + UUID.randomUUID().toString().replace("-", "") else null
-        val bytes = when {
-            isMultipart -> encodeMultipart(multipartBody, boundary!!)
-            body is ByteArray -> body
-            else -> null
-        }
-        val effectiveContentType = if (isMultipart) "multipart/form-data; boundary=$boundary" else contentType
-        val payload = when {
-            body == null || isMultipart || body is ByteArray -> null
-            else -> encodeTextBody(body, contentType, mapper)
-        }
+        val bytes =
+            when {
+                isMultipart -> encodeMultipart(multipartBody, boundary!!)
+                body is ByteArray -> body
+                else -> null
+            }
+        val effectiveContentType =
+            if (isMultipart) "multipart/form-data; boundary=$boundary" else contentType
+        val payload =
+            when {
+                body == null || isMultipart || body is ByteArray -> null
+                else -> encodeTextBody(body, contentType, mapper)
+            }
         return EncodedRequestBody(effectiveContentType, payload, bytes)
     }
 
@@ -1559,13 +1745,29 @@ private object SdkClientBodyRuntime {
             val bytes: ByteArray
             when (value) {
                 is SdkClient.UploadFile -> {
-                    filename = value.filename; contentType = value.contentType; bytes = value.data
+                    filename = value.filename
+                    contentType = value.contentType
+                    bytes = value.data
                 }
-                is SdkClient.MultipartPart -> { filename = null; contentType = value.contentType; bytes = value.data }
-                is ByteArray -> { filename = key; contentType = "application/octet-stream"; bytes = value }
-                null -> { filename = null; contentType = null; bytes = "null".toByteArray() }
+                is SdkClient.MultipartPart -> {
+                    filename = null
+                    contentType = value.contentType
+                    bytes = value.data
+                }
+                is ByteArray -> {
+                    filename = key
+                    contentType = "application/octet-stream"
+                    bytes = value
+                }
+                null -> {
+                    filename = null
+                    contentType = null
+                    bytes = "null".toByteArray()
+                }
                 else -> {
-                    filename = null; contentType = null; bytes = SdkClient.parameterWireValue(value).toByteArray()
+                    filename = null
+                    contentType = null
+                    bytes = SdkClient.parameterWireValue(value).toByteArray()
                 }
             }
             out.write("--$boundary\r\n".toByteArray())
@@ -1600,30 +1802,37 @@ private object SdkClientErrorRuntime {
         val endpoint = logging.endpoint
         if (!logging.enabled || endpoint == null) return error
         try {
-            val errorInfo = linkedMapOf<String, Any?>(
-                "name" to (error::class.simpleName ?: "SdkException"),
-                "message" to error.message,
-                "stack" to error.stackTraceToString(),
-            )
+            val errorInfo =
+                linkedMapOf<String, Any?>(
+                    "name" to (error::class.simpleName ?: "SdkException"),
+                    "message" to error.message,
+                    "stack" to error.stackTraceToString(),
+                )
             buildFrames(error).takeIf { it.isNotEmpty() }?.let { errorInfo["frames"] = it }
-            val payload = linkedMapOf<String, Any?>(
-                "eventId" to UUID.randomUUID().toString(),
-                "timestamp" to Instant.now().toString(),
-                "level" to "error",
-                "operationId" to operationId,
-                "method" to method,
-                "path" to path,
-                "error" to errorInfo,
-            )
+            val payload =
+                linkedMapOf<String, Any?>(
+                    "eventId" to UUID.randomUUID().toString(),
+                    "timestamp" to Instant.now().toString(),
+                    "level" to "error",
+                    "operationId" to operationId,
+                    "method" to method,
+                    "path" to path,
+                    "error" to errorInfo,
+                )
             error.statusCode?.let { payload["statusCode"] = it }
             error.requestId?.let { payload["requestId"] = it }
             logging.environment?.let { payload["environment"] = it }
             logging.release?.let { payload["release"] = it }
             logging.user?.let { payload["user"] = it }
             logging.tags?.let { payload["tags"] = it }
-            val builder = Request.Builder()
-                .url(endpoint)
-                .post(mapper.writeValueAsString(sanitizeTelemetry(payload, logging.filterPii)).toRequestBody(jsonType))
+            val builder =
+                Request.Builder()
+                    .url(endpoint)
+                    .post(
+                        mapper
+                            .writeValueAsString(sanitizeTelemetry(payload, logging.filterPii))
+                            .toRequestBody(jsonType)
+                    )
             logging.apiKey?.let { builder.header("Authorization", "Bearer $it") }
             val call = client.newCall(builder.build())
             Thread {
@@ -1632,7 +1841,9 @@ private object SdkClientErrorRuntime {
                 } catch (_: Exception) {
                     // Logging failures must never mask the originating error.
                 }
-            }.apply { isDaemon = true }.start()
+            }
+                .apply { isDaemon = true }
+                .start()
         } catch (_: Exception) {
             // Logging failures must never mask the originating error.
         }
@@ -1641,7 +1852,17 @@ private object SdkClientErrorRuntime {
 
     private fun frameInApp(className: String?): Boolean {
         if (className == null) return false
-        return listOf("java.", "javax.", "jdk.", "sun.", "com.sun.", "kotlin.", "kotlinx.", "jakarta.", "org.junit.")
+        return listOf(
+                "java.",
+                "javax.",
+                "jdk.",
+                "sun.",
+                "com.sun.",
+                "kotlin.",
+                "kotlinx.",
+                "jakarta.",
+                "org.junit.",
+            )
             .none { className.startsWith(it) }
     }
 
@@ -1660,57 +1881,75 @@ private object SdkClientErrorRuntime {
         return null
     }
 
-    private fun buildFrames(error: Throwable): List<Map<String, Any?>> = error.stackTrace.map { element ->
-        val frame = linkedMapOf<String, Any?>(
-            "function" to "${element.className}.${element.methodName}",
-            "filename" to element.fileName,
-            "lineno" to element.lineNumber,
-            "inApp" to frameInApp(element.className),
-        )
-        val lines = readSource(element.className, element.fileName)
-        val lineNumber = element.lineNumber
-        if (lines != null && lineNumber in 1..lines.size) {
-            val index = lineNumber - 1
-            frame["contextLine"] = lines[index]
-            val pre = lines.subList(maxOf(0, index - STACK_CONTEXT_LINES), index)
-            val post = lines.subList(index + 1, minOf(lines.size, index + 1 + STACK_CONTEXT_LINES))
-            if (pre.isNotEmpty()) frame["preContext"] = pre.toList()
-            if (post.isNotEmpty()) frame["postContext"] = post.toList()
+    private fun buildFrames(error: Throwable): List<Map<String, Any?>> =
+        error.stackTrace.map { element ->
+            val frame =
+                linkedMapOf<String, Any?>(
+                    "function" to "${element.className}.${element.methodName}",
+                    "filename" to element.fileName,
+                    "lineno" to element.lineNumber,
+                    "inApp" to frameInApp(element.className),
+                )
+            val lines = readSource(element.className, element.fileName)
+            val lineNumber = element.lineNumber
+            if (lines != null && lineNumber in 1..lines.size) {
+                val index = lineNumber - 1
+                frame["contextLine"] = lines[index]
+                val pre = lines.subList(maxOf(0, index - STACK_CONTEXT_LINES), index)
+                val post =
+                    lines.subList(index + 1, minOf(lines.size, index + 1 + STACK_CONTEXT_LINES))
+                if (pre.isNotEmpty()) frame["preContext"] = pre.toList()
+                if (post.isNotEmpty()) frame["postContext"] = post.toList()
+            }
+            frame
         }
-        frame
-    }
 }
 
 /** Opens and reads the connection of a stream. */
 private object SdkClientStreamRuntime {
     private const val BUFFER_BYTES = 8192
 
-    private val alarms =
-        Executors.newSingleThreadScheduledExecutor { task ->
-            Thread(task, "sdk-stream-timeout").apply { isDaemon = true }
-        }
+    private val alarms = Executors.newSingleThreadScheduledExecutor { task ->
+        Thread(task, "sdk-stream-timeout").apply { isDaemon = true }
+    }
 
     /** The answer to [request], once it starts within [timeout]. */
     fun open(client: OkHttpClient, request: Request, timeout: Duration): Response {
         val call = client.newBuilder().readTimeout(Duration.ZERO).build().newCall(request)
         val late = AtomicBoolean()
-        val alarm = alarms.schedule({ late.set(true); call.cancel() }, timeout.toMillis(), TimeUnit.MILLISECONDS)
+        val alarm =
+            alarms.schedule(
+                {
+                    late.set(true)
+                    call.cancel()
+                },
+                timeout.toMillis(),
+                TimeUnit.MILLISECONDS,
+            )
         try {
             return call.execute()
         } catch (error: IOException) {
-            throw if (late.get()) SdkTimeoutException(timeout, cause = error) else SdkNetworkException(error)
+            throw if (late.get()) SdkTimeoutException(timeout, cause = error)
+            else SdkNetworkException(error)
         } finally {
             alarm.cancel(false)
         }
     }
 
-    fun events(source: BufferedSource, spec: SdkClient.RequestSpec): Sequence<SdkClient.SdkStreamEvent> {
+    fun events(
+        source: BufferedSource,
+        spec: SdkClient.RequestSpec,
+    ): Sequence<SdkClient.SdkStreamEvent> {
         val input = source.inputStream()
-        val events = when (spec.streamFormat) {
-            "chunked" -> rawStreamEvents(input, spec.chunkDomain)
-            "ndjson" -> ndjsonStreamEvents(BufferedReader(InputStreamReader(input, StandardCharsets.UTF_8)))
-            else -> sseStreamEvents(input)
-        }
+        val events =
+            when (spec.streamFormat) {
+                "chunked" -> rawStreamEvents(input, spec.chunkDomain)
+                "ndjson" ->
+                    ndjsonStreamEvents(
+                        BufferedReader(InputStreamReader(input, StandardCharsets.UTF_8))
+                    )
+                else -> sseStreamEvents(input)
+            }
         return sequence {
             source.use {
                 val remaining = events.iterator()
@@ -1739,7 +1978,10 @@ private object SdkClientStreamRuntime {
     }
 }
 
-private fun rawStreamEvents(input: InputStream, chunkDomain: String): Sequence<SdkClient.SdkStreamEvent> = sequence {
+private fun rawStreamEvents(
+    input: InputStream,
+    chunkDomain: String,
+): Sequence<SdkClient.SdkStreamEvent> = sequence {
     val buffer = ByteArray(8192)
     while (true) {
         val size = input.read(buffer)
@@ -1750,10 +1992,11 @@ private fun rawStreamEvents(input: InputStream, chunkDomain: String): Sequence<S
     }
 }
 
-private fun ndjsonStreamEvents(reader: BufferedReader): Sequence<SdkClient.SdkStreamEvent> = sequence {
-    while (true) {
-        val line = reader.readLine() ?: break
-        // trim() also drops the RS that starts a JSON text sequence record.
-        if (line.isNotBlank()) yield(SdkClient.SdkStreamEvent("message", line.trim()))
+private fun ndjsonStreamEvents(reader: BufferedReader): Sequence<SdkClient.SdkStreamEvent> =
+    sequence {
+        while (true) {
+            val line = reader.readLine() ?: break
+            // trim() also drops the RS that starts a JSON text sequence record.
+            if (line.isNotBlank()) yield(SdkClient.SdkStreamEvent("message", line.trim()))
+        }
     }
-}

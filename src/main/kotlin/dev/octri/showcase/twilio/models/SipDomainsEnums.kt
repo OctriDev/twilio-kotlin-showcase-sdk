@@ -6,14 +6,14 @@ package dev.octri.showcase.twilio.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`.
- */
-class CreateSipDomainsVoiceFallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateSipDomainsVoiceFallbackMethodEnum && value == other.value
+/** The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`. */
+class CreateSipDomainsVoiceFallbackMethodEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateSipDomainsVoiceFallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -22,18 +22,18 @@ class CreateSipDomainsVoiceFallbackMethodEnum private constructor(
         @JvmField val POST = CreateSipDomainsVoiceFallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSipDomainsVoiceFallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSipDomainsVoiceFallbackMethodEnum(value)
     }
 }
 
-/**
- * The HTTP method we should use to call `voice_url`. Can be: `GET` or `POST`.
- */
-class CreateSipDomainsVoiceMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateSipDomainsVoiceMethodEnum && value == other.value
+/** The HTTP method we should use to call `voice_url`. Can be: `GET` or `POST`. */
+class CreateSipDomainsVoiceMethodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateSipDomainsVoiceMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -42,19 +42,19 @@ class CreateSipDomainsVoiceMethodEnum private constructor(
         @JvmField val POST = CreateSipDomainsVoiceMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSipDomainsVoiceMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSipDomainsVoiceMethodEnum(value)
     }
 }
 
-/**
- * The HTTP method we should use to call `voice_status_callback_url`. Can be: `GET` or `POST`.
- */
-class CreateSipDomainsVoiceStatusCallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The HTTP method we should use to call `voice_status_callback_url`. Can be: `GET` or `POST`. */
+class CreateSipDomainsVoiceStatusCallbackMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateSipDomainsVoiceStatusCallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -63,18 +63,19 @@ class CreateSipDomainsVoiceStatusCallbackMethodEnum private constructor(
         @JvmField val POST = CreateSipDomainsVoiceStatusCallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSipDomainsVoiceStatusCallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSipDomainsVoiceStatusCallbackMethodEnum(value)
     }
 }
 
-/**
- * The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`.
- */
-class UpdateSipDomainsVoiceFallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateSipDomainsVoiceFallbackMethodEnum && value == other.value
+/** The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`. */
+class UpdateSipDomainsVoiceFallbackMethodEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateSipDomainsVoiceFallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -83,18 +84,18 @@ class UpdateSipDomainsVoiceFallbackMethodEnum private constructor(
         @JvmField val POST = UpdateSipDomainsVoiceFallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateSipDomainsVoiceFallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateSipDomainsVoiceFallbackMethodEnum(value)
     }
 }
 
-/**
- * The HTTP method we should use to call `voice_url`
- */
-class UpdateSipDomainsVoiceMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateSipDomainsVoiceMethodEnum && value == other.value
+/** The HTTP method we should use to call `voice_url` */
+class UpdateSipDomainsVoiceMethodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateSipDomainsVoiceMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -103,19 +104,19 @@ class UpdateSipDomainsVoiceMethodEnum private constructor(
         @JvmField val POST = UpdateSipDomainsVoiceMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateSipDomainsVoiceMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateSipDomainsVoiceMethodEnum(value)
     }
 }
 
-/**
- * The HTTP method we should use to call `voice_status_callback_url`. Can be: `GET` or `POST`.
- */
-class UpdateSipDomainsVoiceStatusCallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The HTTP method we should use to call `voice_status_callback_url`. Can be: `GET` or `POST`. */
+class UpdateSipDomainsVoiceStatusCallbackMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateSipDomainsVoiceStatusCallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -124,6 +125,7 @@ class UpdateSipDomainsVoiceStatusCallbackMethodEnum private constructor(
         @JvmField val POST = UpdateSipDomainsVoiceStatusCallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateSipDomainsVoiceStatusCallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateSipDomainsVoiceStatusCallbackMethodEnum(value)
     }
 }

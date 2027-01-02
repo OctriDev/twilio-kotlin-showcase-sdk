@@ -9,85 +9,73 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.twilio.SdkResource
 
 data class ApiV2010AccountConferenceParticipant(
-    /**
-     * The SID of the Account that created the Participant resource.
-     */
+    /** The SID of the Account that created the Participant resource. */
     @JsonProperty("account_sid") val accountSid: String? = null,
-    /**
-     * The SID of the Call the Participant resource is associated with.
-     */
+    /** The SID of the Call the Participant resource is associated with. */
     @JsonProperty("call_sid") val callSid: String? = null,
     /**
-     * The user-specified label of this participant, if one was given when the participant was created. This may be used
-     * to fetch, update or delete the participant.
+     * The user-specified label of this participant, if one was given when the participant was
+     * created. This may be used to fetch, update or delete the participant.
      */
     val label: String? = null,
     /**
-     * The SID of the participant who is being `coached`. The participant being coached is the only participant who can
-     * hear the participant who is `coaching`.
+     * The SID of the participant who is being `coached`. The participant being coached is the only
+     * participant who can hear the participant who is `coaching`.
      */
     @JsonProperty("call_sid_to_coach") val callSidToCoach: String? = null,
     /**
-     * Whether the participant is coaching another call. Can be: `true` or `false`. If not present, defaults to `false`
-     * unless `call_sid_to_coach` is defined. If `true`, `call_sid_to_coach` must be defined.
+     * Whether the participant is coaching another call. Can be: `true` or `false`. If not present,
+     * defaults to `false` unless `call_sid_to_coach` is defined. If `true`, `call_sid_to_coach`
+     * must be defined.
      */
     val coaching: Boolean? = null,
-    /**
-     * The SID of the conference the participant is in.
-     */
+    /** The SID of the conference the participant is in. */
     @JsonProperty("conference_sid") val conferenceSid: String? = null,
-    /**
-     * The date and time in GMT that the resource was created specified in RFC 2822 format.
-     */
+    /** The date and time in GMT that the resource was created specified in RFC 2822 format. */
     @JsonProperty("date_created") val dateCreated: String? = null,
-    /**
-     * The date and time in GMT that the resource was last updated specified in RFC 2822 format.
-     */
+    /** The date and time in GMT that the resource was last updated specified in RFC 2822 format. */
     @JsonProperty("date_updated") val dateUpdated: String? = null,
     /**
-     * Whether the conference ends when the participant leaves. Can be: `true` or `false` and the default is `false`. If
-     * `true`, the conference ends and all other participants drop out when the participant leaves.
+     * Whether the conference ends when the participant leaves. Can be: `true` or `false` and the
+     * default is `false`. If `true`, the conference ends and all other participants drop out when
+     * the participant leaves.
      */
     @JsonProperty("end_conference_on_exit") val endConferenceOnExit: Boolean? = null,
-    /**
-     * Whether the participant is muted. Can be `true` or `false`.
-     */
+    /** Whether the participant is muted. Can be `true` or `false`. */
     val muted: Boolean? = null,
-    /**
-     * Whether the participant is on hold. Can be `true` or `false`.
-     */
+    /** Whether the participant is on hold. Can be `true` or `false`. */
     val hold: Boolean? = null,
     /**
-     * Whether the conference starts when the participant joins the conference, if it has not already started. Can be:
-     * `true` or `false` and the default is `true`. If `false` and the conference has not started, the participant is
-     * muted and hears background music until another participant starts the conference.
+     * Whether the conference starts when the participant joins the conference, if it has not
+     * already started. Can be: `true` or `false` and the default is `true`. If `false` and the
+     * conference has not started, the participant is muted and hears background music until another
+     * participant starts the conference.
      */
     @JsonProperty("start_conference_on_enter") val startConferenceOnEnter: Boolean? = null,
     /**
-     * The status of the participant's call in a session. Can be: `queued`, `connecting`, `ringing`, `connected`,
-     * `complete`, or `failed`.
+     * The status of the participant's call in a session. Can be: `queued`, `connecting`, `ringing`,
+     * `connected`, `complete`, or `failed`.
      */
     val status: ParticipantEnumStatus? = null,
     /**
-     * The wait time in milliseconds before participant's call is placed. Only available in the response to a create
-     * participant request.
+     * The wait time in milliseconds before participant's call is placed. Only available in the
+     * response to a create participant request.
      */
     @JsonProperty("queue_time") val queueTime: String? = null,
-    /**
-     * The URI of the resource, relative to `api.twilio.com`.
-     */
-    val uri: String? = null
+    /** The URI of the resource, relative to `api.twilio.com`. */
+    val uri: String? = null,
 ) : SdkResource()
 
 /**
- * The status of the participant's call in a session. Can be: `queued`, `connecting`, `ringing`, `connected`,
- * `complete`, or `failed`.
+ * The status of the participant's call in a session. Can be: `queued`, `connecting`, `ringing`,
+ * `connected`, `complete`, or `failed`.
  */
-class ParticipantEnumStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ParticipantEnumStatus && value == other.value
+class ParticipantEnumStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ParticipantEnumStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -100,6 +88,7 @@ class ParticipantEnumStatus private constructor(
         @JvmField val FAILED = ParticipantEnumStatus("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ParticipantEnumStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = ParticipantEnumStatus(value)
     }
 }

@@ -28,37 +28,42 @@ object Queues {
         @JsonProperty("previous_page_uri") val previousPageUri: String? = null,
         val start: Long? = null,
         val uri: String? = null,
-        val queues: List<ApiV2010AccountQueue>? = null
+        val queues: List<ApiV2010AccountQueue>? = null,
     ) : SdkResource()
 
     /**
-     * Retrieves a queue identified by its SID. Use `AccountSid` and `Sid` to identify the account and queue to
-     * retrieve.
+     * Retrieves a queue identified by its SID. Use `AccountSid` and `Sid` to identify the account
+     * and queue to retrieve.
      *
      * Fetch an instance of a queue identified by the QueueSid
      *
-     * @param accountSid The SID of the Account that created the Queue resource to
-     *   fetch.
-     * @param sid The Twilio-provided string that uniquely identifies the Queue
-     *   resource to fetch
+     * @param accountSid The SID of the Account that created the Queue resource to fetch.
+     * @param sid The Twilio-provided string that uniquely identifies the Queue resource to fetch
      */
     suspend fun fetchQueues(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountQueue {
         return fetchQueuesWithRawResponse(clientConfig, accountSid, sid, options).data
     }
 
-    /** [fetchQueues], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [fetchQueues], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun fetchQueuesWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountQueue> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -72,25 +77,24 @@ object Queues {
                     "/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
                 operationId = "fetchQueues",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates the name or maximum size of a queue. Use `AccountSid` and `Sid` to identify the queue, and supply
-     * `FriendlyName`, `MaxSize`, or both to change its settings. The response contains the updated queue object.
+     * Updates the name or maximum size of a queue. Use `AccountSid` and `Sid` to identify the
+     * queue, and supply `FriendlyName`, `MaxSize`, or both to change its settings. The response
+     * contains the updated queue object.
      *
      * Update the queue with the new parameters
      *
-     * @param accountSid The SID of the Account that created the Queue resource to
-     *   update.
-     * @param sid The Twilio-provided string that uniquely identifies the Queue
-     *   resource to update
-     * @param friendlyName A descriptive string that you created to describe this
-     *   resource. It can be up to 64 characters long.
-     * @param maxSize The maximum number of calls allowed to be in the queue. The
-     *   default is 1000. The maximum is 5000.
+     * @param accountSid The SID of the Account that created the Queue resource to update.
+     * @param sid The Twilio-provided string that uniquely identifies the Queue resource to update
+     * @param friendlyName A descriptive string that you created to describe this resource. It can
+     *   be up to 64 characters long.
+     * @param maxSize The maximum number of calls allowed to be in the queue. The default is 1000.
+     *   The maximum is 5000.
      */
     suspend fun updateQueues(
         clientConfig: ClientConfig,
@@ -98,21 +102,36 @@ object Queues {
         sid: String,
         friendlyName: String? = null,
         maxSize: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountQueue {
-        return updateQueuesWithRawResponse(clientConfig, accountSid, sid, friendlyName, maxSize, options).data
+        return updateQueuesWithRawResponse(
+                clientConfig,
+                accountSid,
+                sid,
+                friendlyName,
+                maxSize,
+                options,
+            )
+            .data
     }
 
-    /** [updateQueues], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateQueues], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateQueuesWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
         friendlyName: String? = null,
         maxSize: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountQueue> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -125,45 +144,51 @@ object Queues {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/Queues" +
                     "/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "FriendlyName" to SdkClient.omitIfNull(friendlyName),
-                    "MaxSize" to SdkClient.omitIfNull(maxSize)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "FriendlyName" to SdkClient.omitIfNull(friendlyName),
+                        "MaxSize" to SdkClient.omitIfNull(maxSize),
+                    ),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "updateQueues",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes an empty queue from an account. Use `AccountSid` and `Sid` to identify the account and queue; the queue
-     * must be empty before you remove it.
+     * Deletes an empty queue from an account. Use `AccountSid` and `Sid` to identify the account
+     * and queue; the queue must be empty before you remove it.
      *
      * Remove an empty queue
      *
-     * @param accountSid The SID of the Account that created the Queue resource to
-     *   delete.
-     * @param sid The Twilio-provided string that uniquely identifies the Queue
-     *   resource to delete
+     * @param accountSid The SID of the Account that created the Queue resource to delete.
+     * @param sid The Twilio-provided string that uniquely identifies the Queue resource to delete
      */
     suspend fun deleteQueues(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteQueuesWithRawResponse(clientConfig, accountSid, sid, options).data
     }
 
-    /** [deleteQueues], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteQueues], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteQueuesWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -178,21 +203,20 @@ object Queues {
                 config = clientConfig,
                 operationId = "deleteQueues",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists queues belonging to an account. Use `PageSize` to control the number of queues per page and `Page` or
-     * `PageToken` to navigate the results.
+     * Lists queues belonging to an account. Use `PageSize` to control the number of queues per page
+     * and `Page` or `PageToken` to navigate the results.
      *
      * Retrieve a list of queues belonging to the account used to make the request
      *
-     * @param accountSid The SID of the Account that created the Queue resources to
-     *   read.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the Queue resources to read.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -202,25 +226,44 @@ object Queues {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListQueuesResponse {
-        return listQueuesWithRawResponse(clientConfig, accountSid, pageSize, page, pageToken, options).data
+        return listQueuesWithRawResponse(
+                clientConfig,
+                accountSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
-    /** [listQueues], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listQueues], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listQueuesWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListQueuesResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -233,27 +276,27 @@ object Queues {
                 "/2010-04-01/Accounts" +
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/Queues.json",
                 config = clientConfig,
-                query = mapOf(
-                    "PageSize" to SdkClient.queryValue(pageSize),
-                    "Page" to SdkClient.queryValue(page),
-                    "PageToken" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "PageSize" to SdkClient.queryValue(pageSize),
+                        "Page" to SdkClient.queryValue(page),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listQueues",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists queues belonging to an account. Use `PageSize` to control the number of queues per page and `Page` or
-     * `PageToken` to navigate the results.
+     * Lists queues belonging to an account. Use `PageSize` to control the number of queues per page
+     * and `Page` or `PageToken` to navigate the results.
      *
      * Retrieve a list of queues belonging to the account used to make the request
      *
-     * @param accountSid The SID of the Account that created the Queue resources to
-     *   read.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the Queue resources to read.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -263,7 +306,7 @@ object Queues {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountQueue> =
         sdkItems(listQueuesPages(clientConfig, accountSid, pageSize, page, pageToken, options))
 
@@ -274,64 +317,78 @@ object Queues {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListQueuesResponse, ApiV2010AccountQueue>> = sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listQueuesWithRawResponse(
-                clientConfig,
-                accountSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<ListQueuesResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listQueues",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.queues.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListQueuesResponse, ApiV2010AccountQueue>> =
+        sdkPages(null as String?) { position ->
+            val response =
+                if (position == null)
+                    listQueuesWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<ListQueuesResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listQueues",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.queues.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a queue for an account. Supply `FriendlyName` to describe the queue; `MaxSize` controls the number of
-     * calls it can hold and defaults to 1000 when omitted. The response contains the created queue and its generated
-     * SID.
+     * Creates a queue for an account. Supply `FriendlyName` to describe the queue; `MaxSize`
+     * controls the number of calls it can hold and defaults to 1000 when omitted. The response
+     * contains the created queue and its generated SID.
      *
      * Create a queue
      *
      * @param accountSid The SID of the Account that will create the resource.
-     * @param friendlyName A descriptive string that you created to describe this
-     *   resource. It can be up to 64 characters long.
-     * @param maxSize The maximum number of calls allowed to be in the queue. The
-     *   default is 1000. The maximum is 5000.
+     * @param friendlyName A descriptive string that you created to describe this resource. It can
+     *   be up to 64 characters long.
+     * @param maxSize The maximum number of calls allowed to be in the queue. The default is 1000.
+     *   The maximum is 5000.
      */
     suspend fun createQueues(
         clientConfig: ClientConfig,
         accountSid: String,
         friendlyName: String,
         maxSize: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountQueue {
-        return createQueuesWithRawResponse(clientConfig, accountSid, friendlyName, maxSize, options).data
+        return createQueuesWithRawResponse(clientConfig, accountSid, friendlyName, maxSize, options)
+            .data
     }
 
-    /** [createQueues], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createQueues], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createQueuesWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         friendlyName: String,
         maxSize: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountQueue> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         return SdkClient.request<ApiV2010AccountQueue>(
@@ -340,12 +397,15 @@ object Queues {
                 "/2010-04-01/Accounts" +
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/Queues.json",
                 config = clientConfig,
-                body = SdkClient.bodyMap("FriendlyName" to friendlyName, "MaxSize" to SdkClient.omitIfNull(maxSize)),
+                body =
+                    SdkClient.bodyMap(
+                        "FriendlyName" to friendlyName,
+                        "MaxSize" to SdkClient.omitIfNull(maxSize),
+                    ),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "createQueues",
-                options = options
+                options = options,
             )
         )
     }
-
 }

@@ -10,8 +10,8 @@ import kotlinx.coroutines.flow.Flow
 
 class ConferencesRecordingsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists recordings associated with a conference. Use the date filter to narrow results and the page parameters to
-     * navigate through the conference's recordings.
+     * Lists recordings associated with a conference. Use the date filter to narrow results and the
+     * page parameters to navigate through the conference's recordings.
      *
      * Retrieve a list of recordings belonging to the call used to make the request
      */
@@ -24,25 +24,26 @@ class ConferencesRecordingsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.conferences.ConferencesRecordings.ListConferencesRecordingsResponse {
-        return dev.octri.showcase.twilio.methods.conferences.ConferencesRecordings.listConferencesRecordings(
-            clientConfig,
-            accountSid,
-            conferenceSid,
-            dateCreated,
-            dateCreated2,
-            dateCreated3,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.conferences.ConferencesRecordings
+            .listConferencesRecordings(
+                clientConfig,
+                accountSid,
+                conferenceSid,
+                dateCreated,
+                dateCreated2,
+                dateCreated3,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists recordings associated with a conference. Use the date filter to narrow results and the page parameters to
-     * navigate through the conference's recordings.
+     * Lists recordings associated with a conference. Use the date filter to narrow results and the
+     * page parameters to navigate through the conference's recordings.
      *
      * Retrieve a list of recordings belonging to the call used to make the request
      */
@@ -55,25 +56,26 @@ class ConferencesRecordingsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountConferenceConferenceRecording> {
-        return dev.octri.showcase.twilio.methods.conferences.ConferencesRecordings.listConferencesRecordingsPaginated(
-            clientConfig,
-            accountSid,
-            conferenceSid,
-            dateCreated,
-            dateCreated2,
-            dateCreated3,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.conferences.ConferencesRecordings
+            .listConferencesRecordingsPaginated(
+                clientConfig,
+                accountSid,
+                conferenceSid,
+                dateCreated,
+                dateCreated2,
+                dateCreated3,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists recordings associated with a conference. Use the date filter to narrow results and the page parameters to
-     * navigate through the conference's recordings.
+     * Lists recordings associated with a conference. Use the date filter to narrow results and the
+     * page parameters to navigate through the conference's recordings.
      *
      * Retrieve a list of recordings belonging to the call used to make the request
      */
@@ -86,28 +88,35 @@ class ConferencesRecordingsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.conferences.ConferencesRecordings.ListConferencesRecordingsResponse, ApiV2010AccountConferenceConferenceRecording>> {
-        return dev.octri.showcase.twilio.methods.conferences.ConferencesRecordings.listConferencesRecordingsPages(
-            clientConfig,
-            accountSid,
-            conferenceSid,
-            dateCreated,
-            dateCreated2,
-            dateCreated3,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.conferences.ConferencesRecordings.ListConferencesRecordingsResponse,
+            ApiV2010AccountConferenceConferenceRecording,
+        >
+    > {
+        return dev.octri.showcase.twilio.methods.conferences.ConferencesRecordings
+            .listConferencesRecordingsPages(
+                clientConfig,
+                accountSid,
+                conferenceSid,
+                dateCreated,
+                dateCreated2,
+                dateCreated3,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Updates the status of a conference recording and, when pausing it, can control how the pause is recorded. Supply
-     * `Status` to select the recording state; use `Twilio.CURRENT` as `Sid` to target the active recording.
+     * Updates the status of a conference recording and, when pausing it, can control how the pause
+     * is recorded. Supply `Status` to select the recording state; use `Twilio.CURRENT` as `Sid` to
+     * target the active recording.
      *
-     * Changes the status of the recording to paused, stopped, or in-progress. Note: To use `Twilio.CURRENT`, pass it as
-     * recording sid.
+     * Changes the status of the recording to paused, stopped, or in-progress. Note: To use
+     * `Twilio.CURRENT`, pass it as recording sid.
      */
     suspend fun update(
         accountSid: String,
@@ -115,22 +124,23 @@ class ConferencesRecordingsNamespace(private val clientConfig: ClientConfig) {
         sid: String,
         status: ConferenceRecordingEnumStatus,
         pauseBehavior: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountConferenceConferenceRecording {
-        return dev.octri.showcase.twilio.methods.conferences.ConferencesRecordings.updateConferencesRecordings(
-            clientConfig,
-            accountSid,
-            conferenceSid,
-            sid,
-            status,
-            pauseBehavior,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.conferences.ConferencesRecordings
+            .updateConferencesRecordings(
+                clientConfig,
+                accountSid,
+                conferenceSid,
+                sid,
+                status,
+                pauseBehavior,
+                options,
+            )
     }
 
     /**
-     * Retrieves a specific recording associated with a conference. Provide the account, conference, and recording
-     * identifiers to identify the recording resource.
+     * Retrieves a specific recording associated with a conference. Provide the account, conference,
+     * and recording identifiers to identify the recording resource.
      *
      * Fetch an instance of a recording for a call
      */
@@ -138,41 +148,54 @@ class ConferencesRecordingsNamespace(private val clientConfig: ClientConfig) {
         accountSid: String,
         conferenceSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountConferenceConferenceRecording {
-        return dev.octri.showcase.twilio.methods.conferences.ConferencesRecordings.fetchConferencesRecordings(
-            clientConfig,
-            accountSid,
-            conferenceSid,
-            sid,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.conferences.ConferencesRecordings
+            .fetchConferencesRecordings(
+                clientConfig,
+                accountSid,
+                conferenceSid,
+                sid,
+                options,
+            )
     }
 
     /**
-     * Deletes a recording associated with a conference from the account. Provide the account, conference, and recording
-     * identifiers to specify the resource to remove.
+     * Deletes a recording associated with a conference from the account. Provide the account,
+     * conference, and recording identifiers to specify the resource to remove.
      *
      * Delete a recording from your account
      */
-    suspend fun delete(accountSid: String, conferenceSid: String, sid: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.twilio.methods.conferences.ConferencesRecordings.deleteConferencesRecordings(
-            clientConfig,
-            accountSid,
-            conferenceSid,
-            sid,
-            options
-        )
+    suspend fun delete(
+        accountSid: String,
+        conferenceSid: String,
+        sid: String,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.twilio.methods.conferences.ConferencesRecordings
+            .deleteConferencesRecordings(
+                clientConfig,
+                accountSid,
+                conferenceSid,
+                sid,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ConferencesRecordingsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ConferencesRecordingsNamespace], returning the [SdkResponse] envelope
+     * around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists recordings associated with a conference. Use the date filter to narrow results and the page parameters
-         * to navigate through the conference's recordings.
+         * Lists recordings associated with a conference. Use the date filter to narrow results and
+         * the page parameters to navigate through the conference's recordings.
          *
          * Retrieve a list of recordings belonging to the call used to make the request
          */
@@ -185,28 +208,32 @@ class ConferencesRecordingsNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.conferences.ConferencesRecordings.ListConferencesRecordingsResponse> {
-            return dev.octri.showcase.twilio.methods.conferences.ConferencesRecordings.listConferencesRecordingsWithRawResponse(
-                clientConfig,
-                accountSid,
-                conferenceSid,
-                dateCreated,
-                dateCreated2,
-                dateCreated3,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.conferences.ConferencesRecordings.ListConferencesRecordingsResponse
+        > {
+            return dev.octri.showcase.twilio.methods.conferences.ConferencesRecordings
+                .listConferencesRecordingsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    conferenceSid,
+                    dateCreated,
+                    dateCreated2,
+                    dateCreated3,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
 
         /**
-         * Updates the status of a conference recording and, when pausing it, can control how the pause is recorded.
-         * Supply `Status` to select the recording state; use `Twilio.CURRENT` as `Sid` to target the active recording.
+         * Updates the status of a conference recording and, when pausing it, can control how the
+         * pause is recorded. Supply `Status` to select the recording state; use `Twilio.CURRENT` as
+         * `Sid` to target the active recording.
          *
-         * Changes the status of the recording to paused, stopped, or in-progress. Note: To use `Twilio.CURRENT`, pass
-         * it as recording sid.
+         * Changes the status of the recording to paused, stopped, or in-progress. Note: To use
+         * `Twilio.CURRENT`, pass it as recording sid.
          */
         suspend fun update(
             accountSid: String,
@@ -214,22 +241,23 @@ class ConferencesRecordingsNamespace(private val clientConfig: ClientConfig) {
             sid: String,
             status: ConferenceRecordingEnumStatus,
             pauseBehavior: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountConferenceConferenceRecording> {
-            return dev.octri.showcase.twilio.methods.conferences.ConferencesRecordings.updateConferencesRecordingsWithRawResponse(
-                clientConfig,
-                accountSid,
-                conferenceSid,
-                sid,
-                status,
-                pauseBehavior,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.conferences.ConferencesRecordings
+                .updateConferencesRecordingsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    conferenceSid,
+                    sid,
+                    status,
+                    pauseBehavior,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a specific recording associated with a conference. Provide the account, conference, and recording
-         * identifiers to identify the recording resource.
+         * Retrieves a specific recording associated with a conference. Provide the account,
+         * conference, and recording identifiers to identify the recording resource.
          *
          * Fetch an instance of a recording for a call
          */
@@ -237,20 +265,21 @@ class ConferencesRecordingsNamespace(private val clientConfig: ClientConfig) {
             accountSid: String,
             conferenceSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountConferenceConferenceRecording> {
-            return dev.octri.showcase.twilio.methods.conferences.ConferencesRecordings.fetchConferencesRecordingsWithRawResponse(
-                clientConfig,
-                accountSid,
-                conferenceSid,
-                sid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.conferences.ConferencesRecordings
+                .fetchConferencesRecordingsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    conferenceSid,
+                    sid,
+                    options,
+                )
         }
 
         /**
-         * Deletes a recording associated with a conference from the account. Provide the account, conference, and
-         * recording identifiers to specify the resource to remove.
+         * Deletes a recording associated with a conference from the account. Provide the account,
+         * conference, and recording identifiers to specify the resource to remove.
          *
          * Delete a recording from your account
          */
@@ -258,16 +287,16 @@ class ConferencesRecordingsNamespace(private val clientConfig: ClientConfig) {
             accountSid: String,
             conferenceSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.twilio.methods.conferences.ConferencesRecordings.deleteConferencesRecordingsWithRawResponse(
-                clientConfig,
-                accountSid,
-                conferenceSid,
-                sid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.conferences.ConferencesRecordings
+                .deleteConferencesRecordingsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    conferenceSid,
+                    sid,
+                    options,
+                )
         }
-
     }
 }

@@ -7,14 +7,16 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * The HTTP method we should use to call `recording_status_callback`. Can be: `GET` or `POST` and the default is `POST`.
+ * The HTTP method we should use to call `recording_status_callback`. Can be: `GET` or `POST` and
+ * the default is `POST`.
  */
-class CreateCallsRecordingsRecordingStatusCallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateCallsRecordingsRecordingStatusCallbackMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateCallsRecordingsRecordingStatusCallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -23,6 +25,7 @@ class CreateCallsRecordingsRecordingStatusCallbackMethodEnum private constructor
         @JvmField val POST = CreateCallsRecordingsRecordingStatusCallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateCallsRecordingsRecordingStatusCallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateCallsRecordingsRecordingStatusCallbackMethodEnum(value)
     }
 }

@@ -29,42 +29,55 @@ object Recordings {
         @JsonProperty("previous_page_uri") val previousPageUri: String? = null,
         val start: Long? = null,
         val uri: String? = null,
-        val recordings: List<ApiV2010AccountRecording>? = null
+        val recordings: List<ApiV2010AccountRecording>? = null,
     ) : SdkResource()
 
     /**
-     * Retrieves a recording by its SID. Set `IncludeSoftDeleted` to include metadata for recordings that have been
-     * deleted; that metadata is retained for 40 days.
+     * Retrieves a recording by its SID. Set `IncludeSoftDeleted` to include metadata for recordings
+     * that have been deleted; that metadata is retained for 40 days.
      *
      * Fetch an instance of a recording
      *
-     * @param accountSid The SID of the Account that created the Recording resource
-     *   to fetch.
-     * @param sid The Twilio-provided string that uniquely identifies the Recording
-     *   resource to fetch.
-     * @param includeSoftDeleted A boolean parameter indicating whether to retrieve
-     *   soft deleted recordings or not. Recordings metadata are kept after deletion
-     *   for a retention period of 40 days.
+     * @param accountSid The SID of the Account that created the Recording resource to fetch.
+     * @param sid The Twilio-provided string that uniquely identifies the Recording resource to
+     *   fetch.
+     * @param includeSoftDeleted A boolean parameter indicating whether to retrieve soft deleted
+     *   recordings or not. Recordings metadata are kept after deletion for a retention period of 40
+     *   days.
      */
     suspend fun fetchRecordings(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
         includeSoftDeleted: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountRecording {
-        return fetchRecordingsWithRawResponse(clientConfig, accountSid, sid, includeSoftDeleted, options).data
+        return fetchRecordingsWithRawResponse(
+                clientConfig,
+                accountSid,
+                sid,
+                includeSoftDeleted,
+                options,
+            )
+            .data
     }
 
-    /** [fetchRecordings], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [fetchRecordings], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun fetchRecordingsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
         includeSoftDeleted: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountRecording> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -77,41 +90,47 @@ object Recordings {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/Recordings" +
                     "/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
-                query = mapOf("IncludeSoftDeleted" to
-                        SdkClient.queryValue(includeSoftDeleted)),
+                query = mapOf("IncludeSoftDeleted" to SdkClient.queryValue(includeSoftDeleted)),
                 operationId = "fetchRecordings",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes a recording from an account. Use `AccountSid` and `Sid` to identify the account and recording to remove.
+     * Deletes a recording from an account. Use `AccountSid` and `Sid` to identify the account and
+     * recording to remove.
      *
      * Delete a recording from your account
      *
-     * @param accountSid The SID of the Account that created the Recording resources
-     *   to delete.
-     * @param sid The Twilio-provided string that uniquely identifies the Recording
-     *   resource to delete.
+     * @param accountSid The SID of the Account that created the Recording resources to delete.
+     * @param sid The Twilio-provided string that uniquely identifies the Recording resource to
+     *   delete.
      */
     suspend fun deleteRecordings(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteRecordingsWithRawResponse(clientConfig, accountSid, sid, options).data
     }
 
-    /** [deleteRecordings], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteRecordings], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteRecordingsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -126,45 +145,45 @@ object Recordings {
                 config = clientConfig,
                 operationId = "deleteRecordings",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists recordings belonging to the account identified by `AccountSid`. Filter results by creation date, call,
-     * conference, or soft-deletion status, and use `PageSize` and `PageToken` to control pagination.
+     * Lists recordings belonging to the account identified by `AccountSid`. Filter results by
+     * creation date, call, conference, or soft-deletion status, and use `PageSize` and `PageToken`
+     * to control pagination.
      *
      * Retrieve a list of recordings belonging to the account used to make the request
      *
-     * @param accountSid The SID of the Account that created the Recording resources
-     *   to read.
-     * @param dateCreated Only include recordings that were created on this date.
-     *   Specify a date as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read
-     *   recordings that were created on this date. You can also specify an inequality,
-     *   such as `DateCreated<=YYYY-MM-DD`, to read recordings that were created on or
-     *   before midnight of this date, and `DateCreated>=YYYY-MM-DD` to read recordings
-     *   that were created on or after midnight of this date.
-     * @param dateCreated2 Only include recordings that were created on this date.
-     *   Specify a date as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read
-     *   recordings that were created on this date. You can also specify an inequality,
-     *   such as `DateCreated<=YYYY-MM-DD`, to read recordings that were created on or
-     *   before midnight of this date, and `DateCreated>=YYYY-MM-DD` to read recordings
-     *   that were created on or after midnight of this date.
-     * @param dateCreated3 Only include recordings that were created on this date.
-     *   Specify a date as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read
-     *   recordings that were created on this date. You can also specify an inequality,
-     *   such as `DateCreated<=YYYY-MM-DD`, to read recordings that were created on or
-     *   before midnight of this date, and `DateCreated>=YYYY-MM-DD` to read recordings
-     *   that were created on or after midnight of this date.
+     * @param accountSid The SID of the Account that created the Recording resources to read.
+     * @param dateCreated Only include recordings that were created on this date. Specify a date as
+     *   `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read recordings that were created on
+     *   this date. You can also specify an inequality, such as `DateCreated<=YYYY-MM-DD`, to read
+     *   recordings that were created on or before midnight of this date, and
+     *   `DateCreated>=YYYY-MM-DD` to read recordings that were created on or after midnight of this
+     *   date.
+     * @param dateCreated2 Only include recordings that were created on this date. Specify a date as
+     *   `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read recordings that were created on
+     *   this date. You can also specify an inequality, such as `DateCreated<=YYYY-MM-DD`, to read
+     *   recordings that were created on or before midnight of this date, and
+     *   `DateCreated>=YYYY-MM-DD` to read recordings that were created on or after midnight of this
+     *   date.
+     * @param dateCreated3 Only include recordings that were created on this date. Specify a date as
+     *   `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read recordings that were created on
+     *   this date. You can also specify an inequality, such as `DateCreated<=YYYY-MM-DD`, to read
+     *   recordings that were created on or before midnight of this date, and
+     *   `DateCreated>=YYYY-MM-DD` to read recordings that were created on or after midnight of this
+     *   date.
      * @param callSid The Call SID of the resources to read.
-     * @param conferenceSid The Conference SID that identifies the conference
-     *   associated with the recording to read.
-     * @param includeSoftDeleted A boolean parameter indicating whether to retrieve
-     *   soft deleted recordings or not. Recordings metadata are kept after deletion
-     *   for a retention period of 40 days.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param conferenceSid The Conference SID that identifies the conference associated with the
+     *   recording to read.
+     * @param includeSoftDeleted A boolean parameter indicating whether to retrieve soft deleted
+     *   recordings or not. Recordings metadata are kept after deletion for a retention period of 40
+     *   days.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -180,25 +199,29 @@ object Recordings {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListRecordingsResponse {
         return listRecordingsWithRawResponse(
-            clientConfig,
-            accountSid,
-            dateCreated,
-            dateCreated2,
-            dateCreated3,
-            callSid,
-            conferenceSid,
-            includeSoftDeleted,
-            pageSize,
-            page,
-            pageToken,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                dateCreated,
+                dateCreated2,
+                dateCreated3,
+                callSid,
+                conferenceSid,
+                includeSoftDeleted,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
-    /** [listRecordings], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listRecordings], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listRecordingsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
@@ -211,9 +234,13 @@ object Recordings {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListRecordingsResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         if (dateCreated != null) {
@@ -234,12 +261,20 @@ object Recordings {
         }
 
         if (conferenceSid != null) {
-            Validation.validateLength("ConferenceSid", conferenceSid, Validation.LengthOpts(min = 34, max = 34))
+            Validation.validateLength(
+                "ConferenceSid",
+                conferenceSid,
+                Validation.LengthOpts(min = 34, max = 34),
+            )
             Validation.validatePattern("ConferenceSid", conferenceSid, "^CF[0-9a-fA-F]{32}$")
         }
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -252,57 +287,58 @@ object Recordings {
                 "/2010-04-01/Accounts" +
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/Recordings.json",
                 config = clientConfig,
-                query = mapOf("DateCreated" to
-                        SdkClient.queryValue(dateCreated, format = "date-time"), "DateCreated<" to
-                        SdkClient.queryValue(dateCreated2, format = "date-time"), "DateCreated>" to
-                        SdkClient.queryValue(dateCreated3, format = "date-time"),
+                query =
+                    mapOf(
+                        "DateCreated" to SdkClient.queryValue(dateCreated, format = "date-time"),
+                        "DateCreated<" to SdkClient.queryValue(dateCreated2, format = "date-time"),
+                        "DateCreated>" to SdkClient.queryValue(dateCreated3, format = "date-time"),
                         "CallSid" to SdkClient.queryValue(callSid),
                         "ConferenceSid" to SdkClient.queryValue(conferenceSid),
-                        "IncludeSoftDeleted" to
-                        SdkClient.queryValue(includeSoftDeleted),
+                        "IncludeSoftDeleted" to SdkClient.queryValue(includeSoftDeleted),
                         "PageSize" to SdkClient.queryValue(pageSize),
                         "Page" to SdkClient.queryValue(page),
-                        "PageToken" to SdkClient.queryValue(pageToken)),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listRecordings",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists recordings belonging to the account identified by `AccountSid`. Filter results by creation date, call,
-     * conference, or soft-deletion status, and use `PageSize` and `PageToken` to control pagination.
+     * Lists recordings belonging to the account identified by `AccountSid`. Filter results by
+     * creation date, call, conference, or soft-deletion status, and use `PageSize` and `PageToken`
+     * to control pagination.
      *
      * Retrieve a list of recordings belonging to the account used to make the request
      *
-     * @param accountSid The SID of the Account that created the Recording resources
-     *   to read.
-     * @param dateCreated Only include recordings that were created on this date.
-     *   Specify a date as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read
-     *   recordings that were created on this date. You can also specify an inequality,
-     *   such as `DateCreated<=YYYY-MM-DD`, to read recordings that were created on or
-     *   before midnight of this date, and `DateCreated>=YYYY-MM-DD` to read recordings
-     *   that were created on or after midnight of this date.
-     * @param dateCreated2 Only include recordings that were created on this date.
-     *   Specify a date as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read
-     *   recordings that were created on this date. You can also specify an inequality,
-     *   such as `DateCreated<=YYYY-MM-DD`, to read recordings that were created on or
-     *   before midnight of this date, and `DateCreated>=YYYY-MM-DD` to read recordings
-     *   that were created on or after midnight of this date.
-     * @param dateCreated3 Only include recordings that were created on this date.
-     *   Specify a date as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read
-     *   recordings that were created on this date. You can also specify an inequality,
-     *   such as `DateCreated<=YYYY-MM-DD`, to read recordings that were created on or
-     *   before midnight of this date, and `DateCreated>=YYYY-MM-DD` to read recordings
-     *   that were created on or after midnight of this date.
+     * @param accountSid The SID of the Account that created the Recording resources to read.
+     * @param dateCreated Only include recordings that were created on this date. Specify a date as
+     *   `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read recordings that were created on
+     *   this date. You can also specify an inequality, such as `DateCreated<=YYYY-MM-DD`, to read
+     *   recordings that were created on or before midnight of this date, and
+     *   `DateCreated>=YYYY-MM-DD` to read recordings that were created on or after midnight of this
+     *   date.
+     * @param dateCreated2 Only include recordings that were created on this date. Specify a date as
+     *   `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read recordings that were created on
+     *   this date. You can also specify an inequality, such as `DateCreated<=YYYY-MM-DD`, to read
+     *   recordings that were created on or before midnight of this date, and
+     *   `DateCreated>=YYYY-MM-DD` to read recordings that were created on or after midnight of this
+     *   date.
+     * @param dateCreated3 Only include recordings that were created on this date. Specify a date as
+     *   `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read recordings that were created on
+     *   this date. You can also specify an inequality, such as `DateCreated<=YYYY-MM-DD`, to read
+     *   recordings that were created on or before midnight of this date, and
+     *   `DateCreated>=YYYY-MM-DD` to read recordings that were created on or after midnight of this
+     *   date.
      * @param callSid The Call SID of the resources to read.
-     * @param conferenceSid The Conference SID that identifies the conference
-     *   associated with the recording to read.
-     * @param includeSoftDeleted A boolean parameter indicating whether to retrieve
-     *   soft deleted recordings or not. Recordings metadata are kept after deletion
-     *   for a retention period of 40 days.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param conferenceSid The Conference SID that identifies the conference associated with the
+     *   recording to read.
+     * @param includeSoftDeleted A boolean parameter indicating whether to retrieve soft deleted
+     *   recordings or not. Recordings metadata are kept after deletion for a retention period of 40
+     *   days.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -318,7 +354,7 @@ object Recordings {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountRecording> =
         sdkItems(
             listRecordingsPages(
@@ -333,7 +369,7 @@ object Recordings {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         )
 
@@ -350,36 +386,41 @@ object Recordings {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListRecordingsResponse, ApiV2010AccountRecording>> = sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listRecordingsWithRawResponse(
-                clientConfig,
-                accountSid,
-                dateCreated,
-                dateCreated2,
-                dateCreated3,
-                callSid,
-                conferenceSid,
-                includeSoftDeleted,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<ListRecordingsResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listRecordings",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.recordings.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListRecordingsResponse, ApiV2010AccountRecording>> =
+        sdkPages(null as String?) { position ->
+            val response =
+                if (position == null)
+                    listRecordingsWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        dateCreated,
+                        dateCreated2,
+                        dateCreated3,
+                        callSid,
+                        conferenceSid,
+                        includeSoftDeleted,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<ListRecordingsResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listRecordings",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.recordings.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 }

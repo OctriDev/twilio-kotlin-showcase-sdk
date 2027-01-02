@@ -8,16 +8,22 @@ import dev.octri.showcase.twilio.models.ApiV2010Account
 import kotlinx.coroutines.flow.Flow
 
 class AccountsNamespace(private val clientConfig: ClientConfig) {
-    /**
-     * Create a new Twilio Subaccount from the account making the request
-     */
-    suspend fun create(friendlyName: String? = null, options: RequestOptions? = null): ApiV2010Account {
-        return dev.octri.showcase.twilio.methods.Accounts.createAccounts(clientConfig, friendlyName, options)
+    /** Create a new Twilio Subaccount from the account making the request */
+    suspend fun create(
+        friendlyName: String? = null,
+        options: RequestOptions? = null,
+    ): ApiV2010Account {
+        return dev.octri.showcase.twilio.methods.Accounts.createAccounts(
+            clientConfig,
+            friendlyName,
+            options,
+        )
     }
 
     /**
-     * Lists account resources associated with the account used to make the request. Filter by exact `FriendlyName` or
-     * by `Status`, and use `PageSize`, `Page`, and `PageToken` to control pagination.
+     * Lists account resources associated with the account used to make the request. Filter by exact
+     * `FriendlyName` or by `Status`, and use `PageSize`, `Page`, and `PageToken` to control
+     * pagination.
      *
      * Retrieves a collection of Accounts belonging to the account used to make the request
      */
@@ -27,7 +33,7 @@ class AccountsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.Accounts.ListAccountsResponse {
         return dev.octri.showcase.twilio.methods.Accounts.listAccounts(
             clientConfig,
@@ -36,13 +42,14 @@ class AccountsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists account resources associated with the account used to make the request. Filter by exact `FriendlyName` or
-     * by `Status`, and use `PageSize`, `Page`, and `PageToken` to control pagination.
+     * Lists account resources associated with the account used to make the request. Filter by exact
+     * `FriendlyName` or by `Status`, and use `PageSize`, `Page`, and `PageToken` to control
+     * pagination.
      *
      * Retrieves a collection of Accounts belonging to the account used to make the request
      */
@@ -52,7 +59,7 @@ class AccountsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010Account> {
         return dev.octri.showcase.twilio.methods.Accounts.listAccountsPaginated(
             clientConfig,
@@ -61,13 +68,14 @@ class AccountsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists account resources associated with the account used to make the request. Filter by exact `FriendlyName` or
-     * by `Status`, and use `PageSize`, `Page`, and `PageToken` to control pagination.
+     * Lists account resources associated with the account used to make the request. Filter by exact
+     * `FriendlyName` or by `Status`, and use `PageSize`, `Page`, and `PageToken` to control
+     * pagination.
      *
      * Retrieves a collection of Accounts belonging to the account used to make the request
      */
@@ -77,8 +85,10 @@ class AccountsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.Accounts.ListAccountsResponse, ApiV2010Account>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<dev.octri.showcase.twilio.methods.Accounts.ListAccountsResponse, ApiV2010Account>
+    > {
         return dev.octri.showcase.twilio.methods.Accounts.listAccountsPages(
             clientConfig,
             friendlyName,
@@ -86,13 +96,13 @@ class AccountsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a specific account by its Account SID. Supply `Sid` as a 34-character account identifier beginning with
-     * `AC` followed by 32 hexadecimal characters.
+     * Retrieves a specific account by its Account SID. Supply `Sid` as a 34-character account
+     * identifier beginning with `AC` followed by 32 hexadecimal characters.
      *
      * Fetch the account specified by the provided Account Sid
      */
@@ -101,8 +111,8 @@ class AccountsNamespace(private val clientConfig: ClientConfig) {
     }
 
     /**
-     * Updates properties of a specific account. Supply `FriendlyName`, `Status`, or both to change the account; a 409
-     * response indicates that another request modified the account concurrently.
+     * Updates properties of a specific account. Supply `FriendlyName`, `Status`, or both to change
+     * the account; a 409 response indicates that another request modified the account concurrently.
      *
      * Modify the properties of a given Account
      */
@@ -110,39 +120,44 @@ class AccountsNamespace(private val clientConfig: ClientConfig) {
         sid: String,
         friendlyName: String? = null,
         status: AccountEnumStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010Account {
         return dev.octri.showcase.twilio.methods.Accounts.updateAccounts(
             clientConfig,
             sid,
             friendlyName,
             status,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [AccountsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [AccountsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
-        /**
-         * Create a new Twilio Subaccount from the account making the request
-         */
+        /** Create a new Twilio Subaccount from the account making the request */
         suspend fun create(
             friendlyName: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010Account> {
             return dev.octri.showcase.twilio.methods.Accounts.createAccountsWithRawResponse(
                 clientConfig,
                 friendlyName,
-                options
+                options,
             )
         }
 
         /**
-         * Lists account resources associated with the account used to make the request. Filter by exact `FriendlyName`
-         * or by `Status`, and use `PageSize`, `Page`, and `PageToken` to control pagination.
+         * Lists account resources associated with the account used to make the request. Filter by
+         * exact `FriendlyName` or by `Status`, and use `PageSize`, `Page`, and `PageToken` to
+         * control pagination.
          *
          * Retrieves a collection of Accounts belonging to the account used to make the request
          */
@@ -152,7 +167,7 @@ class AccountsNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.twilio.methods.Accounts.ListAccountsResponse> {
             return dev.octri.showcase.twilio.methods.Accounts.listAccountsWithRawResponse(
                 clientConfig,
@@ -161,23 +176,31 @@ class AccountsNamespace(private val clientConfig: ClientConfig) {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a specific account by its Account SID. Supply `Sid` as a 34-character account identifier beginning
-         * with `AC` followed by 32 hexadecimal characters.
+         * Retrieves a specific account by its Account SID. Supply `Sid` as a 34-character account
+         * identifier beginning with `AC` followed by 32 hexadecimal characters.
          *
          * Fetch the account specified by the provided Account Sid
          */
-        suspend fun fetch(sid: String, options: RequestOptions? = null): SdkResponse<ApiV2010Account> {
-            return dev.octri.showcase.twilio.methods.Accounts.fetchAccountsWithRawResponse(clientConfig, sid, options)
+        suspend fun fetch(
+            sid: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<ApiV2010Account> {
+            return dev.octri.showcase.twilio.methods.Accounts.fetchAccountsWithRawResponse(
+                clientConfig,
+                sid,
+                options,
+            )
         }
 
         /**
-         * Updates properties of a specific account. Supply `FriendlyName`, `Status`, or both to change the account; a
-         * 409 response indicates that another request modified the account concurrently.
+         * Updates properties of a specific account. Supply `FriendlyName`, `Status`, or both to
+         * change the account; a 409 response indicates that another request modified the account
+         * concurrently.
          *
          * Modify the properties of a given Account
          */
@@ -185,16 +208,15 @@ class AccountsNamespace(private val clientConfig: ClientConfig) {
             sid: String,
             friendlyName: String? = null,
             status: AccountEnumStatus? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010Account> {
             return dev.octri.showcase.twilio.methods.Accounts.updateAccountsWithRawResponse(
                 clientConfig,
                 sid,
                 friendlyName,
                 status,
-                options
+                options,
             )
         }
-
     }
 }

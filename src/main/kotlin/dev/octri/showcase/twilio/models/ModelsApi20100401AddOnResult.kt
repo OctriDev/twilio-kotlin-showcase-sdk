@@ -9,58 +9,41 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.twilio.SdkResource
 
 data class ApiV2010AccountRecordingRecordingAddOnResult(
-    /**
-     * The unique string that that we created to identify the Recording AddOnResult resource.
-     */
+    /** The unique string that that we created to identify the Recording AddOnResult resource. */
     val sid: String? = null,
-    /**
-     * The SID of the Account that created the Recording AddOnResult resource.
-     */
+    /** The SID of the Account that created the Recording AddOnResult resource. */
     @JsonProperty("account_sid") val accountSid: String? = null,
     /**
-     * The status of the result. Can be: `canceled`, `completed`, `deleted`, `failed`, `in-progress`, `init`,
-     * `processing`, `queued`.
+     * The status of the result. Can be: `canceled`, `completed`, `deleted`, `failed`,
+     * `in-progress`, `init`, `processing`, `queued`.
      */
     val status: RecordingAddOnResultEnumStatus? = null,
-    /**
-     * The SID of the Add-on to which the result belongs.
-     */
+    /** The SID of the Add-on to which the result belongs. */
     @JsonProperty("add_on_sid") val addOnSid: String? = null,
-    /**
-     * The SID of the Add-on configuration.
-     */
+    /** The SID of the Add-on configuration. */
     @JsonProperty("add_on_configuration_sid") val addOnConfigurationSid: String? = null,
-    /**
-     * The date and time in GMT that the resource was created specified in RFC 2822 format.
-     */
+    /** The date and time in GMT that the resource was created specified in RFC 2822 format. */
     @JsonProperty("date_created") val dateCreated: String? = null,
-    /**
-     * The date and time in GMT that the resource was last updated specified in RFC 2822 format.
-     */
+    /** The date and time in GMT that the resource was last updated specified in RFC 2822 format. */
     @JsonProperty("date_updated") val dateUpdated: String? = null,
-    /**
-     * The date and time in GMT that the result was completed specified in RFC 2822 format.
-     */
+    /** The date and time in GMT that the result was completed specified in RFC 2822 format. */
     @JsonProperty("date_completed") val dateCompleted: String? = null,
-    /**
-     * The SID of the recording to which the AddOnResult resource belongs.
-     */
+    /** The SID of the recording to which the AddOnResult resource belongs. */
     @JsonProperty("reference_sid") val referenceSid: String? = null,
-    /**
-     * A list of related resources identified by their relative URIs.
-     */
-    @JsonProperty("subresource_uris") val subresourceUris: Map<String, Any>? = null
+    /** A list of related resources identified by their relative URIs. */
+    @JsonProperty("subresource_uris") val subresourceUris: Map<String, Any>? = null,
 ) : SdkResource()
 
 /**
- * The status of the result. Can be: `canceled`, `completed`, `deleted`, `failed`, `in-progress`, `init`, `processing`,
- * `queued`.
+ * The status of the result. Can be: `canceled`, `completed`, `deleted`, `failed`, `in-progress`,
+ * `init`, `processing`, `queued`.
  */
-class RecordingAddOnResultEnumStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RecordingAddOnResultEnumStatus && value == other.value
+class RecordingAddOnResultEnumStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RecordingAddOnResultEnumStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -75,6 +58,7 @@ class RecordingAddOnResultEnumStatus private constructor(
         @JvmField val QUEUED = RecordingAddOnResultEnumStatus("queued")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RecordingAddOnResultEnumStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = RecordingAddOnResultEnumStatus(value)
     }
 }

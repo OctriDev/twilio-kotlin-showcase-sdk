@@ -10,36 +10,22 @@ data class ApiV2010AccountTokenIceServersItem(
     val credential: String? = null,
     val username: String? = null,
     val url: String? = null,
-    val urls: String? = null
+    val urls: String? = null,
 ) : SdkResource()
 
 data class ApiV2010AccountToken(
-    /**
-     * The SID of the Account that created the Token resource.
-     */
+    /** The SID of the Account that created the Token resource. */
     @JsonProperty("account_sid") val accountSid: String? = null,
-    /**
-     * The date and time in GMT that the resource was created specified in RFC 2822 format.
-     */
+    /** The date and time in GMT that the resource was created specified in RFC 2822 format. */
     @JsonProperty("date_created") val dateCreated: String? = null,
-    /**
-     * The date and time in GMT that the resource was last updated specified in RFC 2822 format.
-     */
+    /** The date and time in GMT that the resource was last updated specified in RFC 2822 format. */
     @JsonProperty("date_updated") val dateUpdated: String? = null,
-    /**
-     * An array representing the ephemeral credentials and the STUN and TURN server URIs.
-     */
+    /** An array representing the ephemeral credentials and the STUN and TURN server URIs. */
     @JsonProperty("ice_servers") val iceServers: List<ApiV2010AccountTokenIceServersItem>? = null,
-    /**
-     * The temporary password that the username will use when authenticating with Twilio.
-     */
+    /** The temporary password that the username will use when authenticating with Twilio. */
     val password: String? = null,
-    /**
-     * The duration in seconds for which the username and password are valid.
-     */
+    /** The duration in seconds for which the username and password are valid. */
     val ttl: String? = null,
-    /**
-     * The temporary username that uniquely identifies a Token.
-     */
-    val username: String? = null
+    /** The temporary username that uniquely identifies a Token. */
+    val username: String? = null,
 ) : SdkResource()

@@ -7,20 +7,12 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.twilio.SdkResource
 
 data class ApiV2010AccountKey(
-    /**
-     * The unique string that that we created to identify the Key resource.
-     */
+    /** The unique string that that we created to identify the Key resource. */
     val sid: String? = null,
-    /**
-     * The string that you assigned to describe the resource.
-     */
+    /** The string that you assigned to describe the resource. */
     @JsonProperty("friendly_name") val friendlyName: String? = null,
-    /**
-     * The date and time in GMT that the resource was created specified in RFC 2822 format.
-     */
+    /** The date and time in GMT that the resource was created specified in RFC 2822 format. */
     @JsonProperty("date_created") val dateCreated: String? = null,
-    /**
-     * The date and time in GMT that the resource was last updated specified in RFC 2822 format.
-     */
-    @JsonProperty("date_updated") val dateUpdated: String? = null
+    /** The date and time in GMT that the resource was last updated specified in RFC 2822 format. */
+    @JsonProperty("date_updated") val dateUpdated: String? = null,
 ) : SdkResource()

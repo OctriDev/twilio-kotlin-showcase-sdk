@@ -8,28 +8,29 @@ import kotlinx.coroutines.flow.Flow
 
 class OutgoingCallerIdsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves an outgoing caller ID belonging to an account. Supply the account SID and outgoing caller ID SID to
-     * identify the resource. The response includes the caller ID's phone number, friendly name, and resource metadata.
+     * Retrieves an outgoing caller ID belonging to an account. Supply the account SID and outgoing
+     * caller ID SID to identify the resource. The response includes the caller ID's phone number,
+     * friendly name, and resource metadata.
      *
      * Fetch an outgoing-caller-id belonging to the account used to make the request
      */
     suspend fun fetch(
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountOutgoingCallerId {
         return dev.octri.showcase.twilio.methods.OutgoingCallerIds.fetchOutgoingCallerIds(
             clientConfig,
             accountSid,
             sid,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the friendly name of an outgoing caller ID resource. Use `AccountSid` and `Sid` to identify the account
-     * and caller ID, and supply `FriendlyName` to change its description. The friendly name can contain up to 64
-     * characters.
+     * Updates the friendly name of an outgoing caller ID resource. Use `AccountSid` and `Sid` to
+     * identify the account and caller ID, and supply `FriendlyName` to change its description. The
+     * friendly name can contain up to 64 characters.
      *
      * Updates the caller-id
      */
@@ -37,20 +38,20 @@ class OutgoingCallerIdsNamespace(private val clientConfig: ClientConfig) {
         accountSid: String,
         sid: String,
         friendlyName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountOutgoingCallerId {
         return dev.octri.showcase.twilio.methods.OutgoingCallerIds.updateOutgoingCallerIds(
             clientConfig,
             accountSid,
             sid,
             friendlyName,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes an outgoing caller ID resource from an account. Use `AccountSid` and `Sid` to identify the account and
-     * the caller ID to remove. The caller ID SID must use the `PN` format.
+     * Deletes an outgoing caller ID resource from an account. Use `AccountSid` and `Sid` to
+     * identify the account and the caller ID to remove. The caller ID SID must use the `PN` format.
      *
      * Delete the caller-id specified from the account
      */
@@ -59,13 +60,14 @@ class OutgoingCallerIdsNamespace(private val clientConfig: ClientConfig) {
             clientConfig,
             accountSid,
             sid,
-            options
+            options,
         )
     }
 
     /**
-     * Lists outgoing caller IDs belonging to an account. Filter the results by `PhoneNumber` or `FriendlyName`, and use
-     * the page parameters to retrieve results across multiple pages. `PageSize` defaults to 50 and can be set up to 1000.
+     * Lists outgoing caller IDs belonging to an account. Filter the results by `PhoneNumber` or
+     * `FriendlyName`, and use the page parameters to retrieve results across multiple pages.
+     * `PageSize` defaults to 50 and can be set up to 1000.
      *
      * Retrieve a list of outgoing-caller-ids belonging to the account used to make the request
      */
@@ -76,7 +78,7 @@ class OutgoingCallerIdsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.OutgoingCallerIds.ListOutgoingCallerIdsResponse {
         return dev.octri.showcase.twilio.methods.OutgoingCallerIds.listOutgoingCallerIds(
             clientConfig,
@@ -86,13 +88,14 @@ class OutgoingCallerIdsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists outgoing caller IDs belonging to an account. Filter the results by `PhoneNumber` or `FriendlyName`, and use
-     * the page parameters to retrieve results across multiple pages. `PageSize` defaults to 50 and can be set up to 1000.
+     * Lists outgoing caller IDs belonging to an account. Filter the results by `PhoneNumber` or
+     * `FriendlyName`, and use the page parameters to retrieve results across multiple pages.
+     * `PageSize` defaults to 50 and can be set up to 1000.
      *
      * Retrieve a list of outgoing-caller-ids belonging to the account used to make the request
      */
@@ -103,7 +106,7 @@ class OutgoingCallerIdsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountOutgoingCallerId> {
         return dev.octri.showcase.twilio.methods.OutgoingCallerIds.listOutgoingCallerIdsPaginated(
             clientConfig,
@@ -113,13 +116,14 @@ class OutgoingCallerIdsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists outgoing caller IDs belonging to an account. Filter the results by `PhoneNumber` or `FriendlyName`, and use
-     * the page parameters to retrieve results across multiple pages. `PageSize` defaults to 50 and can be set up to 1000.
+     * Lists outgoing caller IDs belonging to an account. Filter the results by `PhoneNumber` or
+     * `FriendlyName`, and use the page parameters to retrieve results across multiple pages.
+     * `PageSize` defaults to 50 and can be set up to 1000.
      *
      * Retrieve a list of outgoing-caller-ids belonging to the account used to make the request
      */
@@ -130,8 +134,13 @@ class OutgoingCallerIdsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.OutgoingCallerIds.ListOutgoingCallerIdsResponse, ApiV2010AccountOutgoingCallerId>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.OutgoingCallerIds.ListOutgoingCallerIdsResponse,
+            ApiV2010AccountOutgoingCallerId,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.OutgoingCallerIds.listOutgoingCallerIdsPages(
             clientConfig,
             accountSid,
@@ -140,39 +149,46 @@ class OutgoingCallerIdsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [OutgoingCallerIdsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [OutgoingCallerIdsNamespace], returning the [SdkResponse] envelope around
+     * each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves an outgoing caller ID belonging to an account. Supply the account SID and outgoing caller ID SID to
-         * identify the resource. The response includes the caller ID's phone number, friendly name, and resource
-         * metadata.
+         * Retrieves an outgoing caller ID belonging to an account. Supply the account SID and
+         * outgoing caller ID SID to identify the resource. The response includes the caller ID's
+         * phone number, friendly name, and resource metadata.
          *
          * Fetch an outgoing-caller-id belonging to the account used to make the request
          */
         suspend fun fetch(
             accountSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountOutgoingCallerId> {
-            return dev.octri.showcase.twilio.methods.OutgoingCallerIds.fetchOutgoingCallerIdsWithRawResponse(
-                clientConfig,
-                accountSid,
-                sid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.OutgoingCallerIds
+                .fetchOutgoingCallerIdsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    sid,
+                    options,
+                )
         }
 
         /**
-         * Updates the friendly name of an outgoing caller ID resource. Use `AccountSid` and `Sid` to identify the
-         * account and caller ID, and supply `FriendlyName` to change its description. The friendly name can contain up
-         * to 64 characters.
+         * Updates the friendly name of an outgoing caller ID resource. Use `AccountSid` and `Sid`
+         * to identify the account and caller ID, and supply `FriendlyName` to change its
+         * description. The friendly name can contain up to 64 characters.
          *
          * Updates the caller-id
          */
@@ -180,36 +196,43 @@ class OutgoingCallerIdsNamespace(private val clientConfig: ClientConfig) {
             accountSid: String,
             sid: String,
             friendlyName: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountOutgoingCallerId> {
-            return dev.octri.showcase.twilio.methods.OutgoingCallerIds.updateOutgoingCallerIdsWithRawResponse(
-                clientConfig,
-                accountSid,
-                sid,
-                friendlyName,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.OutgoingCallerIds
+                .updateOutgoingCallerIdsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    sid,
+                    friendlyName,
+                    options,
+                )
         }
 
         /**
-         * Deletes an outgoing caller ID resource from an account. Use `AccountSid` and `Sid` to identify the account
-         * and the caller ID to remove. The caller ID SID must use the `PN` format.
+         * Deletes an outgoing caller ID resource from an account. Use `AccountSid` and `Sid` to
+         * identify the account and the caller ID to remove. The caller ID SID must use the `PN`
+         * format.
          *
          * Delete the caller-id specified from the account
          */
-        suspend fun delete(accountSid: String, sid: String, options: RequestOptions? = null): SdkResponse<Unit> {
-            return dev.octri.showcase.twilio.methods.OutgoingCallerIds.deleteOutgoingCallerIdsWithRawResponse(
-                clientConfig,
-                accountSid,
-                sid,
-                options
-            )
+        suspend fun delete(
+            accountSid: String,
+            sid: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
+            return dev.octri.showcase.twilio.methods.OutgoingCallerIds
+                .deleteOutgoingCallerIdsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    sid,
+                    options,
+                )
         }
 
         /**
-         * Lists outgoing caller IDs belonging to an account. Filter the results by `PhoneNumber` or `FriendlyName`, and
-         * use the page parameters to retrieve results across multiple pages. `PageSize` defaults to 50 and can be set
-         * up to 1000.
+         * Lists outgoing caller IDs belonging to an account. Filter the results by `PhoneNumber` or
+         * `FriendlyName`, and use the page parameters to retrieve results across multiple pages.
+         * `PageSize` defaults to 50 and can be set up to 1000.
          *
          * Retrieve a list of outgoing-caller-ids belonging to the account used to make the request
          */
@@ -220,19 +243,21 @@ class OutgoingCallerIdsNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.OutgoingCallerIds.ListOutgoingCallerIdsResponse> {
-            return dev.octri.showcase.twilio.methods.OutgoingCallerIds.listOutgoingCallerIdsWithRawResponse(
-                clientConfig,
-                accountSid,
-                phoneNumber,
-                friendlyName,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.OutgoingCallerIds.ListOutgoingCallerIdsResponse
+        > {
+            return dev.octri.showcase.twilio.methods.OutgoingCallerIds
+                .listOutgoingCallerIdsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    phoneNumber,
+                    friendlyName,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
-
     }
 }

@@ -28,47 +28,62 @@ object RecordingsAddOnResults {
         @JsonProperty("previous_page_uri") val previousPageUri: String? = null,
         val start: Long? = null,
         val uri: String? = null,
-        @JsonProperty("add_on_results") val addOnResults: List<ApiV2010AccountRecordingRecordingAddOnResult>? = null
+        @JsonProperty("add_on_results")
+        val addOnResults: List<ApiV2010AccountRecordingRecordingAddOnResult>? = null,
     ) : SdkResource()
 
     /**
-     * Retrieves an AddOnResult belonging to a recording. Use the account, recording, and result SIDs to identify the
-     * resource and inspect its status, timestamps, and related resource URIs.
+     * Retrieves an AddOnResult belonging to a recording. Use the account, recording, and result
+     * SIDs to identify the resource and inspect its status, timestamps, and related resource URIs.
      *
      * Fetch an instance of an AddOnResult
      *
-     * @param accountSid The SID of the Account that created the Recording
-     *   AddOnResult resource to fetch.
-     * @param referenceSid The SID of the recording to which the result to fetch
-     *   belongs.
-     * @param sid The Twilio-provided string that uniquely identifies the Recording
-     *   AddOnResult resource to fetch.
+     * @param accountSid The SID of the Account that created the Recording AddOnResult resource to
+     *   fetch.
+     * @param referenceSid The SID of the recording to which the result to fetch belongs.
+     * @param sid The Twilio-provided string that uniquely identifies the Recording AddOnResult
+     *   resource to fetch.
      */
     suspend fun fetchRecordingsAddOnResults(
         clientConfig: ClientConfig,
         accountSid: String,
         referenceSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountRecordingRecordingAddOnResult {
-        return fetchRecordingsAddOnResultsWithRawResponse(clientConfig, accountSid, referenceSid, sid, options).data
+        return fetchRecordingsAddOnResultsWithRawResponse(
+                clientConfig,
+                accountSid,
+                referenceSid,
+                sid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [fetchRecordingsAddOnResults], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [fetchRecordingsAddOnResults], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun fetchRecordingsAddOnResultsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         referenceSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountRecordingRecordingAddOnResult> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
-        Validation.validateLength("ReferenceSid", referenceSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "ReferenceSid",
+            referenceSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("ReferenceSid", referenceSid, "^RE[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -83,49 +98,63 @@ object RecordingsAddOnResults {
                     "/AddOnResults/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
                 operationId = "fetchRecordingsAddOnResults",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes an AddOnResult associated with a recording and purges all payloads belonging to that result. Identify the
-     * resource with its account, recording, and result SIDs before deletion.
+     * Deletes an AddOnResult associated with a recording and purges all payloads belonging to that
+     * result. Identify the resource with its account, recording, and result SIDs before deletion.
      *
      * Delete a result and purge all associated Payloads
      *
-     * @param accountSid The SID of the Account that created the Recording
-     *   AddOnResult resources to delete.
-     * @param referenceSid The SID of the recording to which the result to delete
-     *   belongs.
-     * @param sid The Twilio-provided string that uniquely identifies the Recording
-     *   AddOnResult resource to delete.
+     * @param accountSid The SID of the Account that created the Recording AddOnResult resources to
+     *   delete.
+     * @param referenceSid The SID of the recording to which the result to delete belongs.
+     * @param sid The Twilio-provided string that uniquely identifies the Recording AddOnResult
+     *   resource to delete.
      */
     suspend fun deleteRecordingsAddOnResults(
         clientConfig: ClientConfig,
         accountSid: String,
         referenceSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return deleteRecordingsAddOnResultsWithRawResponse(clientConfig, accountSid, referenceSid, sid, options).data
+        return deleteRecordingsAddOnResultsWithRawResponse(
+                clientConfig,
+                accountSid,
+                referenceSid,
+                sid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteRecordingsAddOnResults], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deleteRecordingsAddOnResults], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteRecordingsAddOnResultsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         referenceSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
-        Validation.validateLength("ReferenceSid", referenceSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "ReferenceSid",
+            referenceSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("ReferenceSid", referenceSid, "^RE[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -141,23 +170,22 @@ object RecordingsAddOnResults {
                 config = clientConfig,
                 operationId = "deleteRecordingsAddOnResults",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists AddOnResults belonging to a recording. Use `PageSize` and `PageToken` to control which results are returned
-     * and to navigate the paginated response.
+     * Lists AddOnResults belonging to a recording. Use `PageSize` and `PageToken` to control which
+     * results are returned and to navigate the paginated response.
      *
      * Retrieve a list of results belonging to the recording
      *
-     * @param accountSid The SID of the Account that created the Recording
-     *   AddOnResult resources to read.
-     * @param referenceSid The SID of the recording to which the result to read
-     *   belongs.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the Recording AddOnResult resources to
+     *   read.
+     * @param referenceSid The SID of the recording to which the result to read belongs.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -168,21 +196,23 @@ object RecordingsAddOnResults {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListRecordingsAddOnResultsResponse {
         return listRecordingsAddOnResultsWithRawResponse(
-            clientConfig,
-            accountSid,
-            referenceSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                referenceSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listRecordingsAddOnResults], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listRecordingsAddOnResults], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listRecordingsAddOnResultsWithRawResponse(
         clientConfig: ClientConfig,
@@ -191,16 +221,28 @@ object RecordingsAddOnResults {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListRecordingsAddOnResultsResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
-        Validation.validateLength("ReferenceSid", referenceSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "ReferenceSid",
+            referenceSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("ReferenceSid", referenceSid, "^RE[0-9a-fA-F]{32}$")
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -215,29 +257,29 @@ object RecordingsAddOnResults {
                     "/${SdkClient.encodePathSegment(referenceSid, name = "ReferenceSid")}" +
                     "/AddOnResults.json",
                 config = clientConfig,
-                query = mapOf(
-                    "PageSize" to SdkClient.queryValue(pageSize),
-                    "Page" to SdkClient.queryValue(page),
-                    "PageToken" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "PageSize" to SdkClient.queryValue(pageSize),
+                        "Page" to SdkClient.queryValue(page),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listRecordingsAddOnResults",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists AddOnResults belonging to a recording. Use `PageSize` and `PageToken` to control which results are returned
-     * and to navigate the paginated response.
+     * Lists AddOnResults belonging to a recording. Use `PageSize` and `PageToken` to control which
+     * results are returned and to navigate the paginated response.
      *
      * Retrieve a list of results belonging to the recording
      *
-     * @param accountSid The SID of the Account that created the Recording
-     *   AddOnResult resources to read.
-     * @param referenceSid The SID of the recording to which the result to read
-     *   belongs.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the Recording AddOnResult resources to
+     *   read.
+     * @param referenceSid The SID of the recording to which the result to read belongs.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -248,10 +290,18 @@ object RecordingsAddOnResults {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountRecordingRecordingAddOnResult> =
         sdkItems(
-            listRecordingsAddOnResultsPages(clientConfig, accountSid, referenceSid, pageSize, page, pageToken, options)
+            listRecordingsAddOnResultsPages(
+                clientConfig,
+                accountSid,
+                referenceSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
         )
 
     /** The pages of [listRecordingsAddOnResultsPaginated], each with the answer it came in. */
@@ -262,32 +312,38 @@ object RecordingsAddOnResults {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListRecordingsAddOnResultsResponse, ApiV2010AccountRecordingRecordingAddOnResult>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<ListRecordingsAddOnResultsResponse, ApiV2010AccountRecordingRecordingAddOnResult>
+    > =
         sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listRecordingsAddOnResultsWithRawResponse(
-                clientConfig,
-                accountSid,
-                referenceSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<ListRecordingsAddOnResultsResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listRecordingsAddOnResults",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.addOnResults.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
-
+            val response =
+                if (position == null)
+                    listRecordingsAddOnResultsWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        referenceSid,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<ListRecordingsAddOnResultsResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listRecordingsAddOnResults",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.addOnResults.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 }

@@ -7,15 +7,15 @@ import dev.octri.showcase.twilio.models.ApiV2010AccountAvailablePhoneNumberCount
 
 class AvailablePhoneNumbersNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists the countries for which phone numbers are available to an account. Use the returned country codes to
-     * retrieve country details or browse available numbers for a specific country.
+     * Lists the countries for which phone numbers are available to an account. Use the returned
+     * country codes to retrieve country details or browse available numbers for a specific country.
      */
     suspend fun list(
         accountSid: String,
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.ListAvailablePhoneNumbersResponse {
         return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.listAvailablePhoneNumbers(
             clientConfig,
@@ -23,30 +23,32 @@ class AvailablePhoneNumbersNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves available phone number information for a specific country. Supply the account SID and an ISO 3166-1
-     * country code to get the country name, beta status, and related available-number resources.
+     * Retrieves available phone number information for a specific country. Supply the account SID
+     * and an ISO 3166-1 country code to get the country name, beta status, and related
+     * available-number resources.
      */
     suspend fun fetch(
         accountSid: String,
         countryCode: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountAvailablePhoneNumberCountry {
         return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.fetchAvailablePhoneNumbers(
             clientConfig,
             accountSid,
             countryCode,
-            options
+            options,
         )
     }
 
     /**
-     * Lists available local phone numbers in a specified country. Filter results by capabilities, area code, location,
-     * or a matching number pattern, and use pagination parameters to browse the results.
+     * Lists available local phone numbers in a specified country. Filter results by capabilities,
+     * area code, location, or a matching number pattern, and use pagination parameters to browse
+     * the results.
      */
     suspend fun listLocal(
         accountSid: String,
@@ -72,40 +74,42 @@ class AvailablePhoneNumbersNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.ListAvailablePhoneNumbersLocalResponse {
-        return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.listAvailablePhoneNumbersLocal(
-            clientConfig,
-            accountSid,
-            countryCode,
-            areaCode,
-            contains,
-            smsEnabled,
-            mmsEnabled,
-            voiceEnabled,
-            excludeAllAddressRequired,
-            excludeLocalAddressRequired,
-            excludeForeignAddressRequired,
-            beta,
-            nearNumber,
-            nearLatLong,
-            distance,
-            inPostalCode,
-            inRegion,
-            inRateCenter,
-            inLata,
-            inLocality,
-            faxEnabled,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers
+            .listAvailablePhoneNumbersLocal(
+                clientConfig,
+                accountSid,
+                countryCode,
+                areaCode,
+                contains,
+                smsEnabled,
+                mmsEnabled,
+                voiceEnabled,
+                excludeAllAddressRequired,
+                excludeLocalAddressRequired,
+                excludeForeignAddressRequired,
+                beta,
+                nearNumber,
+                nearLatLong,
+                distance,
+                inPostalCode,
+                inRegion,
+                inRateCenter,
+                inLata,
+                inLocality,
+                faxEnabled,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists available machine-to-machine phone numbers in a specified country. Filter results by capabilities, area
-     * code, location, or a matching number pattern, and use pagination parameters to browse the results.
+     * Lists available machine-to-machine phone numbers in a specified country. Filter results by
+     * capabilities, area code, location, or a matching number pattern, and use pagination
+     * parameters to browse the results.
      */
     suspend fun listMachineToMachine(
         accountSid: String,
@@ -131,40 +135,41 @@ class AvailablePhoneNumbersNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.ListAvailablePhoneNumbersMachineToMachineResponse {
-        return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.listAvailablePhoneNumbersMachineToMachine(
-            clientConfig,
-            accountSid,
-            countryCode,
-            areaCode,
-            contains,
-            smsEnabled,
-            mmsEnabled,
-            voiceEnabled,
-            excludeAllAddressRequired,
-            excludeLocalAddressRequired,
-            excludeForeignAddressRequired,
-            beta,
-            nearNumber,
-            nearLatLong,
-            distance,
-            inPostalCode,
-            inRegion,
-            inRateCenter,
-            inLata,
-            inLocality,
-            faxEnabled,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers
+            .listAvailablePhoneNumbersMachineToMachine(
+                clientConfig,
+                accountSid,
+                countryCode,
+                areaCode,
+                contains,
+                smsEnabled,
+                mmsEnabled,
+                voiceEnabled,
+                excludeAllAddressRequired,
+                excludeLocalAddressRequired,
+                excludeForeignAddressRequired,
+                beta,
+                nearNumber,
+                nearLatLong,
+                distance,
+                inPostalCode,
+                inRegion,
+                inRateCenter,
+                inLata,
+                inLocality,
+                faxEnabled,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists available mobile phone numbers in a specified country. Filter results by capabilities, number pattern, or
-     * geographic details to find numbers that meet your requirements.
+     * Lists available mobile phone numbers in a specified country. Filter results by capabilities,
+     * number pattern, or geographic details to find numbers that meet your requirements.
      */
     suspend fun listMobile(
         accountSid: String,
@@ -190,40 +195,42 @@ class AvailablePhoneNumbersNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.ListAvailablePhoneNumbersMobileResponse {
-        return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.listAvailablePhoneNumbersMobile(
-            clientConfig,
-            accountSid,
-            countryCode,
-            areaCode,
-            contains,
-            smsEnabled,
-            mmsEnabled,
-            voiceEnabled,
-            excludeAllAddressRequired,
-            excludeLocalAddressRequired,
-            excludeForeignAddressRequired,
-            beta,
-            nearNumber,
-            nearLatLong,
-            distance,
-            inPostalCode,
-            inRegion,
-            inRateCenter,
-            inLata,
-            inLocality,
-            faxEnabled,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers
+            .listAvailablePhoneNumbersMobile(
+                clientConfig,
+                accountSid,
+                countryCode,
+                areaCode,
+                contains,
+                smsEnabled,
+                mmsEnabled,
+                voiceEnabled,
+                excludeAllAddressRequired,
+                excludeLocalAddressRequired,
+                excludeForeignAddressRequired,
+                beta,
+                nearNumber,
+                nearLatLong,
+                distance,
+                inPostalCode,
+                inRegion,
+                inRateCenter,
+                inLata,
+                inLocality,
+                faxEnabled,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists available national phone numbers in a specified country. Filter results by capabilities, number pattern, or
-     * geographic details to find numbers that meet your requirements.
+     * Lists available national phone numbers in a specified country. Filter results by
+     * capabilities, number pattern, or geographic details to find numbers that meet your
+     * requirements.
      */
     suspend fun listNational(
         accountSid: String,
@@ -249,40 +256,42 @@ class AvailablePhoneNumbersNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.ListAvailablePhoneNumbersNationalResponse {
-        return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.listAvailablePhoneNumbersNational(
-            clientConfig,
-            accountSid,
-            countryCode,
-            areaCode,
-            contains,
-            smsEnabled,
-            mmsEnabled,
-            voiceEnabled,
-            excludeAllAddressRequired,
-            excludeLocalAddressRequired,
-            excludeForeignAddressRequired,
-            beta,
-            nearNumber,
-            nearLatLong,
-            distance,
-            inPostalCode,
-            inRegion,
-            inRateCenter,
-            inLata,
-            inLocality,
-            faxEnabled,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers
+            .listAvailablePhoneNumbersNational(
+                clientConfig,
+                accountSid,
+                countryCode,
+                areaCode,
+                contains,
+                smsEnabled,
+                mmsEnabled,
+                voiceEnabled,
+                excludeAllAddressRequired,
+                excludeLocalAddressRequired,
+                excludeForeignAddressRequired,
+                beta,
+                nearNumber,
+                nearLatLong,
+                distance,
+                inPostalCode,
+                inRegion,
+                inRateCenter,
+                inLata,
+                inLocality,
+                faxEnabled,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists available shared-cost phone numbers in a specified country. Filter results by capabilities, number pattern,
-     * or geographic details to find numbers that meet your requirements.
+     * Lists available shared-cost phone numbers in a specified country. Filter results by
+     * capabilities, number pattern, or geographic details to find numbers that meet your
+     * requirements.
      */
     suspend fun listSharedCost(
         accountSid: String,
@@ -308,40 +317,42 @@ class AvailablePhoneNumbersNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.ListAvailablePhoneNumbersSharedCostResponse {
-        return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.listAvailablePhoneNumbersSharedCost(
-            clientConfig,
-            accountSid,
-            countryCode,
-            areaCode,
-            contains,
-            smsEnabled,
-            mmsEnabled,
-            voiceEnabled,
-            excludeAllAddressRequired,
-            excludeLocalAddressRequired,
-            excludeForeignAddressRequired,
-            beta,
-            nearNumber,
-            nearLatLong,
-            distance,
-            inPostalCode,
-            inRegion,
-            inRateCenter,
-            inLata,
-            inLocality,
-            faxEnabled,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers
+            .listAvailablePhoneNumbersSharedCost(
+                clientConfig,
+                accountSid,
+                countryCode,
+                areaCode,
+                contains,
+                smsEnabled,
+                mmsEnabled,
+                voiceEnabled,
+                excludeAllAddressRequired,
+                excludeLocalAddressRequired,
+                excludeForeignAddressRequired,
+                beta,
+                nearNumber,
+                nearLatLong,
+                distance,
+                inPostalCode,
+                inRegion,
+                inRateCenter,
+                inLata,
+                inLocality,
+                faxEnabled,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists available toll-free phone numbers in a specified country. Filter results by capabilities, number pattern,
-     * or geographic details to find numbers that meet your requirements.
+     * Lists available toll-free phone numbers in a specified country. Filter results by
+     * capabilities, number pattern, or geographic details to find numbers that meet your
+     * requirements.
      */
     suspend fun listTollFree(
         accountSid: String,
@@ -367,40 +378,41 @@ class AvailablePhoneNumbersNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.ListAvailablePhoneNumbersTollFreeResponse {
-        return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.listAvailablePhoneNumbersTollFree(
-            clientConfig,
-            accountSid,
-            countryCode,
-            areaCode,
-            contains,
-            smsEnabled,
-            mmsEnabled,
-            voiceEnabled,
-            excludeAllAddressRequired,
-            excludeLocalAddressRequired,
-            excludeForeignAddressRequired,
-            beta,
-            nearNumber,
-            nearLatLong,
-            distance,
-            inPostalCode,
-            inRegion,
-            inRateCenter,
-            inLata,
-            inLocality,
-            faxEnabled,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers
+            .listAvailablePhoneNumbersTollFree(
+                clientConfig,
+                accountSid,
+                countryCode,
+                areaCode,
+                contains,
+                smsEnabled,
+                mmsEnabled,
+                voiceEnabled,
+                excludeAllAddressRequired,
+                excludeLocalAddressRequired,
+                excludeForeignAddressRequired,
+                beta,
+                nearNumber,
+                nearLatLong,
+                distance,
+                inPostalCode,
+                inRegion,
+                inRateCenter,
+                inLata,
+                inLocality,
+                faxEnabled,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists available VoIP phone numbers in a specified country. Filter results by capabilities, number pattern, or
-     * geographic details to find numbers that meet your requirements.
+     * Lists available VoIP phone numbers in a specified country. Filter results by capabilities,
+     * number pattern, or geographic details to find numbers that meet your requirements.
      */
     suspend fun listVoip(
         accountSid: String,
@@ -426,83 +438,97 @@ class AvailablePhoneNumbersNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.ListAvailablePhoneNumbersVoipResponse {
-        return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.listAvailablePhoneNumbersVoip(
-            clientConfig,
-            accountSid,
-            countryCode,
-            areaCode,
-            contains,
-            smsEnabled,
-            mmsEnabled,
-            voiceEnabled,
-            excludeAllAddressRequired,
-            excludeLocalAddressRequired,
-            excludeForeignAddressRequired,
-            beta,
-            nearNumber,
-            nearLatLong,
-            distance,
-            inPostalCode,
-            inRegion,
-            inRateCenter,
-            inLata,
-            inLocality,
-            faxEnabled,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers
+            .listAvailablePhoneNumbersVoip(
+                clientConfig,
+                accountSid,
+                countryCode,
+                areaCode,
+                contains,
+                smsEnabled,
+                mmsEnabled,
+                voiceEnabled,
+                excludeAllAddressRequired,
+                excludeLocalAddressRequired,
+                excludeForeignAddressRequired,
+                beta,
+                nearNumber,
+                nearLatLong,
+                distance,
+                inPostalCode,
+                inRegion,
+                inRateCenter,
+                inLata,
+                inLocality,
+                faxEnabled,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [AvailablePhoneNumbersNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [AvailablePhoneNumbersNamespace], returning the [SdkResponse] envelope
+     * around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists the countries for which phone numbers are available to an account. Use the returned country codes to
-         * retrieve country details or browse available numbers for a specific country.
+         * Lists the countries for which phone numbers are available to an account. Use the returned
+         * country codes to retrieve country details or browse available numbers for a specific
+         * country.
          */
         suspend fun list(
             accountSid: String,
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.ListAvailablePhoneNumbersResponse> {
-            return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.listAvailablePhoneNumbersWithRawResponse(
-                clientConfig,
-                accountSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.ListAvailablePhoneNumbersResponse
+        > {
+            return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers
+                .listAvailablePhoneNumbersWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
 
         /**
-         * Retrieves available phone number information for a specific country. Supply the account SID and an ISO 3166-1
-         * country code to get the country name, beta status, and related available-number resources.
+         * Retrieves available phone number information for a specific country. Supply the account
+         * SID and an ISO 3166-1 country code to get the country name, beta status, and related
+         * available-number resources.
          */
         suspend fun fetch(
             accountSid: String,
             countryCode: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountAvailablePhoneNumberCountry> {
-            return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.fetchAvailablePhoneNumbersWithRawResponse(
-                clientConfig,
-                accountSid,
-                countryCode,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers
+                .fetchAvailablePhoneNumbersWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    countryCode,
+                    options,
+                )
         }
 
         /**
-         * Lists available local phone numbers in a specified country. Filter results by capabilities, area code,
-         * location, or a matching number pattern, and use pagination parameters to browse the results.
+         * Lists available local phone numbers in a specified country. Filter results by
+         * capabilities, area code, location, or a matching number pattern, and use pagination
+         * parameters to browse the results.
          */
         suspend fun listLocal(
             accountSid: String,
@@ -528,40 +554,44 @@ class AvailablePhoneNumbersNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.ListAvailablePhoneNumbersLocalResponse> {
-            return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.listAvailablePhoneNumbersLocalWithRawResponse(
-                clientConfig,
-                accountSid,
-                countryCode,
-                areaCode,
-                contains,
-                smsEnabled,
-                mmsEnabled,
-                voiceEnabled,
-                excludeAllAddressRequired,
-                excludeLocalAddressRequired,
-                excludeForeignAddressRequired,
-                beta,
-                nearNumber,
-                nearLatLong,
-                distance,
-                inPostalCode,
-                inRegion,
-                inRateCenter,
-                inLata,
-                inLocality,
-                faxEnabled,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.ListAvailablePhoneNumbersLocalResponse
+        > {
+            return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers
+                .listAvailablePhoneNumbersLocalWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    countryCode,
+                    areaCode,
+                    contains,
+                    smsEnabled,
+                    mmsEnabled,
+                    voiceEnabled,
+                    excludeAllAddressRequired,
+                    excludeLocalAddressRequired,
+                    excludeForeignAddressRequired,
+                    beta,
+                    nearNumber,
+                    nearLatLong,
+                    distance,
+                    inPostalCode,
+                    inRegion,
+                    inRateCenter,
+                    inLata,
+                    inLocality,
+                    faxEnabled,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
 
         /**
-         * Lists available machine-to-machine phone numbers in a specified country. Filter results by capabilities, area
-         * code, location, or a matching number pattern, and use pagination parameters to browse the results.
+         * Lists available machine-to-machine phone numbers in a specified country. Filter results
+         * by capabilities, area code, location, or a matching number pattern, and use pagination
+         * parameters to browse the results.
          */
         suspend fun listMachineToMachine(
             accountSid: String,
@@ -587,40 +617,44 @@ class AvailablePhoneNumbersNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.ListAvailablePhoneNumbersMachineToMachineResponse> {
-            return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.listAvailablePhoneNumbersMachineToMachineWithRawResponse(
-                clientConfig,
-                accountSid,
-                countryCode,
-                areaCode,
-                contains,
-                smsEnabled,
-                mmsEnabled,
-                voiceEnabled,
-                excludeAllAddressRequired,
-                excludeLocalAddressRequired,
-                excludeForeignAddressRequired,
-                beta,
-                nearNumber,
-                nearLatLong,
-                distance,
-                inPostalCode,
-                inRegion,
-                inRateCenter,
-                inLata,
-                inLocality,
-                faxEnabled,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.ListAvailablePhoneNumbersMachineToMachineResponse
+        > {
+            return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers
+                .listAvailablePhoneNumbersMachineToMachineWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    countryCode,
+                    areaCode,
+                    contains,
+                    smsEnabled,
+                    mmsEnabled,
+                    voiceEnabled,
+                    excludeAllAddressRequired,
+                    excludeLocalAddressRequired,
+                    excludeForeignAddressRequired,
+                    beta,
+                    nearNumber,
+                    nearLatLong,
+                    distance,
+                    inPostalCode,
+                    inRegion,
+                    inRateCenter,
+                    inLata,
+                    inLocality,
+                    faxEnabled,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
 
         /**
-         * Lists available mobile phone numbers in a specified country. Filter results by capabilities, number pattern,
-         * or geographic details to find numbers that meet your requirements.
+         * Lists available mobile phone numbers in a specified country. Filter results by
+         * capabilities, number pattern, or geographic details to find numbers that meet your
+         * requirements.
          */
         suspend fun listMobile(
             accountSid: String,
@@ -646,40 +680,44 @@ class AvailablePhoneNumbersNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.ListAvailablePhoneNumbersMobileResponse> {
-            return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.listAvailablePhoneNumbersMobileWithRawResponse(
-                clientConfig,
-                accountSid,
-                countryCode,
-                areaCode,
-                contains,
-                smsEnabled,
-                mmsEnabled,
-                voiceEnabled,
-                excludeAllAddressRequired,
-                excludeLocalAddressRequired,
-                excludeForeignAddressRequired,
-                beta,
-                nearNumber,
-                nearLatLong,
-                distance,
-                inPostalCode,
-                inRegion,
-                inRateCenter,
-                inLata,
-                inLocality,
-                faxEnabled,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.ListAvailablePhoneNumbersMobileResponse
+        > {
+            return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers
+                .listAvailablePhoneNumbersMobileWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    countryCode,
+                    areaCode,
+                    contains,
+                    smsEnabled,
+                    mmsEnabled,
+                    voiceEnabled,
+                    excludeAllAddressRequired,
+                    excludeLocalAddressRequired,
+                    excludeForeignAddressRequired,
+                    beta,
+                    nearNumber,
+                    nearLatLong,
+                    distance,
+                    inPostalCode,
+                    inRegion,
+                    inRateCenter,
+                    inLata,
+                    inLocality,
+                    faxEnabled,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
 
         /**
-         * Lists available national phone numbers in a specified country. Filter results by capabilities, number
-         * pattern, or geographic details to find numbers that meet your requirements.
+         * Lists available national phone numbers in a specified country. Filter results by
+         * capabilities, number pattern, or geographic details to find numbers that meet your
+         * requirements.
          */
         suspend fun listNational(
             accountSid: String,
@@ -705,40 +743,44 @@ class AvailablePhoneNumbersNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.ListAvailablePhoneNumbersNationalResponse> {
-            return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.listAvailablePhoneNumbersNationalWithRawResponse(
-                clientConfig,
-                accountSid,
-                countryCode,
-                areaCode,
-                contains,
-                smsEnabled,
-                mmsEnabled,
-                voiceEnabled,
-                excludeAllAddressRequired,
-                excludeLocalAddressRequired,
-                excludeForeignAddressRequired,
-                beta,
-                nearNumber,
-                nearLatLong,
-                distance,
-                inPostalCode,
-                inRegion,
-                inRateCenter,
-                inLata,
-                inLocality,
-                faxEnabled,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.ListAvailablePhoneNumbersNationalResponse
+        > {
+            return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers
+                .listAvailablePhoneNumbersNationalWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    countryCode,
+                    areaCode,
+                    contains,
+                    smsEnabled,
+                    mmsEnabled,
+                    voiceEnabled,
+                    excludeAllAddressRequired,
+                    excludeLocalAddressRequired,
+                    excludeForeignAddressRequired,
+                    beta,
+                    nearNumber,
+                    nearLatLong,
+                    distance,
+                    inPostalCode,
+                    inRegion,
+                    inRateCenter,
+                    inLata,
+                    inLocality,
+                    faxEnabled,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
 
         /**
-         * Lists available shared-cost phone numbers in a specified country. Filter results by capabilities, number
-         * pattern, or geographic details to find numbers that meet your requirements.
+         * Lists available shared-cost phone numbers in a specified country. Filter results by
+         * capabilities, number pattern, or geographic details to find numbers that meet your
+         * requirements.
          */
         suspend fun listSharedCost(
             accountSid: String,
@@ -764,40 +806,44 @@ class AvailablePhoneNumbersNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.ListAvailablePhoneNumbersSharedCostResponse> {
-            return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.listAvailablePhoneNumbersSharedCostWithRawResponse(
-                clientConfig,
-                accountSid,
-                countryCode,
-                areaCode,
-                contains,
-                smsEnabled,
-                mmsEnabled,
-                voiceEnabled,
-                excludeAllAddressRequired,
-                excludeLocalAddressRequired,
-                excludeForeignAddressRequired,
-                beta,
-                nearNumber,
-                nearLatLong,
-                distance,
-                inPostalCode,
-                inRegion,
-                inRateCenter,
-                inLata,
-                inLocality,
-                faxEnabled,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.ListAvailablePhoneNumbersSharedCostResponse
+        > {
+            return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers
+                .listAvailablePhoneNumbersSharedCostWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    countryCode,
+                    areaCode,
+                    contains,
+                    smsEnabled,
+                    mmsEnabled,
+                    voiceEnabled,
+                    excludeAllAddressRequired,
+                    excludeLocalAddressRequired,
+                    excludeForeignAddressRequired,
+                    beta,
+                    nearNumber,
+                    nearLatLong,
+                    distance,
+                    inPostalCode,
+                    inRegion,
+                    inRateCenter,
+                    inLata,
+                    inLocality,
+                    faxEnabled,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
 
         /**
-         * Lists available toll-free phone numbers in a specified country. Filter results by capabilities, number
-         * pattern, or geographic details to find numbers that meet your requirements.
+         * Lists available toll-free phone numbers in a specified country. Filter results by
+         * capabilities, number pattern, or geographic details to find numbers that meet your
+         * requirements.
          */
         suspend fun listTollFree(
             accountSid: String,
@@ -823,40 +869,44 @@ class AvailablePhoneNumbersNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.ListAvailablePhoneNumbersTollFreeResponse> {
-            return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.listAvailablePhoneNumbersTollFreeWithRawResponse(
-                clientConfig,
-                accountSid,
-                countryCode,
-                areaCode,
-                contains,
-                smsEnabled,
-                mmsEnabled,
-                voiceEnabled,
-                excludeAllAddressRequired,
-                excludeLocalAddressRequired,
-                excludeForeignAddressRequired,
-                beta,
-                nearNumber,
-                nearLatLong,
-                distance,
-                inPostalCode,
-                inRegion,
-                inRateCenter,
-                inLata,
-                inLocality,
-                faxEnabled,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.ListAvailablePhoneNumbersTollFreeResponse
+        > {
+            return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers
+                .listAvailablePhoneNumbersTollFreeWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    countryCode,
+                    areaCode,
+                    contains,
+                    smsEnabled,
+                    mmsEnabled,
+                    voiceEnabled,
+                    excludeAllAddressRequired,
+                    excludeLocalAddressRequired,
+                    excludeForeignAddressRequired,
+                    beta,
+                    nearNumber,
+                    nearLatLong,
+                    distance,
+                    inPostalCode,
+                    inRegion,
+                    inRateCenter,
+                    inLata,
+                    inLocality,
+                    faxEnabled,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
 
         /**
-         * Lists available VoIP phone numbers in a specified country. Filter results by capabilities, number pattern, or
-         * geographic details to find numbers that meet your requirements.
+         * Lists available VoIP phone numbers in a specified country. Filter results by
+         * capabilities, number pattern, or geographic details to find numbers that meet your
+         * requirements.
          */
         suspend fun listVoip(
             accountSid: String,
@@ -882,36 +932,38 @@ class AvailablePhoneNumbersNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.ListAvailablePhoneNumbersVoipResponse> {
-            return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.listAvailablePhoneNumbersVoipWithRawResponse(
-                clientConfig,
-                accountSid,
-                countryCode,
-                areaCode,
-                contains,
-                smsEnabled,
-                mmsEnabled,
-                voiceEnabled,
-                excludeAllAddressRequired,
-                excludeLocalAddressRequired,
-                excludeForeignAddressRequired,
-                beta,
-                nearNumber,
-                nearLatLong,
-                distance,
-                inPostalCode,
-                inRegion,
-                inRateCenter,
-                inLata,
-                inLocality,
-                faxEnabled,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.AvailablePhoneNumbers.ListAvailablePhoneNumbersVoipResponse
+        > {
+            return dev.octri.showcase.twilio.methods.AvailablePhoneNumbers
+                .listAvailablePhoneNumbersVoipWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    countryCode,
+                    areaCode,
+                    contains,
+                    smsEnabled,
+                    mmsEnabled,
+                    voiceEnabled,
+                    excludeAllAddressRequired,
+                    excludeLocalAddressRequired,
+                    excludeForeignAddressRequired,
+                    beta,
+                    nearNumber,
+                    nearLatLong,
+                    distance,
+                    inPostalCode,
+                    inRegion,
+                    inRateCenter,
+                    inLata,
+                    inLocality,
+                    faxEnabled,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
-
     }
 }

@@ -29,52 +29,62 @@ object SipDomainsCredentialListMappings {
         val start: Long? = null,
         val uri: String? = null,
         @JsonProperty("credential_list_mappings")
-        val credentialListMappings: List<ApiV2010AccountSipSipDomainSipCredentialListMapping>? = null
+        val credentialListMappings: List<ApiV2010AccountSipSipDomainSipCredentialListMapping>? =
+            null,
     ) : SdkResource()
 
     /**
      * Create a CredentialListMapping resource for an account.
      *
      * @param accountSid The unique id of the Account responsible for this resource.
-     * @param domainSid A 34 character string that uniquely identifies the SIP Domain
-     *   for which the CredentialList resource will be mapped.
-     * @param credentialListSid A 34 character string that uniquely identifies the
-     *   CredentialList resource to map to the SIP domain.
+     * @param domainSid A 34 character string that uniquely identifies the SIP Domain for which the
+     *   CredentialList resource will be mapped.
+     * @param credentialListSid A 34 character string that uniquely identifies the CredentialList
+     *   resource to map to the SIP domain.
      */
     suspend fun createSipDomainsCredentialListMappings(
         clientConfig: ClientConfig,
         accountSid: String,
         domainSid: String,
         credentialListSid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountSipSipDomainSipCredentialListMapping {
         return createSipDomainsCredentialListMappingsWithRawResponse(
-            clientConfig,
-            accountSid,
-            domainSid,
-            credentialListSid,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                domainSid,
+                credentialListSid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createSipDomainsCredentialListMappings], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [createSipDomainsCredentialListMappings], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun createSipDomainsCredentialListMappingsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         domainSid: String,
         credentialListSid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountSipSipDomainSipCredentialListMapping> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("DomainSid", domainSid, Validation.LengthOpts(min = 34, max = 34))
         Validation.validatePattern("DomainSid", domainSid, "^SD[0-9a-fA-F]{32}$")
 
-        Validation.validateLength("CredentialListSid", credentialListSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "CredentialListSid",
+            credentialListSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("CredentialListSid", credentialListSid, "^CL[0-9a-fA-F]{32}$")
 
         return SdkClient.request<ApiV2010AccountSipSipDomainSipCredentialListMapping>(
@@ -88,23 +98,24 @@ object SipDomainsCredentialListMappings {
                 body = SdkClient.bodyMap("CredentialListSid" to credentialListSid),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "createSipDomainsCredentialListMappings",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists credential list mappings for a specified SIP domain and account. Use `PageSize` to control the number of
-     * resources on a page and `PageToken` to request a page identified by a token from the API. The response includes
-     * page metadata and a `credential_list_mappings` array.
+     * Lists credential list mappings for a specified SIP domain and account. Use `PageSize` to
+     * control the number of resources on a page and `PageToken` to request a page identified by a
+     * token from the API. The response includes page metadata and a `credential_list_mappings`
+     * array.
      *
      * Read multiple CredentialListMapping resources from an account.
      *
      * @param accountSid The unique id of the Account responsible for this resource.
-     * @param domainSid A 34 character string that uniquely identifies the SIP Domain
-     *   that includes the resource to read.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param domainSid A 34 character string that uniquely identifies the SIP Domain that includes
+     *   the resource to read.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -115,22 +126,23 @@ object SipDomainsCredentialListMappings {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListSipDomainsCredentialListMappingsResponse {
         return listSipDomainsCredentialListMappingsWithRawResponse(
-            clientConfig,
-            accountSid,
-            domainSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                domainSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listSipDomainsCredentialListMappings], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [listSipDomainsCredentialListMappings], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun listSipDomainsCredentialListMappingsWithRawResponse(
         clientConfig: ClientConfig,
@@ -139,16 +151,24 @@ object SipDomainsCredentialListMappings {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListSipDomainsCredentialListMappingsResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("DomainSid", domainSid, Validation.LengthOpts(min = 34, max = 34))
         Validation.validatePattern("DomainSid", domainSid, "^SD[0-9a-fA-F]{32}$")
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -163,29 +183,31 @@ object SipDomainsCredentialListMappings {
                     "/${SdkClient.encodePathSegment(domainSid, name = "DomainSid")}" +
                     "/CredentialListMappings.json",
                 config = clientConfig,
-                query = mapOf(
-                    "PageSize" to SdkClient.queryValue(pageSize),
-                    "Page" to SdkClient.queryValue(page),
-                    "PageToken" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "PageSize" to SdkClient.queryValue(pageSize),
+                        "Page" to SdkClient.queryValue(page),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listSipDomainsCredentialListMappings",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists credential list mappings for a specified SIP domain and account. Use `PageSize` to control the number of
-     * resources on a page and `PageToken` to request a page identified by a token from the API. The response includes
-     * page metadata and a `credential_list_mappings` array.
+     * Lists credential list mappings for a specified SIP domain and account. Use `PageSize` to
+     * control the number of resources on a page and `PageToken` to request a page identified by a
+     * token from the API. The response includes page metadata and a `credential_list_mappings`
+     * array.
      *
      * Read multiple CredentialListMapping resources from an account.
      *
      * @param accountSid The unique id of the Account responsible for this resource.
-     * @param domainSid A 34 character string that uniquely identifies the SIP Domain
-     *   that includes the resource to read.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param domainSid A 34 character string that uniquely identifies the SIP Domain that includes
+     *   the resource to read.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -196,7 +218,7 @@ object SipDomainsCredentialListMappings {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountSipSipDomainSipCredentialListMapping> =
         sdkItems(
             listSipDomainsCredentialListMappingsPages(
@@ -206,11 +228,14 @@ object SipDomainsCredentialListMappings {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         )
 
-    /** The pages of [listSipDomainsCredentialListMappingsPaginated], each with the answer it came in. */
+    /**
+     * The pages of [listSipDomainsCredentialListMappingsPaginated], each with the answer it came
+     * in.
+     */
     fun listSipDomainsCredentialListMappingsPages(
         clientConfig: ClientConfig,
         accountSid: String,
@@ -218,74 +243,89 @@ object SipDomainsCredentialListMappings {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListSipDomainsCredentialListMappingsResponse, ApiV2010AccountSipSipDomainSipCredentialListMapping>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            ListSipDomainsCredentialListMappingsResponse,
+            ApiV2010AccountSipSipDomainSipCredentialListMapping,
+        >
+    > =
         sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listSipDomainsCredentialListMappingsWithRawResponse(
-                clientConfig,
-                accountSid,
-                domainSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<ListSipDomainsCredentialListMappingsResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listSipDomainsCredentialListMappings",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.credentialListMappings.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
+            val response =
+                if (position == null)
+                    listSipDomainsCredentialListMappingsWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        domainSid,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<ListSipDomainsCredentialListMappingsResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listSipDomainsCredentialListMappings",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.credentialListMappings.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a credential list mapping for a SIP domain in an account. Use the account, domain, and mapping
-     * identifiers to select the resource; each identifier has a required 34-character format.
+     * Retrieves a credential list mapping for a SIP domain in an account. Use the account, domain,
+     * and mapping identifiers to select the resource; each identifier has a required 34-character
+     * format.
      *
      * Fetch a single CredentialListMapping resource from an account.
      *
      * @param accountSid The unique id of the Account responsible for this resource.
-     * @param domainSid A 34 character string that uniquely identifies the SIP Domain
-     *   that includes the resource to fetch.
-     * @param sid A 34 character string that uniquely identifies the resource to
-     *   fetch.
+     * @param domainSid A 34 character string that uniquely identifies the SIP Domain that includes
+     *   the resource to fetch.
+     * @param sid A 34 character string that uniquely identifies the resource to fetch.
      */
     suspend fun fetchSipDomainsCredentialListMappings(
         clientConfig: ClientConfig,
         accountSid: String,
         domainSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountSipSipDomainSipCredentialListMapping {
         return fetchSipDomainsCredentialListMappingsWithRawResponse(
-            clientConfig,
-            accountSid,
-            domainSid,
-            sid,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                domainSid,
+                sid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [fetchSipDomainsCredentialListMappings], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [fetchSipDomainsCredentialListMappings], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun fetchSipDomainsCredentialListMappingsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         domainSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountSipSipDomainSipCredentialListMapping> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("DomainSid", domainSid, Validation.LengthOpts(min = 34, max = 34))
@@ -303,7 +343,7 @@ object SipDomainsCredentialListMappings {
                     "/CredentialListMappings/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
                 operationId = "fetchSipDomainsCredentialListMappings",
-                options = options
+                options = options,
             )
         )
     }
@@ -312,39 +352,43 @@ object SipDomainsCredentialListMappings {
      * Delete a CredentialListMapping resource from an account.
      *
      * @param accountSid The unique id of the Account responsible for this resource.
-     * @param domainSid A 34 character string that uniquely identifies the SIP Domain
-     *   that includes the resource to delete.
-     * @param sid A 34 character string that uniquely identifies the resource to
-     *   delete.
+     * @param domainSid A 34 character string that uniquely identifies the SIP Domain that includes
+     *   the resource to delete.
+     * @param sid A 34 character string that uniquely identifies the resource to delete.
      */
     suspend fun deleteSipDomainsCredentialListMappings(
         clientConfig: ClientConfig,
         accountSid: String,
         domainSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteSipDomainsCredentialListMappingsWithRawResponse(
-            clientConfig,
-            accountSid,
-            domainSid,
-            sid,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                domainSid,
+                sid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteSipDomainsCredentialListMappings], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [deleteSipDomainsCredentialListMappings], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun deleteSipDomainsCredentialListMappingsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         domainSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("DomainSid", domainSid, Validation.LengthOpts(min = 34, max = 34))
@@ -363,9 +407,8 @@ object SipDomainsCredentialListMappings {
                 config = clientConfig,
                 operationId = "deleteSipDomainsCredentialListMappings",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
-
 }

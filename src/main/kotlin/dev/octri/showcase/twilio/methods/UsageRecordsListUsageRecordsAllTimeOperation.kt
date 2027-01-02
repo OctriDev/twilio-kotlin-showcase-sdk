@@ -18,27 +18,24 @@ import kotlinx.coroutines.flow.Flow
 
 internal object UsageRecordsListUsageRecordsAllTimeOperation {
     /**
-     * Lists all-time usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and
-     * `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+     * Lists all-time usage records for the account identified by `AccountSid`. Use `Category`,
+     * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether
+     * usage from subaccounts is included.
      *
-     * @param accountSid The SID of the Account that created the UsageRecord
-     *   resources to read.
-     * @param category The usage category of the UsageRecord resources to read. Only
-     *   UsageRecord resources in the specified category are retrieved.
-     * @param startDate Only include usage that has occurred on or after this date.
-     *   Specify the date in GMT and format as `YYYY-MM-DD`. You can also specify
-     *   offsets from the current date, such as: `-30days`, which will set the start
-     *   date to be 30 days before the current date.
-     * @param endDate Only include usage that occurred on or before this date.
-     *   Specify the date in GMT and format as `YYYY-MM-DD`. You can also specify
-     *   offsets from the current date, such as: `+30days`, which will set the end date
-     *   to 30 days from the current date.
-     * @param includeSubaccounts Whether to include usage from the master account and
-     *   all its subaccounts. Can be: `true` (the default) to include usage from the
-     *   master account and all subaccounts or `false` to retrieve usage from only the
-     *   specified account.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the UsageRecord resources to read.
+     * @param category The usage category of the UsageRecord resources to read. Only UsageRecord
+     *   resources in the specified category are retrieved.
+     * @param startDate Only include usage that has occurred on or after this date. Specify the date
+     *   in GMT and format as `YYYY-MM-DD`. You can also specify offsets from the current date, such
+     *   as: `-30days`, which will set the start date to be 30 days before the current date.
+     * @param endDate Only include usage that occurred on or before this date. Specify the date in
+     *   GMT and format as `YYYY-MM-DD`. You can also specify offsets from the current date, such
+     *   as: `+30days`, which will set the end date to 30 days from the current date.
+     * @param includeSubaccounts Whether to include usage from the master account and all its
+     *   subaccounts. Can be: `true` (the default) to include usage from the master account and all
+     *   subaccounts or `false` to retrieve usage from only the specified account.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -52,24 +49,26 @@ internal object UsageRecordsListUsageRecordsAllTimeOperation {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UsageRecords.ListUsageRecordsAllTimeResponse {
         return listUsageRecordsAllTimeWithRawResponse(
-            clientConfig,
-            accountSid,
-            category,
-            startDate,
-            endDate,
-            includeSubaccounts,
-            pageSize,
-            page,
-            pageToken,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                category,
+                startDate,
+                endDate,
+                includeSubaccounts,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listUsageRecordsAllTime], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listUsageRecordsAllTime], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listUsageRecordsAllTimeWithRawResponse(
         clientConfig: ClientConfig,
@@ -81,9 +80,13 @@ internal object UsageRecordsListUsageRecordsAllTimeOperation {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UsageRecords.ListUsageRecordsAllTimeResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         if (startDate != null) {
@@ -95,7 +98,11 @@ internal object UsageRecordsListUsageRecordsAllTimeOperation {
         }
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -109,42 +116,41 @@ internal object UsageRecordsListUsageRecordsAllTimeOperation {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/Usage/Records" +
                     "/AllTime.json",
                 config = clientConfig,
-                query = mapOf("Category" to SdkClient.queryValue(category), "StartDate" to
-                        SdkClient.queryValue(startDate, format = "date"),
+                query =
+                    mapOf(
+                        "Category" to SdkClient.queryValue(category),
+                        "StartDate" to SdkClient.queryValue(startDate, format = "date"),
                         "EndDate" to SdkClient.queryValue(endDate, format = "date"),
-                        "IncludeSubaccounts" to
-                        SdkClient.queryValue(includeSubaccounts),
+                        "IncludeSubaccounts" to SdkClient.queryValue(includeSubaccounts),
                         "PageSize" to SdkClient.queryValue(pageSize),
                         "Page" to SdkClient.queryValue(page),
-                        "PageToken" to SdkClient.queryValue(pageToken)),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listUsageRecordsAllTime",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all-time usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and
-     * `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
+     * Lists all-time usage records for the account identified by `AccountSid`. Use `Category`,
+     * `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether
+     * usage from subaccounts is included.
      *
-     * @param accountSid The SID of the Account that created the UsageRecord
-     *   resources to read.
-     * @param category The usage category of the UsageRecord resources to read. Only
-     *   UsageRecord resources in the specified category are retrieved.
-     * @param startDate Only include usage that has occurred on or after this date.
-     *   Specify the date in GMT and format as `YYYY-MM-DD`. You can also specify
-     *   offsets from the current date, such as: `-30days`, which will set the start
-     *   date to be 30 days before the current date.
-     * @param endDate Only include usage that occurred on or before this date.
-     *   Specify the date in GMT and format as `YYYY-MM-DD`. You can also specify
-     *   offsets from the current date, such as: `+30days`, which will set the end date
-     *   to 30 days from the current date.
-     * @param includeSubaccounts Whether to include usage from the master account and
-     *   all its subaccounts. Can be: `true` (the default) to include usage from the
-     *   master account and all subaccounts or `false` to retrieve usage from only the
-     *   specified account.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the UsageRecord resources to read.
+     * @param category The usage category of the UsageRecord resources to read. Only UsageRecord
+     *   resources in the specified category are retrieved.
+     * @param startDate Only include usage that has occurred on or after this date. Specify the date
+     *   in GMT and format as `YYYY-MM-DD`. You can also specify offsets from the current date, such
+     *   as: `-30days`, which will set the start date to be 30 days before the current date.
+     * @param endDate Only include usage that occurred on or before this date. Specify the date in
+     *   GMT and format as `YYYY-MM-DD`. You can also specify offsets from the current date, such
+     *   as: `+30days`, which will set the end date to 30 days from the current date.
+     * @param includeSubaccounts Whether to include usage from the master account and all its
+     *   subaccounts. Can be: `true` (the default) to include usage from the master account and all
+     *   subaccounts or `false` to retrieve usage from only the specified account.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -158,7 +164,7 @@ internal object UsageRecordsListUsageRecordsAllTimeOperation {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountUsageUsageRecordUsageRecordAllTime> =
         sdkItems(
             listUsageRecordsAllTimePages(
@@ -171,7 +177,7 @@ internal object UsageRecordsListUsageRecordsAllTimeOperation {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         )
 
@@ -186,34 +192,44 @@ internal object UsageRecordsListUsageRecordsAllTimeOperation {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<UsageRecords.ListUsageRecordsAllTimeResponse, ApiV2010AccountUsageUsageRecordUsageRecordAllTime>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            UsageRecords.ListUsageRecordsAllTimeResponse,
+            ApiV2010AccountUsageUsageRecordUsageRecordAllTime,
+        >
+    > =
         sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listUsageRecordsAllTimeWithRawResponse(
-                clientConfig,
-                accountSid,
-                category,
-                startDate,
-                endDate,
-                includeSubaccounts,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<UsageRecords.ListUsageRecordsAllTimeResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listUsageRecordsAllTime",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.usageRecords.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
+            val response =
+                if (position == null)
+                    listUsageRecordsAllTimeWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        category,
+                        startDate,
+                        endDate,
+                        includeSubaccounts,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<UsageRecords.ListUsageRecordsAllTimeResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listUsageRecordsAllTime",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.usageRecords.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 }

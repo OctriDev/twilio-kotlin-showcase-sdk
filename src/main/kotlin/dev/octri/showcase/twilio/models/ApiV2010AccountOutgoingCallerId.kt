@@ -7,32 +7,21 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.twilio.SdkResource
 
 data class ApiV2010AccountOutgoingCallerId(
-    /**
-     * The unique string that that we created to identify the OutgoingCallerId resource.
-     */
+    /** The unique string that that we created to identify the OutgoingCallerId resource. */
     val sid: String? = null,
-    /**
-     * The date and time in GMT that the resource was created specified in RFC 2822 format.
-     */
+    /** The date and time in GMT that the resource was created specified in RFC 2822 format. */
     @JsonProperty("date_created") val dateCreated: String? = null,
-    /**
-     * The date and time in GMT that the resource was last updated specified in RFC 2822 format.
-     */
+    /** The date and time in GMT that the resource was last updated specified in RFC 2822 format. */
     @JsonProperty("date_updated") val dateUpdated: String? = null,
-    /**
-     * The string that you assigned to describe the resource.
-     */
+    /** The string that you assigned to describe the resource. */
     @JsonProperty("friendly_name") val friendlyName: String? = null,
-    /**
-     * The SID of the Account that created the OutgoingCallerId resource.
-     */
+    /** The SID of the Account that created the OutgoingCallerId resource. */
     @JsonProperty("account_sid") val accountSid: String? = null,
     /**
-     * The phone number in E.164 format, which consists of a + followed by the country code and subscriber number.
+     * The phone number in E.164 format, which consists of a + followed by the country code and
+     * subscriber number.
      */
     @JsonProperty("phone_number") val phoneNumber: String? = null,
-    /**
-     * The URI of the resource, relative to `api.twilio.com`.
-     */
-    val uri: String? = null
+    /** The URI of the resource, relative to `api.twilio.com`. */
+    val uri: String? = null,
 ) : SdkResource()

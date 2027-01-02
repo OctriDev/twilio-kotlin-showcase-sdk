@@ -8,22 +8,34 @@ import kotlinx.coroutines.flow.Flow
 
 class QueuesNamespace(private val clientConfig: ClientConfig) {
     val members: QueuesMembersNamespace
+
     init {
         members = QueuesMembersNamespace(clientConfig)
     }
+
     /**
-     * Retrieves a queue identified by its SID. Use `AccountSid` and `Sid` to identify the account and queue to
-     * retrieve.
+     * Retrieves a queue identified by its SID. Use `AccountSid` and `Sid` to identify the account
+     * and queue to retrieve.
      *
      * Fetch an instance of a queue identified by the QueueSid
      */
-    suspend fun fetch(accountSid: String, sid: String, options: RequestOptions? = null): ApiV2010AccountQueue {
-        return dev.octri.showcase.twilio.methods.Queues.fetchQueues(clientConfig, accountSid, sid, options)
+    suspend fun fetch(
+        accountSid: String,
+        sid: String,
+        options: RequestOptions? = null,
+    ): ApiV2010AccountQueue {
+        return dev.octri.showcase.twilio.methods.Queues.fetchQueues(
+            clientConfig,
+            accountSid,
+            sid,
+            options,
+        )
     }
 
     /**
-     * Updates the name or maximum size of a queue. Use `AccountSid` and `Sid` to identify the queue, and supply
-     * `FriendlyName`, `MaxSize`, or both to change its settings. The response contains the updated queue object.
+     * Updates the name or maximum size of a queue. Use `AccountSid` and `Sid` to identify the
+     * queue, and supply `FriendlyName`, `MaxSize`, or both to change its settings. The response
+     * contains the updated queue object.
      *
      * Update the queue with the new parameters
      */
@@ -32,7 +44,7 @@ class QueuesNamespace(private val clientConfig: ClientConfig) {
         sid: String,
         friendlyName: String? = null,
         maxSize: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountQueue {
         return dev.octri.showcase.twilio.methods.Queues.updateQueues(
             clientConfig,
@@ -40,23 +52,28 @@ class QueuesNamespace(private val clientConfig: ClientConfig) {
             sid,
             friendlyName,
             maxSize,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes an empty queue from an account. Use `AccountSid` and `Sid` to identify the account and queue; the queue
-     * must be empty before you remove it.
+     * Deletes an empty queue from an account. Use `AccountSid` and `Sid` to identify the account
+     * and queue; the queue must be empty before you remove it.
      *
      * Remove an empty queue
      */
     suspend fun delete(accountSid: String, sid: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.twilio.methods.Queues.deleteQueues(clientConfig, accountSid, sid, options)
+        return dev.octri.showcase.twilio.methods.Queues.deleteQueues(
+            clientConfig,
+            accountSid,
+            sid,
+            options,
+        )
     }
 
     /**
-     * Lists queues belonging to an account. Use `PageSize` to control the number of queues per page and `Page` or
-     * `PageToken` to navigate the results.
+     * Lists queues belonging to an account. Use `PageSize` to control the number of queues per page
+     * and `Page` or `PageToken` to navigate the results.
      *
      * Retrieve a list of queues belonging to the account used to make the request
      */
@@ -65,7 +82,7 @@ class QueuesNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.Queues.ListQueuesResponse {
         return dev.octri.showcase.twilio.methods.Queues.listQueues(
             clientConfig,
@@ -73,13 +90,13 @@ class QueuesNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists queues belonging to an account. Use `PageSize` to control the number of queues per page and `Page` or
-     * `PageToken` to navigate the results.
+     * Lists queues belonging to an account. Use `PageSize` to control the number of queues per page
+     * and `Page` or `PageToken` to navigate the results.
      *
      * Retrieve a list of queues belonging to the account used to make the request
      */
@@ -88,7 +105,7 @@ class QueuesNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountQueue> {
         return dev.octri.showcase.twilio.methods.Queues.listQueuesPaginated(
             clientConfig,
@@ -96,13 +113,13 @@ class QueuesNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists queues belonging to an account. Use `PageSize` to control the number of queues per page and `Page` or
-     * `PageToken` to navigate the results.
+     * Lists queues belonging to an account. Use `PageSize` to control the number of queues per page
+     * and `Page` or `PageToken` to navigate the results.
      *
      * Retrieve a list of queues belonging to the account used to make the request
      */
@@ -111,22 +128,24 @@ class QueuesNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.Queues.ListQueuesResponse, ApiV2010AccountQueue>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<dev.octri.showcase.twilio.methods.Queues.ListQueuesResponse, ApiV2010AccountQueue>
+    > {
         return dev.octri.showcase.twilio.methods.Queues.listQueuesPages(
             clientConfig,
             accountSid,
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a queue for an account. Supply `FriendlyName` to describe the queue; `MaxSize` controls the number of
-     * calls it can hold and defaults to 1000 when omitted. The response contains the created queue and its generated
-     * SID.
+     * Creates a queue for an account. Supply `FriendlyName` to describe the queue; `MaxSize`
+     * controls the number of calls it can hold and defaults to 1000 when omitted. The response
+     * contains the created queue and its generated SID.
      *
      * Create a queue
      */
@@ -134,44 +153,50 @@ class QueuesNamespace(private val clientConfig: ClientConfig) {
         accountSid: String,
         friendlyName: String,
         maxSize: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountQueue {
         return dev.octri.showcase.twilio.methods.Queues.createQueues(
             clientConfig,
             accountSid,
             friendlyName,
             maxSize,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [QueuesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [QueuesNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves a queue identified by its SID. Use `AccountSid` and `Sid` to identify the account and queue to
-         * retrieve.
+         * Retrieves a queue identified by its SID. Use `AccountSid` and `Sid` to identify the
+         * account and queue to retrieve.
          *
          * Fetch an instance of a queue identified by the QueueSid
          */
         suspend fun fetch(
             accountSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountQueue> {
             return dev.octri.showcase.twilio.methods.Queues.fetchQueuesWithRawResponse(
                 clientConfig,
                 accountSid,
                 sid,
-                options
+                options,
             )
         }
 
         /**
-         * Updates the name or maximum size of a queue. Use `AccountSid` and `Sid` to identify the queue, and supply
-         * `FriendlyName`, `MaxSize`, or both to change its settings. The response contains the updated queue object.
+         * Updates the name or maximum size of a queue. Use `AccountSid` and `Sid` to identify the
+         * queue, and supply `FriendlyName`, `MaxSize`, or both to change its settings. The response
+         * contains the updated queue object.
          *
          * Update the queue with the new parameters
          */
@@ -180,7 +205,7 @@ class QueuesNamespace(private val clientConfig: ClientConfig) {
             sid: String,
             friendlyName: String? = null,
             maxSize: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountQueue> {
             return dev.octri.showcase.twilio.methods.Queues.updateQueuesWithRawResponse(
                 clientConfig,
@@ -188,28 +213,32 @@ class QueuesNamespace(private val clientConfig: ClientConfig) {
                 sid,
                 friendlyName,
                 maxSize,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes an empty queue from an account. Use `AccountSid` and `Sid` to identify the account and queue; the
-         * queue must be empty before you remove it.
+         * Deletes an empty queue from an account. Use `AccountSid` and `Sid` to identify the
+         * account and queue; the queue must be empty before you remove it.
          *
          * Remove an empty queue
          */
-        suspend fun delete(accountSid: String, sid: String, options: RequestOptions? = null): SdkResponse<Unit> {
+        suspend fun delete(
+            accountSid: String,
+            sid: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
             return dev.octri.showcase.twilio.methods.Queues.deleteQueuesWithRawResponse(
                 clientConfig,
                 accountSid,
                 sid,
-                options
+                options,
             )
         }
 
         /**
-         * Lists queues belonging to an account. Use `PageSize` to control the number of queues per page and `Page` or
-         * `PageToken` to navigate the results.
+         * Lists queues belonging to an account. Use `PageSize` to control the number of queues per
+         * page and `Page` or `PageToken` to navigate the results.
          *
          * Retrieve a list of queues belonging to the account used to make the request
          */
@@ -218,7 +247,7 @@ class QueuesNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.twilio.methods.Queues.ListQueuesResponse> {
             return dev.octri.showcase.twilio.methods.Queues.listQueuesWithRawResponse(
                 clientConfig,
@@ -226,14 +255,14 @@ class QueuesNamespace(private val clientConfig: ClientConfig) {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a queue for an account. Supply `FriendlyName` to describe the queue; `MaxSize` controls the number of
-         * calls it can hold and defaults to 1000 when omitted. The response contains the created queue and its
-         * generated SID.
+         * Creates a queue for an account. Supply `FriendlyName` to describe the queue; `MaxSize`
+         * controls the number of calls it can hold and defaults to 1000 when omitted. The response
+         * contains the created queue and its generated SID.
          *
          * Create a queue
          */
@@ -241,16 +270,15 @@ class QueuesNamespace(private val clientConfig: ClientConfig) {
             accountSid: String,
             friendlyName: String,
             maxSize: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountQueue> {
             return dev.octri.showcase.twilio.methods.Queues.createQueuesWithRawResponse(
                 clientConfig,
                 accountSid,
                 friendlyName,
                 maxSize,
-                options
+                options,
             )
         }
-
     }
 }

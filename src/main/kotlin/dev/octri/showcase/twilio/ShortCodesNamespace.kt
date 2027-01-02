@@ -10,19 +10,28 @@ import kotlinx.coroutines.flow.Flow
 
 class ShortCodesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves a specific short code from an account. Use `AccountSid` and `Sid` to identify the account and short
-     * code; both identifiers must match their documented SID formats.
+     * Retrieves a specific short code from an account. Use `AccountSid` and `Sid` to identify the
+     * account and short code; both identifiers must match their documented SID formats.
      *
      * Fetch an instance of a short code
      */
-    suspend fun fetch(accountSid: String, sid: String, options: RequestOptions? = null): ApiV2010AccountShortCode {
-        return dev.octri.showcase.twilio.methods.ShortCodes.fetchShortCodes(clientConfig, accountSid, sid, options)
+    suspend fun fetch(
+        accountSid: String,
+        sid: String,
+        options: RequestOptions? = null,
+    ): ApiV2010AccountShortCode {
+        return dev.octri.showcase.twilio.methods.ShortCodes.fetchShortCodes(
+            clientConfig,
+            accountSid,
+            sid,
+            options,
+        )
     }
 
     /**
-     * Updates a short code's configuration for handling incoming SMS messages. Supply any fields you want to change;
-     * `SmsMethod` and `SmsFallbackMethod` accept GET or POST, and `ApiVersion` accepts either of the documented API
-     * versions.
+     * Updates a short code's configuration for handling incoming SMS messages. Supply any fields
+     * you want to change; `SmsMethod` and `SmsFallbackMethod` accept GET or POST, and `ApiVersion`
+     * accepts either of the documented API versions.
      *
      * Update a short code with the following parameters
      */
@@ -35,7 +44,7 @@ class ShortCodesNamespace(private val clientConfig: ClientConfig) {
         smsMethod: UpdateShortCodesSmsMethodEnum? = null,
         smsFallbackUrl: String? = null,
         smsFallbackMethod: UpdateShortCodesSmsFallbackMethodEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountShortCode {
         return dev.octri.showcase.twilio.methods.ShortCodes.updateShortCodes(
             clientConfig,
@@ -47,14 +56,14 @@ class ShortCodesNamespace(private val clientConfig: ClientConfig) {
             smsMethod,
             smsFallbackUrl,
             smsFallbackMethod,
-            options
+            options,
         )
     }
 
     /**
-     * Lists short codes belonging to an account. Filter the results by `FriendlyName` or match numbers with
-     * `ShortCode`, which supports partial numbers and `*` as a wildcard; use the pagination parameters to retrieve
-     * additional pages.
+     * Lists short codes belonging to an account. Filter the results by `FriendlyName` or match
+     * numbers with `ShortCode`, which supports partial numbers and `*` as a wildcard; use the
+     * pagination parameters to retrieve additional pages.
      *
      * Retrieve a list of short-codes belonging to the account used to make the request
      */
@@ -65,7 +74,7 @@ class ShortCodesNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.ShortCodes.ListShortCodesResponse {
         return dev.octri.showcase.twilio.methods.ShortCodes.listShortCodes(
             clientConfig,
@@ -75,14 +84,14 @@ class ShortCodesNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists short codes belonging to an account. Filter the results by `FriendlyName` or match numbers with
-     * `ShortCode`, which supports partial numbers and `*` as a wildcard; use the pagination parameters to retrieve
-     * additional pages.
+     * Lists short codes belonging to an account. Filter the results by `FriendlyName` or match
+     * numbers with `ShortCode`, which supports partial numbers and `*` as a wildcard; use the
+     * pagination parameters to retrieve additional pages.
      *
      * Retrieve a list of short-codes belonging to the account used to make the request
      */
@@ -93,7 +102,7 @@ class ShortCodesNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountShortCode> {
         return dev.octri.showcase.twilio.methods.ShortCodes.listShortCodesPaginated(
             clientConfig,
@@ -103,14 +112,14 @@ class ShortCodesNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists short codes belonging to an account. Filter the results by `FriendlyName` or match numbers with
-     * `ShortCode`, which supports partial numbers and `*` as a wildcard; use the pagination parameters to retrieve
-     * additional pages.
+     * Lists short codes belonging to an account. Filter the results by `FriendlyName` or match
+     * numbers with `ShortCode`, which supports partial numbers and `*` as a wildcard; use the
+     * pagination parameters to retrieve additional pages.
      *
      * Retrieve a list of short-codes belonging to the account used to make the request
      */
@@ -121,8 +130,13 @@ class ShortCodesNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.ShortCodes.ListShortCodesResponse, ApiV2010AccountShortCode>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.ShortCodes.ListShortCodesResponse,
+            ApiV2010AccountShortCode,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.ShortCodes.listShortCodesPages(
             clientConfig,
             accountSid,
@@ -131,38 +145,44 @@ class ShortCodesNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ShortCodesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ShortCodesNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves a specific short code from an account. Use `AccountSid` and `Sid` to identify the account and short
-         * code; both identifiers must match their documented SID formats.
+         * Retrieves a specific short code from an account. Use `AccountSid` and `Sid` to identify
+         * the account and short code; both identifiers must match their documented SID formats.
          *
          * Fetch an instance of a short code
          */
         suspend fun fetch(
             accountSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountShortCode> {
             return dev.octri.showcase.twilio.methods.ShortCodes.fetchShortCodesWithRawResponse(
                 clientConfig,
                 accountSid,
                 sid,
-                options
+                options,
             )
         }
 
         /**
-         * Updates a short code's configuration for handling incoming SMS messages. Supply any fields you want to
-         * change; `SmsMethod` and `SmsFallbackMethod` accept GET or POST, and `ApiVersion` accepts either of the
-         * documented API versions.
+         * Updates a short code's configuration for handling incoming SMS messages. Supply any
+         * fields you want to change; `SmsMethod` and `SmsFallbackMethod` accept GET or POST, and
+         * `ApiVersion` accepts either of the documented API versions.
          *
          * Update a short code with the following parameters
          */
@@ -175,7 +195,7 @@ class ShortCodesNamespace(private val clientConfig: ClientConfig) {
             smsMethod: UpdateShortCodesSmsMethodEnum? = null,
             smsFallbackUrl: String? = null,
             smsFallbackMethod: UpdateShortCodesSmsFallbackMethodEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountShortCode> {
             return dev.octri.showcase.twilio.methods.ShortCodes.updateShortCodesWithRawResponse(
                 clientConfig,
@@ -187,14 +207,14 @@ class ShortCodesNamespace(private val clientConfig: ClientConfig) {
                 smsMethod,
                 smsFallbackUrl,
                 smsFallbackMethod,
-                options
+                options,
             )
         }
 
         /**
-         * Lists short codes belonging to an account. Filter the results by `FriendlyName` or match numbers with
-         * `ShortCode`, which supports partial numbers and `*` as a wildcard; use the pagination parameters to retrieve
-         * additional pages.
+         * Lists short codes belonging to an account. Filter the results by `FriendlyName` or match
+         * numbers with `ShortCode`, which supports partial numbers and `*` as a wildcard; use the
+         * pagination parameters to retrieve additional pages.
          *
          * Retrieve a list of short-codes belonging to the account used to make the request
          */
@@ -205,7 +225,7 @@ class ShortCodesNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.twilio.methods.ShortCodes.ListShortCodesResponse> {
             return dev.octri.showcase.twilio.methods.ShortCodes.listShortCodesWithRawResponse(
                 clientConfig,
@@ -215,9 +235,8 @@ class ShortCodesNamespace(private val clientConfig: ClientConfig) {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         }
-
     }
 }

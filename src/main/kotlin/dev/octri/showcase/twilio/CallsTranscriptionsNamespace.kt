@@ -10,9 +10,9 @@ import dev.octri.showcase.twilio.models.RealtimeTranscriptionEnumUpdateStatus
 
 class CallsTranscriptionsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a realtime transcription for a call. Use `Track` to select which audio tracks to transcribe, and
-     * configure callback, language, or transcription options as needed. The response includes the transcription SID,
-     * associated call and account SIDs, and status.
+     * Creates a realtime transcription for a call. Use `Track` to select which audio tracks to
+     * transcribe, and configure callback, language, or transcription options as needed. The
+     * response includes the transcription SID, associated call and account SIDs, and status.
      *
      * Create a Transcription
      */
@@ -37,68 +37,76 @@ class CallsTranscriptionsNamespace(private val clientConfig: ClientConfig) {
         conversationId: String? = null,
         transcriptionConfigurationId: String? = null,
         enableProviderData: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountCallRealtimeTranscription {
-        return dev.octri.showcase.twilio.methods.calls.CallsTranscriptions.createCallsTranscriptions(
-            clientConfig,
-            accountSid,
-            callSid,
-            name,
-            track,
-            statusCallbackUrl,
-            statusCallbackMethod,
-            inboundTrackLabel,
-            outboundTrackLabel,
-            partialResults,
-            languageCode,
-            transcriptionEngine,
-            profanityFilter,
-            speechModel,
-            hints,
-            enableAutomaticPunctuation,
-            intelligenceService,
-            conversationConfiguration,
-            conversationId,
-            transcriptionConfigurationId,
-            enableProviderData,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.calls.CallsTranscriptions
+            .createCallsTranscriptions(
+                clientConfig,
+                accountSid,
+                callSid,
+                name,
+                track,
+                statusCallbackUrl,
+                statusCallbackMethod,
+                inboundTrackLabel,
+                outboundTrackLabel,
+                partialResults,
+                languageCode,
+                transcriptionEngine,
+                profanityFilter,
+                speechModel,
+                hints,
+                enableAutomaticPunctuation,
+                intelligenceService,
+                conversationConfiguration,
+                conversationId,
+                transcriptionConfigurationId,
+                enableProviderData,
+                options,
+            )
     }
 
     /**
-     * Stops a realtime transcription associated with a call. Identify it by its transcription SID or by the `name`
-     * supplied when it was created, and set `Status` to `stopped`. The response contains the transcription object with
-     * its updated status.
+     * Stops a realtime transcription associated with a call. Identify it by its transcription SID
+     * or by the `name` supplied when it was created, and set `Status` to `stopped`. The response
+     * contains the transcription object with its updated status.
      *
-     * Stop a Transcription using either the SID of the Transcription resource or the `name` used when creating the
-     * resource
+     * Stop a Transcription using either the SID of the Transcription resource or the `name` used
+     * when creating the resource
      */
     suspend fun update(
         accountSid: String,
         callSid: String,
         sid: String,
         status: RealtimeTranscriptionEnumUpdateStatus,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountCallRealtimeTranscription {
-        return dev.octri.showcase.twilio.methods.calls.CallsTranscriptions.updateCallsTranscriptions(
-            clientConfig,
-            accountSid,
-            callSid,
-            sid,
-            status,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.calls.CallsTranscriptions
+            .updateCallsTranscriptions(
+                clientConfig,
+                accountSid,
+                callSid,
+                sid,
+                status,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [CallsTranscriptionsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [CallsTranscriptionsNamespace], returning the [SdkResponse] envelope around
+     * each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a realtime transcription for a call. Use `Track` to select which audio tracks to transcribe, and
-         * configure callback, language, or transcription options as needed. The response includes the transcription
-         * SID, associated call and account SIDs, and status.
+         * Creates a realtime transcription for a call. Use `Track` to select which audio tracks to
+         * transcribe, and configure callback, language, or transcription options as needed. The
+         * response includes the transcription SID, associated call and account SIDs, and status.
          *
          * Create a Transcription
          */
@@ -123,58 +131,59 @@ class CallsTranscriptionsNamespace(private val clientConfig: ClientConfig) {
             conversationId: String? = null,
             transcriptionConfigurationId: String? = null,
             enableProviderData: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountCallRealtimeTranscription> {
-            return dev.octri.showcase.twilio.methods.calls.CallsTranscriptions.createCallsTranscriptionsWithRawResponse(
-                clientConfig,
-                accountSid,
-                callSid,
-                name,
-                track,
-                statusCallbackUrl,
-                statusCallbackMethod,
-                inboundTrackLabel,
-                outboundTrackLabel,
-                partialResults,
-                languageCode,
-                transcriptionEngine,
-                profanityFilter,
-                speechModel,
-                hints,
-                enableAutomaticPunctuation,
-                intelligenceService,
-                conversationConfiguration,
-                conversationId,
-                transcriptionConfigurationId,
-                enableProviderData,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.calls.CallsTranscriptions
+                .createCallsTranscriptionsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    callSid,
+                    name,
+                    track,
+                    statusCallbackUrl,
+                    statusCallbackMethod,
+                    inboundTrackLabel,
+                    outboundTrackLabel,
+                    partialResults,
+                    languageCode,
+                    transcriptionEngine,
+                    profanityFilter,
+                    speechModel,
+                    hints,
+                    enableAutomaticPunctuation,
+                    intelligenceService,
+                    conversationConfiguration,
+                    conversationId,
+                    transcriptionConfigurationId,
+                    enableProviderData,
+                    options,
+                )
         }
 
         /**
-         * Stops a realtime transcription associated with a call. Identify it by its transcription SID or by the `name`
-         * supplied when it was created, and set `Status` to `stopped`. The response contains the transcription object
-         * with its updated status.
+         * Stops a realtime transcription associated with a call. Identify it by its transcription
+         * SID or by the `name` supplied when it was created, and set `Status` to `stopped`. The
+         * response contains the transcription object with its updated status.
          *
-         * Stop a Transcription using either the SID of the Transcription resource or the `name` used when creating the
-         * resource
+         * Stop a Transcription using either the SID of the Transcription resource or the `name`
+         * used when creating the resource
          */
         suspend fun update(
             accountSid: String,
             callSid: String,
             sid: String,
             status: RealtimeTranscriptionEnumUpdateStatus,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountCallRealtimeTranscription> {
-            return dev.octri.showcase.twilio.methods.calls.CallsTranscriptions.updateCallsTranscriptionsWithRawResponse(
-                clientConfig,
-                accountSid,
-                callSid,
-                sid,
-                status,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.calls.CallsTranscriptions
+                .updateCallsTranscriptionsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    callSid,
+                    sid,
+                    status,
+                    options,
+                )
         }
-
     }
 }

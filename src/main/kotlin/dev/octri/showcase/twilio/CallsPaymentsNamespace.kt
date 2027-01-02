@@ -12,9 +12,7 @@ import dev.octri.showcase.twilio.models.PaymentsEnumStatus
 import dev.octri.showcase.twilio.models.PaymentsEnumTokenType
 
 class CallsPaymentsNamespace(private val clientConfig: ClientConfig) {
-    /**
-     * create an instance of payments. This will start a new payments session
-     */
+    /** create an instance of payments. This will start a new payments session */
     suspend fun create(
         accountSid: String,
         callSid: String,
@@ -36,7 +34,7 @@ class CallsPaymentsNamespace(private val clientConfig: ClientConfig) {
         validCardTypes: String? = null,
         requireMatchingInputs: String? = null,
         confirmation: CreateCallsPaymentsConfirmationEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountCallPayments {
         return dev.octri.showcase.twilio.methods.calls.CallsPayments.createCallsPayments(
             clientConfig,
@@ -60,13 +58,11 @@ class CallsPaymentsNamespace(private val clientConfig: ClientConfig) {
             validCardTypes,
             requireMatchingInputs,
             confirmation,
-            options
+            options,
         )
     }
 
-    /**
-     * update an instance of payments with different phases of payment flows.
-     */
+    /** update an instance of payments with different phases of payment flows. */
     suspend fun update(
         accountSid: String,
         callSid: String,
@@ -75,7 +71,7 @@ class CallsPaymentsNamespace(private val clientConfig: ClientConfig) {
         statusCallback: String,
         capture: PaymentsEnumCapture? = null,
         status: PaymentsEnumStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountCallPayments {
         return dev.octri.showcase.twilio.methods.calls.CallsPayments.updateCallsPayments(
             clientConfig,
@@ -86,18 +82,22 @@ class CallsPaymentsNamespace(private val clientConfig: ClientConfig) {
             statusCallback,
             capture,
             status,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [CallsPaymentsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [CallsPaymentsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
-        /**
-         * create an instance of payments. This will start a new payments session
-         */
+        /** create an instance of payments. This will start a new payments session */
         suspend fun create(
             accountSid: String,
             callSid: String,
@@ -119,37 +119,36 @@ class CallsPaymentsNamespace(private val clientConfig: ClientConfig) {
             validCardTypes: String? = null,
             requireMatchingInputs: String? = null,
             confirmation: CreateCallsPaymentsConfirmationEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountCallPayments> {
-            return dev.octri.showcase.twilio.methods.calls.CallsPayments.createCallsPaymentsWithRawResponse(
-                clientConfig,
-                accountSid,
-                callSid,
-                idempotencyKey,
-                statusCallback,
-                bankAccountType,
-                chargeAmount,
-                currency,
-                description,
-                input,
-                minPostalCodeLength,
-                parameter,
-                paymentConnector,
-                paymentMethod,
-                postalCode,
-                securityCode,
-                timeout,
-                tokenType,
-                validCardTypes,
-                requireMatchingInputs,
-                confirmation,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.calls.CallsPayments
+                .createCallsPaymentsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    callSid,
+                    idempotencyKey,
+                    statusCallback,
+                    bankAccountType,
+                    chargeAmount,
+                    currency,
+                    description,
+                    input,
+                    minPostalCodeLength,
+                    parameter,
+                    paymentConnector,
+                    paymentMethod,
+                    postalCode,
+                    securityCode,
+                    timeout,
+                    tokenType,
+                    validCardTypes,
+                    requireMatchingInputs,
+                    confirmation,
+                    options,
+                )
         }
 
-        /**
-         * update an instance of payments with different phases of payment flows.
-         */
+        /** update an instance of payments with different phases of payment flows. */
         suspend fun update(
             accountSid: String,
             callSid: String,
@@ -158,20 +157,20 @@ class CallsPaymentsNamespace(private val clientConfig: ClientConfig) {
             statusCallback: String,
             capture: PaymentsEnumCapture? = null,
             status: PaymentsEnumStatus? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountCallPayments> {
-            return dev.octri.showcase.twilio.methods.calls.CallsPayments.updateCallsPaymentsWithRawResponse(
-                clientConfig,
-                accountSid,
-                callSid,
-                sid,
-                idempotencyKey,
-                statusCallback,
-                capture,
-                status,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.calls.CallsPayments
+                .updateCallsPaymentsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    callSid,
+                    sid,
+                    idempotencyKey,
+                    statusCallback,
+                    capture,
+                    status,
+                    options,
+                )
         }
-
     }
 }

@@ -13,25 +13,21 @@ import dev.octri.showcase.twilio.models.StreamEnumUpdateStatus
 
 internal object CallsStreamsCreateCallsStreamsOperation {
     /**
-     * Creates a media Stream associated with a call. Provide the required `Url` for the WebSocket connection and
-     * optionally configure audio tracks, a status callback, and callback parameters.
+     * Creates a media Stream associated with a call. Provide the required `Url` for the WebSocket
+     * connection and optionally configure audio tracks, a status callback, and callback parameters.
      *
      * Create a Stream
      *
      * @param accountSid The SID of the Account that created this Stream resource.
      * @param callSid The SID of the Call the Stream resource is associated with.
-     * @param url Relative or absolute URL where WebSocket connection will be
-     *   established.
-     * @param name The user-specified name of this Stream, if one was given when the
-     *   Stream was created. This can be used to stop the Stream.
-     * @param track The tracks to be included in the Stream. Possible values are
-     *   `inbound_track`, `outbound_track`, `both_tracks`. Default value is
-     *   `inbound_track`.
-     * @param statusCallback Absolute URL to which Twilio sends status callback HTTP
-     *   requests.
-     * @param statusCallbackMethod The HTTP method Twilio uses when sending
-     *   `status_callback` requests. Possible values are `GET` and `POST`. Default is
-     *   `POST`.
+     * @param url Relative or absolute URL where WebSocket connection will be established.
+     * @param name The user-specified name of this Stream, if one was given when the Stream was
+     *   created. This can be used to stop the Stream.
+     * @param track The tracks to be included in the Stream. Possible values are `inbound_track`,
+     *   `outbound_track`, `both_tracks`. Default value is `inbound_track`.
+     * @param statusCallback Absolute URL to which Twilio sends status callback HTTP requests.
+     * @param statusCallbackMethod The HTTP method Twilio uses when sending `status_callback`
+     *   requests. Possible values are `GET` and `POST`. Default is `POST`.
      * @param parameter1Name Parameter name
      * @param parameter1Value Parameter value
      * @param parameter2Name Parameter name
@@ -234,16 +230,19 @@ internal object CallsStreamsCreateCallsStreamsOperation {
     suspend fun createCallsStreams(
         clientConfig: ClientConfig,
         request: CallsStreams.CreateCallsStreamsRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountCallStream {
         return createCallsStreamsWithRawResponse(clientConfig, request, options).data
     }
 
-    /** [createCallsStreams], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createCallsStreams], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createCallsStreamsWithRawResponse(
         clientConfig: ClientConfig,
         request: CallsStreams.CreateCallsStreamsRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountCallStream> {
         validateCreateCallsStreamsRequest(request)
 
@@ -257,16 +256,24 @@ internal object CallsStreamsCreateCallsStreamsOperation {
                 body = buildCreateCallsStreamsBody(request),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "createCallsStreams",
-                options = options
+                options = options,
             )
         )
     }
 
     private fun validateCreateCallsStreamsRequest(request: CallsStreams.CreateCallsStreamsRequest) {
-        Validation.validateLength("AccountSid", request.accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            request.accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", request.accountSid, "^AC[0-9a-fA-F]{32}$")
 
-        Validation.validateLength("CallSid", request.callSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "CallSid",
+            request.callSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("CallSid", request.callSid, "^CA[0-9a-fA-F]{32}$")
 
         Validation.validateUri("Url", request.url)
@@ -276,537 +283,341 @@ internal object CallsStreamsCreateCallsStreamsOperation {
         }
     }
 
-    private fun buildCreateCallsStreamsBody(request: CallsStreams.CreateCallsStreamsRequest): Map<String, Any?> =
-        buildMap {
-            putAll(buildCreateCallsStreamsBodyFromUrl(request))
-            putAll(buildCreateCallsStreamsBodyFromParameter4Value(request))
-            putAll(buildCreateCallsStreamsBodyFromParameter10Value(request))
-            putAll(buildCreateCallsStreamsBodyFromParameter16Value(request))
-            putAll(buildCreateCallsStreamsBodyFromParameter22Value(request))
-            putAll(buildCreateCallsStreamsBodyFromParameter28Value(request))
-            putAll(buildCreateCallsStreamsBodyFromParameter34Value(request))
-            putAll(buildCreateCallsStreamsBodyFromParameter40Value(request))
-            putAll(buildCreateCallsStreamsBodyFromParameter46Value(request))
-            putAll(buildCreateCallsStreamsBodyFromParameter52Value(request))
-            putAll(buildCreateCallsStreamsBodyFromParameter58Value(request))
-            putAll(buildCreateCallsStreamsBodyFromParameter64Value(request))
-            putAll(buildCreateCallsStreamsBodyFromParameter70Value(request))
-            putAll(buildCreateCallsStreamsBodyFromParameter76Value(request))
-            putAll(buildCreateCallsStreamsBodyFromParameter82Value(request))
-            putAll(buildCreateCallsStreamsBodyFromParameter88Value(request))
-            putAll(buildCreateCallsStreamsBodyFromParameter94Value(request))
-        }
+    private fun buildCreateCallsStreamsBody(
+        request: CallsStreams.CreateCallsStreamsRequest
+    ): Map<String, Any?> = buildMap {
+        putAll(buildCreateCallsStreamsBodyFromUrl(request))
+        putAll(buildCreateCallsStreamsBodyFromParameter4Value(request))
+        putAll(buildCreateCallsStreamsBodyFromParameter10Value(request))
+        putAll(buildCreateCallsStreamsBodyFromParameter16Value(request))
+        putAll(buildCreateCallsStreamsBodyFromParameter22Value(request))
+        putAll(buildCreateCallsStreamsBodyFromParameter28Value(request))
+        putAll(buildCreateCallsStreamsBodyFromParameter34Value(request))
+        putAll(buildCreateCallsStreamsBodyFromParameter40Value(request))
+        putAll(buildCreateCallsStreamsBodyFromParameter46Value(request))
+        putAll(buildCreateCallsStreamsBodyFromParameter52Value(request))
+        putAll(buildCreateCallsStreamsBodyFromParameter58Value(request))
+        putAll(buildCreateCallsStreamsBodyFromParameter64Value(request))
+        putAll(buildCreateCallsStreamsBodyFromParameter70Value(request))
+        putAll(buildCreateCallsStreamsBodyFromParameter76Value(request))
+        putAll(buildCreateCallsStreamsBodyFromParameter82Value(request))
+        putAll(buildCreateCallsStreamsBodyFromParameter88Value(request))
+        putAll(buildCreateCallsStreamsBodyFromParameter94Value(request))
+    }
 
-    private fun buildCreateCallsStreamsBodyFromUrl(request: CallsStreams.CreateCallsStreamsRequest): Map<String, Any?> =
+    private fun buildCreateCallsStreamsBodyFromUrl(
+        request: CallsStreams.CreateCallsStreamsRequest
+    ): Map<String, Any?> =
         SdkClient.bodyMap(
             "Url" to request.url,
             "Name" to SdkClient.omitIfNull(request.name),
             "Track" to SdkClient.omitIfNull(request.track),
-            "StatusCallback" to
-    SdkClient.omitIfNull(request.statusCallback),
-            "StatusCallbackMethod" to
-    SdkClient.omitIfNull(request.statusCallbackMethod),
-            "Parameter1.Name" to
-    SdkClient.omitIfNull(request.parameter1Name),
-            "Parameter1.Value" to
-    SdkClient.omitIfNull(request.parameter1Value),
-            "Parameter2.Name" to
-    SdkClient.omitIfNull(request.parameter2Name),
-            "Parameter2.Value" to
-    SdkClient.omitIfNull(request.parameter2Value),
-            "Parameter3.Name" to
-    SdkClient.omitIfNull(request.parameter3Name),
-            "Parameter3.Value" to
-    SdkClient.omitIfNull(request.parameter3Value),
-            "Parameter4.Name" to
-    SdkClient.omitIfNull(request.parameter4Name),
+            "StatusCallback" to SdkClient.omitIfNull(request.statusCallback),
+            "StatusCallbackMethod" to SdkClient.omitIfNull(request.statusCallbackMethod),
+            "Parameter1.Name" to SdkClient.omitIfNull(request.parameter1Name),
+            "Parameter1.Value" to SdkClient.omitIfNull(request.parameter1Value),
+            "Parameter2.Name" to SdkClient.omitIfNull(request.parameter2Name),
+            "Parameter2.Value" to SdkClient.omitIfNull(request.parameter2Value),
+            "Parameter3.Name" to SdkClient.omitIfNull(request.parameter3Name),
+            "Parameter3.Value" to SdkClient.omitIfNull(request.parameter3Value),
+            "Parameter4.Name" to SdkClient.omitIfNull(request.parameter4Name),
         )
 
     private fun buildCreateCallsStreamsBodyFromParameter4Value(
         request: CallsStreams.CreateCallsStreamsRequest
     ): Map<String, Any?> =
         SdkClient.bodyMap(
-            "Parameter4.Value" to
-    SdkClient.omitIfNull(request.parameter4Value),
-            "Parameter5.Name" to
-    SdkClient.omitIfNull(request.parameter5Name),
-            "Parameter5.Value" to
-    SdkClient.omitIfNull(request.parameter5Value),
-            "Parameter6.Name" to
-    SdkClient.omitIfNull(request.parameter6Name),
-            "Parameter6.Value" to
-    SdkClient.omitIfNull(request.parameter6Value),
-            "Parameter7.Name" to
-    SdkClient.omitIfNull(request.parameter7Name),
-            "Parameter7.Value" to
-    SdkClient.omitIfNull(request.parameter7Value),
-            "Parameter8.Name" to
-    SdkClient.omitIfNull(request.parameter8Name),
-            "Parameter8.Value" to
-    SdkClient.omitIfNull(request.parameter8Value),
-            "Parameter9.Name" to
-    SdkClient.omitIfNull(request.parameter9Name),
-            "Parameter9.Value" to
-    SdkClient.omitIfNull(request.parameter9Value),
-            "Parameter10.Name" to
-    SdkClient.omitIfNull(request.parameter10Name),
+            "Parameter4.Value" to SdkClient.omitIfNull(request.parameter4Value),
+            "Parameter5.Name" to SdkClient.omitIfNull(request.parameter5Name),
+            "Parameter5.Value" to SdkClient.omitIfNull(request.parameter5Value),
+            "Parameter6.Name" to SdkClient.omitIfNull(request.parameter6Name),
+            "Parameter6.Value" to SdkClient.omitIfNull(request.parameter6Value),
+            "Parameter7.Name" to SdkClient.omitIfNull(request.parameter7Name),
+            "Parameter7.Value" to SdkClient.omitIfNull(request.parameter7Value),
+            "Parameter8.Name" to SdkClient.omitIfNull(request.parameter8Name),
+            "Parameter8.Value" to SdkClient.omitIfNull(request.parameter8Value),
+            "Parameter9.Name" to SdkClient.omitIfNull(request.parameter9Name),
+            "Parameter9.Value" to SdkClient.omitIfNull(request.parameter9Value),
+            "Parameter10.Name" to SdkClient.omitIfNull(request.parameter10Name),
         )
 
     private fun buildCreateCallsStreamsBodyFromParameter10Value(
         request: CallsStreams.CreateCallsStreamsRequest
     ): Map<String, Any?> =
         SdkClient.bodyMap(
-            "Parameter10.Value" to
-    SdkClient.omitIfNull(request.parameter10Value),
-            "Parameter11.Name" to
-    SdkClient.omitIfNull(request.parameter11Name),
-            "Parameter11.Value" to
-    SdkClient.omitIfNull(request.parameter11Value),
-            "Parameter12.Name" to
-    SdkClient.omitIfNull(request.parameter12Name),
-            "Parameter12.Value" to
-    SdkClient.omitIfNull(request.parameter12Value),
-            "Parameter13.Name" to
-    SdkClient.omitIfNull(request.parameter13Name),
-            "Parameter13.Value" to
-    SdkClient.omitIfNull(request.parameter13Value),
-            "Parameter14.Name" to
-    SdkClient.omitIfNull(request.parameter14Name),
-            "Parameter14.Value" to
-    SdkClient.omitIfNull(request.parameter14Value),
-            "Parameter15.Name" to
-    SdkClient.omitIfNull(request.parameter15Name),
-            "Parameter15.Value" to
-    SdkClient.omitIfNull(request.parameter15Value),
-            "Parameter16.Name" to
-    SdkClient.omitIfNull(request.parameter16Name),
+            "Parameter10.Value" to SdkClient.omitIfNull(request.parameter10Value),
+            "Parameter11.Name" to SdkClient.omitIfNull(request.parameter11Name),
+            "Parameter11.Value" to SdkClient.omitIfNull(request.parameter11Value),
+            "Parameter12.Name" to SdkClient.omitIfNull(request.parameter12Name),
+            "Parameter12.Value" to SdkClient.omitIfNull(request.parameter12Value),
+            "Parameter13.Name" to SdkClient.omitIfNull(request.parameter13Name),
+            "Parameter13.Value" to SdkClient.omitIfNull(request.parameter13Value),
+            "Parameter14.Name" to SdkClient.omitIfNull(request.parameter14Name),
+            "Parameter14.Value" to SdkClient.omitIfNull(request.parameter14Value),
+            "Parameter15.Name" to SdkClient.omitIfNull(request.parameter15Name),
+            "Parameter15.Value" to SdkClient.omitIfNull(request.parameter15Value),
+            "Parameter16.Name" to SdkClient.omitIfNull(request.parameter16Name),
         )
 
     private fun buildCreateCallsStreamsBodyFromParameter16Value(
         request: CallsStreams.CreateCallsStreamsRequest
     ): Map<String, Any?> =
         SdkClient.bodyMap(
-            "Parameter16.Value" to
-    SdkClient.omitIfNull(request.parameter16Value),
-            "Parameter17.Name" to
-    SdkClient.omitIfNull(request.parameter17Name),
-            "Parameter17.Value" to
-    SdkClient.omitIfNull(request.parameter17Value),
-            "Parameter18.Name" to
-    SdkClient.omitIfNull(request.parameter18Name),
-            "Parameter18.Value" to
-    SdkClient.omitIfNull(request.parameter18Value),
-            "Parameter19.Name" to
-    SdkClient.omitIfNull(request.parameter19Name),
-            "Parameter19.Value" to
-    SdkClient.omitIfNull(request.parameter19Value),
-            "Parameter20.Name" to
-    SdkClient.omitIfNull(request.parameter20Name),
-            "Parameter20.Value" to
-    SdkClient.omitIfNull(request.parameter20Value),
-            "Parameter21.Name" to
-    SdkClient.omitIfNull(request.parameter21Name),
-            "Parameter21.Value" to
-    SdkClient.omitIfNull(request.parameter21Value),
-            "Parameter22.Name" to
-    SdkClient.omitIfNull(request.parameter22Name),
+            "Parameter16.Value" to SdkClient.omitIfNull(request.parameter16Value),
+            "Parameter17.Name" to SdkClient.omitIfNull(request.parameter17Name),
+            "Parameter17.Value" to SdkClient.omitIfNull(request.parameter17Value),
+            "Parameter18.Name" to SdkClient.omitIfNull(request.parameter18Name),
+            "Parameter18.Value" to SdkClient.omitIfNull(request.parameter18Value),
+            "Parameter19.Name" to SdkClient.omitIfNull(request.parameter19Name),
+            "Parameter19.Value" to SdkClient.omitIfNull(request.parameter19Value),
+            "Parameter20.Name" to SdkClient.omitIfNull(request.parameter20Name),
+            "Parameter20.Value" to SdkClient.omitIfNull(request.parameter20Value),
+            "Parameter21.Name" to SdkClient.omitIfNull(request.parameter21Name),
+            "Parameter21.Value" to SdkClient.omitIfNull(request.parameter21Value),
+            "Parameter22.Name" to SdkClient.omitIfNull(request.parameter22Name),
         )
 
     private fun buildCreateCallsStreamsBodyFromParameter22Value(
         request: CallsStreams.CreateCallsStreamsRequest
     ): Map<String, Any?> =
         SdkClient.bodyMap(
-            "Parameter22.Value" to
-    SdkClient.omitIfNull(request.parameter22Value),
-            "Parameter23.Name" to
-    SdkClient.omitIfNull(request.parameter23Name),
-            "Parameter23.Value" to
-    SdkClient.omitIfNull(request.parameter23Value),
-            "Parameter24.Name" to
-    SdkClient.omitIfNull(request.parameter24Name),
-            "Parameter24.Value" to
-    SdkClient.omitIfNull(request.parameter24Value),
-            "Parameter25.Name" to
-    SdkClient.omitIfNull(request.parameter25Name),
-            "Parameter25.Value" to
-    SdkClient.omitIfNull(request.parameter25Value),
-            "Parameter26.Name" to
-    SdkClient.omitIfNull(request.parameter26Name),
-            "Parameter26.Value" to
-    SdkClient.omitIfNull(request.parameter26Value),
-            "Parameter27.Name" to
-    SdkClient.omitIfNull(request.parameter27Name),
-            "Parameter27.Value" to
-    SdkClient.omitIfNull(request.parameter27Value),
-            "Parameter28.Name" to
-    SdkClient.omitIfNull(request.parameter28Name),
+            "Parameter22.Value" to SdkClient.omitIfNull(request.parameter22Value),
+            "Parameter23.Name" to SdkClient.omitIfNull(request.parameter23Name),
+            "Parameter23.Value" to SdkClient.omitIfNull(request.parameter23Value),
+            "Parameter24.Name" to SdkClient.omitIfNull(request.parameter24Name),
+            "Parameter24.Value" to SdkClient.omitIfNull(request.parameter24Value),
+            "Parameter25.Name" to SdkClient.omitIfNull(request.parameter25Name),
+            "Parameter25.Value" to SdkClient.omitIfNull(request.parameter25Value),
+            "Parameter26.Name" to SdkClient.omitIfNull(request.parameter26Name),
+            "Parameter26.Value" to SdkClient.omitIfNull(request.parameter26Value),
+            "Parameter27.Name" to SdkClient.omitIfNull(request.parameter27Name),
+            "Parameter27.Value" to SdkClient.omitIfNull(request.parameter27Value),
+            "Parameter28.Name" to SdkClient.omitIfNull(request.parameter28Name),
         )
 
     private fun buildCreateCallsStreamsBodyFromParameter28Value(
         request: CallsStreams.CreateCallsStreamsRequest
     ): Map<String, Any?> =
         SdkClient.bodyMap(
-            "Parameter28.Value" to
-    SdkClient.omitIfNull(request.parameter28Value),
-            "Parameter29.Name" to
-    SdkClient.omitIfNull(request.parameter29Name),
-            "Parameter29.Value" to
-    SdkClient.omitIfNull(request.parameter29Value),
-            "Parameter30.Name" to
-    SdkClient.omitIfNull(request.parameter30Name),
-            "Parameter30.Value" to
-    SdkClient.omitIfNull(request.parameter30Value),
-            "Parameter31.Name" to
-    SdkClient.omitIfNull(request.parameter31Name),
-            "Parameter31.Value" to
-    SdkClient.omitIfNull(request.parameter31Value),
-            "Parameter32.Name" to
-    SdkClient.omitIfNull(request.parameter32Name),
-            "Parameter32.Value" to
-    SdkClient.omitIfNull(request.parameter32Value),
-            "Parameter33.Name" to
-    SdkClient.omitIfNull(request.parameter33Name),
-            "Parameter33.Value" to
-    SdkClient.omitIfNull(request.parameter33Value),
-            "Parameter34.Name" to
-    SdkClient.omitIfNull(request.parameter34Name),
+            "Parameter28.Value" to SdkClient.omitIfNull(request.parameter28Value),
+            "Parameter29.Name" to SdkClient.omitIfNull(request.parameter29Name),
+            "Parameter29.Value" to SdkClient.omitIfNull(request.parameter29Value),
+            "Parameter30.Name" to SdkClient.omitIfNull(request.parameter30Name),
+            "Parameter30.Value" to SdkClient.omitIfNull(request.parameter30Value),
+            "Parameter31.Name" to SdkClient.omitIfNull(request.parameter31Name),
+            "Parameter31.Value" to SdkClient.omitIfNull(request.parameter31Value),
+            "Parameter32.Name" to SdkClient.omitIfNull(request.parameter32Name),
+            "Parameter32.Value" to SdkClient.omitIfNull(request.parameter32Value),
+            "Parameter33.Name" to SdkClient.omitIfNull(request.parameter33Name),
+            "Parameter33.Value" to SdkClient.omitIfNull(request.parameter33Value),
+            "Parameter34.Name" to SdkClient.omitIfNull(request.parameter34Name),
         )
 
     private fun buildCreateCallsStreamsBodyFromParameter34Value(
         request: CallsStreams.CreateCallsStreamsRequest
     ): Map<String, Any?> =
         SdkClient.bodyMap(
-            "Parameter34.Value" to
-    SdkClient.omitIfNull(request.parameter34Value),
-            "Parameter35.Name" to
-    SdkClient.omitIfNull(request.parameter35Name),
-            "Parameter35.Value" to
-    SdkClient.omitIfNull(request.parameter35Value),
-            "Parameter36.Name" to
-    SdkClient.omitIfNull(request.parameter36Name),
-            "Parameter36.Value" to
-    SdkClient.omitIfNull(request.parameter36Value),
-            "Parameter37.Name" to
-    SdkClient.omitIfNull(request.parameter37Name),
-            "Parameter37.Value" to
-    SdkClient.omitIfNull(request.parameter37Value),
-            "Parameter38.Name" to
-    SdkClient.omitIfNull(request.parameter38Name),
-            "Parameter38.Value" to
-    SdkClient.omitIfNull(request.parameter38Value),
-            "Parameter39.Name" to
-    SdkClient.omitIfNull(request.parameter39Name),
-            "Parameter39.Value" to
-    SdkClient.omitIfNull(request.parameter39Value),
-            "Parameter40.Name" to
-    SdkClient.omitIfNull(request.parameter40Name),
+            "Parameter34.Value" to SdkClient.omitIfNull(request.parameter34Value),
+            "Parameter35.Name" to SdkClient.omitIfNull(request.parameter35Name),
+            "Parameter35.Value" to SdkClient.omitIfNull(request.parameter35Value),
+            "Parameter36.Name" to SdkClient.omitIfNull(request.parameter36Name),
+            "Parameter36.Value" to SdkClient.omitIfNull(request.parameter36Value),
+            "Parameter37.Name" to SdkClient.omitIfNull(request.parameter37Name),
+            "Parameter37.Value" to SdkClient.omitIfNull(request.parameter37Value),
+            "Parameter38.Name" to SdkClient.omitIfNull(request.parameter38Name),
+            "Parameter38.Value" to SdkClient.omitIfNull(request.parameter38Value),
+            "Parameter39.Name" to SdkClient.omitIfNull(request.parameter39Name),
+            "Parameter39.Value" to SdkClient.omitIfNull(request.parameter39Value),
+            "Parameter40.Name" to SdkClient.omitIfNull(request.parameter40Name),
         )
 
     private fun buildCreateCallsStreamsBodyFromParameter40Value(
         request: CallsStreams.CreateCallsStreamsRequest
     ): Map<String, Any?> =
         SdkClient.bodyMap(
-            "Parameter40.Value" to
-    SdkClient.omitIfNull(request.parameter40Value),
-            "Parameter41.Name" to
-    SdkClient.omitIfNull(request.parameter41Name),
-            "Parameter41.Value" to
-    SdkClient.omitIfNull(request.parameter41Value),
-            "Parameter42.Name" to
-    SdkClient.omitIfNull(request.parameter42Name),
-            "Parameter42.Value" to
-    SdkClient.omitIfNull(request.parameter42Value),
-            "Parameter43.Name" to
-    SdkClient.omitIfNull(request.parameter43Name),
-            "Parameter43.Value" to
-    SdkClient.omitIfNull(request.parameter43Value),
-            "Parameter44.Name" to
-    SdkClient.omitIfNull(request.parameter44Name),
-            "Parameter44.Value" to
-    SdkClient.omitIfNull(request.parameter44Value),
-            "Parameter45.Name" to
-    SdkClient.omitIfNull(request.parameter45Name),
-            "Parameter45.Value" to
-    SdkClient.omitIfNull(request.parameter45Value),
-            "Parameter46.Name" to
-    SdkClient.omitIfNull(request.parameter46Name),
+            "Parameter40.Value" to SdkClient.omitIfNull(request.parameter40Value),
+            "Parameter41.Name" to SdkClient.omitIfNull(request.parameter41Name),
+            "Parameter41.Value" to SdkClient.omitIfNull(request.parameter41Value),
+            "Parameter42.Name" to SdkClient.omitIfNull(request.parameter42Name),
+            "Parameter42.Value" to SdkClient.omitIfNull(request.parameter42Value),
+            "Parameter43.Name" to SdkClient.omitIfNull(request.parameter43Name),
+            "Parameter43.Value" to SdkClient.omitIfNull(request.parameter43Value),
+            "Parameter44.Name" to SdkClient.omitIfNull(request.parameter44Name),
+            "Parameter44.Value" to SdkClient.omitIfNull(request.parameter44Value),
+            "Parameter45.Name" to SdkClient.omitIfNull(request.parameter45Name),
+            "Parameter45.Value" to SdkClient.omitIfNull(request.parameter45Value),
+            "Parameter46.Name" to SdkClient.omitIfNull(request.parameter46Name),
         )
 
     private fun buildCreateCallsStreamsBodyFromParameter46Value(
         request: CallsStreams.CreateCallsStreamsRequest
     ): Map<String, Any?> =
         SdkClient.bodyMap(
-            "Parameter46.Value" to
-    SdkClient.omitIfNull(request.parameter46Value),
-            "Parameter47.Name" to
-    SdkClient.omitIfNull(request.parameter47Name),
-            "Parameter47.Value" to
-    SdkClient.omitIfNull(request.parameter47Value),
-            "Parameter48.Name" to
-    SdkClient.omitIfNull(request.parameter48Name),
-            "Parameter48.Value" to
-    SdkClient.omitIfNull(request.parameter48Value),
-            "Parameter49.Name" to
-    SdkClient.omitIfNull(request.parameter49Name),
-            "Parameter49.Value" to
-    SdkClient.omitIfNull(request.parameter49Value),
-            "Parameter50.Name" to
-    SdkClient.omitIfNull(request.parameter50Name),
-            "Parameter50.Value" to
-    SdkClient.omitIfNull(request.parameter50Value),
-            "Parameter51.Name" to
-    SdkClient.omitIfNull(request.parameter51Name),
-            "Parameter51.Value" to
-    SdkClient.omitIfNull(request.parameter51Value),
-            "Parameter52.Name" to
-    SdkClient.omitIfNull(request.parameter52Name),
+            "Parameter46.Value" to SdkClient.omitIfNull(request.parameter46Value),
+            "Parameter47.Name" to SdkClient.omitIfNull(request.parameter47Name),
+            "Parameter47.Value" to SdkClient.omitIfNull(request.parameter47Value),
+            "Parameter48.Name" to SdkClient.omitIfNull(request.parameter48Name),
+            "Parameter48.Value" to SdkClient.omitIfNull(request.parameter48Value),
+            "Parameter49.Name" to SdkClient.omitIfNull(request.parameter49Name),
+            "Parameter49.Value" to SdkClient.omitIfNull(request.parameter49Value),
+            "Parameter50.Name" to SdkClient.omitIfNull(request.parameter50Name),
+            "Parameter50.Value" to SdkClient.omitIfNull(request.parameter50Value),
+            "Parameter51.Name" to SdkClient.omitIfNull(request.parameter51Name),
+            "Parameter51.Value" to SdkClient.omitIfNull(request.parameter51Value),
+            "Parameter52.Name" to SdkClient.omitIfNull(request.parameter52Name),
         )
 
     private fun buildCreateCallsStreamsBodyFromParameter52Value(
         request: CallsStreams.CreateCallsStreamsRequest
     ): Map<String, Any?> =
         SdkClient.bodyMap(
-            "Parameter52.Value" to
-    SdkClient.omitIfNull(request.parameter52Value),
-            "Parameter53.Name" to
-    SdkClient.omitIfNull(request.parameter53Name),
-            "Parameter53.Value" to
-    SdkClient.omitIfNull(request.parameter53Value),
-            "Parameter54.Name" to
-    SdkClient.omitIfNull(request.parameter54Name),
-            "Parameter54.Value" to
-    SdkClient.omitIfNull(request.parameter54Value),
-            "Parameter55.Name" to
-    SdkClient.omitIfNull(request.parameter55Name),
-            "Parameter55.Value" to
-    SdkClient.omitIfNull(request.parameter55Value),
-            "Parameter56.Name" to
-    SdkClient.omitIfNull(request.parameter56Name),
-            "Parameter56.Value" to
-    SdkClient.omitIfNull(request.parameter56Value),
-            "Parameter57.Name" to
-    SdkClient.omitIfNull(request.parameter57Name),
-            "Parameter57.Value" to
-    SdkClient.omitIfNull(request.parameter57Value),
-            "Parameter58.Name" to
-    SdkClient.omitIfNull(request.parameter58Name),
+            "Parameter52.Value" to SdkClient.omitIfNull(request.parameter52Value),
+            "Parameter53.Name" to SdkClient.omitIfNull(request.parameter53Name),
+            "Parameter53.Value" to SdkClient.omitIfNull(request.parameter53Value),
+            "Parameter54.Name" to SdkClient.omitIfNull(request.parameter54Name),
+            "Parameter54.Value" to SdkClient.omitIfNull(request.parameter54Value),
+            "Parameter55.Name" to SdkClient.omitIfNull(request.parameter55Name),
+            "Parameter55.Value" to SdkClient.omitIfNull(request.parameter55Value),
+            "Parameter56.Name" to SdkClient.omitIfNull(request.parameter56Name),
+            "Parameter56.Value" to SdkClient.omitIfNull(request.parameter56Value),
+            "Parameter57.Name" to SdkClient.omitIfNull(request.parameter57Name),
+            "Parameter57.Value" to SdkClient.omitIfNull(request.parameter57Value),
+            "Parameter58.Name" to SdkClient.omitIfNull(request.parameter58Name),
         )
 
     private fun buildCreateCallsStreamsBodyFromParameter58Value(
         request: CallsStreams.CreateCallsStreamsRequest
     ): Map<String, Any?> =
         SdkClient.bodyMap(
-            "Parameter58.Value" to
-    SdkClient.omitIfNull(request.parameter58Value),
-            "Parameter59.Name" to
-    SdkClient.omitIfNull(request.parameter59Name),
-            "Parameter59.Value" to
-    SdkClient.omitIfNull(request.parameter59Value),
-            "Parameter60.Name" to
-    SdkClient.omitIfNull(request.parameter60Name),
-            "Parameter60.Value" to
-    SdkClient.omitIfNull(request.parameter60Value),
-            "Parameter61.Name" to
-    SdkClient.omitIfNull(request.parameter61Name),
-            "Parameter61.Value" to
-    SdkClient.omitIfNull(request.parameter61Value),
-            "Parameter62.Name" to
-    SdkClient.omitIfNull(request.parameter62Name),
-            "Parameter62.Value" to
-    SdkClient.omitIfNull(request.parameter62Value),
-            "Parameter63.Name" to
-    SdkClient.omitIfNull(request.parameter63Name),
-            "Parameter63.Value" to
-    SdkClient.omitIfNull(request.parameter63Value),
-            "Parameter64.Name" to
-    SdkClient.omitIfNull(request.parameter64Name),
+            "Parameter58.Value" to SdkClient.omitIfNull(request.parameter58Value),
+            "Parameter59.Name" to SdkClient.omitIfNull(request.parameter59Name),
+            "Parameter59.Value" to SdkClient.omitIfNull(request.parameter59Value),
+            "Parameter60.Name" to SdkClient.omitIfNull(request.parameter60Name),
+            "Parameter60.Value" to SdkClient.omitIfNull(request.parameter60Value),
+            "Parameter61.Name" to SdkClient.omitIfNull(request.parameter61Name),
+            "Parameter61.Value" to SdkClient.omitIfNull(request.parameter61Value),
+            "Parameter62.Name" to SdkClient.omitIfNull(request.parameter62Name),
+            "Parameter62.Value" to SdkClient.omitIfNull(request.parameter62Value),
+            "Parameter63.Name" to SdkClient.omitIfNull(request.parameter63Name),
+            "Parameter63.Value" to SdkClient.omitIfNull(request.parameter63Value),
+            "Parameter64.Name" to SdkClient.omitIfNull(request.parameter64Name),
         )
 
     private fun buildCreateCallsStreamsBodyFromParameter64Value(
         request: CallsStreams.CreateCallsStreamsRequest
     ): Map<String, Any?> =
         SdkClient.bodyMap(
-            "Parameter64.Value" to
-    SdkClient.omitIfNull(request.parameter64Value),
-            "Parameter65.Name" to
-    SdkClient.omitIfNull(request.parameter65Name),
-            "Parameter65.Value" to
-    SdkClient.omitIfNull(request.parameter65Value),
-            "Parameter66.Name" to
-    SdkClient.omitIfNull(request.parameter66Name),
-            "Parameter66.Value" to
-    SdkClient.omitIfNull(request.parameter66Value),
-            "Parameter67.Name" to
-    SdkClient.omitIfNull(request.parameter67Name),
-            "Parameter67.Value" to
-    SdkClient.omitIfNull(request.parameter67Value),
-            "Parameter68.Name" to
-    SdkClient.omitIfNull(request.parameter68Name),
-            "Parameter68.Value" to
-    SdkClient.omitIfNull(request.parameter68Value),
-            "Parameter69.Name" to
-    SdkClient.omitIfNull(request.parameter69Name),
-            "Parameter69.Value" to
-    SdkClient.omitIfNull(request.parameter69Value),
-            "Parameter70.Name" to
-    SdkClient.omitIfNull(request.parameter70Name),
+            "Parameter64.Value" to SdkClient.omitIfNull(request.parameter64Value),
+            "Parameter65.Name" to SdkClient.omitIfNull(request.parameter65Name),
+            "Parameter65.Value" to SdkClient.omitIfNull(request.parameter65Value),
+            "Parameter66.Name" to SdkClient.omitIfNull(request.parameter66Name),
+            "Parameter66.Value" to SdkClient.omitIfNull(request.parameter66Value),
+            "Parameter67.Name" to SdkClient.omitIfNull(request.parameter67Name),
+            "Parameter67.Value" to SdkClient.omitIfNull(request.parameter67Value),
+            "Parameter68.Name" to SdkClient.omitIfNull(request.parameter68Name),
+            "Parameter68.Value" to SdkClient.omitIfNull(request.parameter68Value),
+            "Parameter69.Name" to SdkClient.omitIfNull(request.parameter69Name),
+            "Parameter69.Value" to SdkClient.omitIfNull(request.parameter69Value),
+            "Parameter70.Name" to SdkClient.omitIfNull(request.parameter70Name),
         )
 
     private fun buildCreateCallsStreamsBodyFromParameter70Value(
         request: CallsStreams.CreateCallsStreamsRequest
     ): Map<String, Any?> =
         SdkClient.bodyMap(
-            "Parameter70.Value" to
-    SdkClient.omitIfNull(request.parameter70Value),
-            "Parameter71.Name" to
-    SdkClient.omitIfNull(request.parameter71Name),
-            "Parameter71.Value" to
-    SdkClient.omitIfNull(request.parameter71Value),
-            "Parameter72.Name" to
-    SdkClient.omitIfNull(request.parameter72Name),
-            "Parameter72.Value" to
-    SdkClient.omitIfNull(request.parameter72Value),
-            "Parameter73.Name" to
-    SdkClient.omitIfNull(request.parameter73Name),
-            "Parameter73.Value" to
-    SdkClient.omitIfNull(request.parameter73Value),
-            "Parameter74.Name" to
-    SdkClient.omitIfNull(request.parameter74Name),
-            "Parameter74.Value" to
-    SdkClient.omitIfNull(request.parameter74Value),
-            "Parameter75.Name" to
-    SdkClient.omitIfNull(request.parameter75Name),
-            "Parameter75.Value" to
-    SdkClient.omitIfNull(request.parameter75Value),
-            "Parameter76.Name" to
-    SdkClient.omitIfNull(request.parameter76Name),
+            "Parameter70.Value" to SdkClient.omitIfNull(request.parameter70Value),
+            "Parameter71.Name" to SdkClient.omitIfNull(request.parameter71Name),
+            "Parameter71.Value" to SdkClient.omitIfNull(request.parameter71Value),
+            "Parameter72.Name" to SdkClient.omitIfNull(request.parameter72Name),
+            "Parameter72.Value" to SdkClient.omitIfNull(request.parameter72Value),
+            "Parameter73.Name" to SdkClient.omitIfNull(request.parameter73Name),
+            "Parameter73.Value" to SdkClient.omitIfNull(request.parameter73Value),
+            "Parameter74.Name" to SdkClient.omitIfNull(request.parameter74Name),
+            "Parameter74.Value" to SdkClient.omitIfNull(request.parameter74Value),
+            "Parameter75.Name" to SdkClient.omitIfNull(request.parameter75Name),
+            "Parameter75.Value" to SdkClient.omitIfNull(request.parameter75Value),
+            "Parameter76.Name" to SdkClient.omitIfNull(request.parameter76Name),
         )
 
     private fun buildCreateCallsStreamsBodyFromParameter76Value(
         request: CallsStreams.CreateCallsStreamsRequest
     ): Map<String, Any?> =
         SdkClient.bodyMap(
-            "Parameter76.Value" to
-    SdkClient.omitIfNull(request.parameter76Value),
-            "Parameter77.Name" to
-    SdkClient.omitIfNull(request.parameter77Name),
-            "Parameter77.Value" to
-    SdkClient.omitIfNull(request.parameter77Value),
-            "Parameter78.Name" to
-    SdkClient.omitIfNull(request.parameter78Name),
-            "Parameter78.Value" to
-    SdkClient.omitIfNull(request.parameter78Value),
-            "Parameter79.Name" to
-    SdkClient.omitIfNull(request.parameter79Name),
-            "Parameter79.Value" to
-    SdkClient.omitIfNull(request.parameter79Value),
-            "Parameter80.Name" to
-    SdkClient.omitIfNull(request.parameter80Name),
-            "Parameter80.Value" to
-    SdkClient.omitIfNull(request.parameter80Value),
-            "Parameter81.Name" to
-    SdkClient.omitIfNull(request.parameter81Name),
-            "Parameter81.Value" to
-    SdkClient.omitIfNull(request.parameter81Value),
-            "Parameter82.Name" to
-    SdkClient.omitIfNull(request.parameter82Name),
+            "Parameter76.Value" to SdkClient.omitIfNull(request.parameter76Value),
+            "Parameter77.Name" to SdkClient.omitIfNull(request.parameter77Name),
+            "Parameter77.Value" to SdkClient.omitIfNull(request.parameter77Value),
+            "Parameter78.Name" to SdkClient.omitIfNull(request.parameter78Name),
+            "Parameter78.Value" to SdkClient.omitIfNull(request.parameter78Value),
+            "Parameter79.Name" to SdkClient.omitIfNull(request.parameter79Name),
+            "Parameter79.Value" to SdkClient.omitIfNull(request.parameter79Value),
+            "Parameter80.Name" to SdkClient.omitIfNull(request.parameter80Name),
+            "Parameter80.Value" to SdkClient.omitIfNull(request.parameter80Value),
+            "Parameter81.Name" to SdkClient.omitIfNull(request.parameter81Name),
+            "Parameter81.Value" to SdkClient.omitIfNull(request.parameter81Value),
+            "Parameter82.Name" to SdkClient.omitIfNull(request.parameter82Name),
         )
 
     private fun buildCreateCallsStreamsBodyFromParameter82Value(
         request: CallsStreams.CreateCallsStreamsRequest
     ): Map<String, Any?> =
         SdkClient.bodyMap(
-            "Parameter82.Value" to
-    SdkClient.omitIfNull(request.parameter82Value),
-            "Parameter83.Name" to
-    SdkClient.omitIfNull(request.parameter83Name),
-            "Parameter83.Value" to
-    SdkClient.omitIfNull(request.parameter83Value),
-            "Parameter84.Name" to
-    SdkClient.omitIfNull(request.parameter84Name),
-            "Parameter84.Value" to
-    SdkClient.omitIfNull(request.parameter84Value),
-            "Parameter85.Name" to
-    SdkClient.omitIfNull(request.parameter85Name),
-            "Parameter85.Value" to
-    SdkClient.omitIfNull(request.parameter85Value),
-            "Parameter86.Name" to
-    SdkClient.omitIfNull(request.parameter86Name),
-            "Parameter86.Value" to
-    SdkClient.omitIfNull(request.parameter86Value),
-            "Parameter87.Name" to
-    SdkClient.omitIfNull(request.parameter87Name),
-            "Parameter87.Value" to
-    SdkClient.omitIfNull(request.parameter87Value),
-            "Parameter88.Name" to
-    SdkClient.omitIfNull(request.parameter88Name),
+            "Parameter82.Value" to SdkClient.omitIfNull(request.parameter82Value),
+            "Parameter83.Name" to SdkClient.omitIfNull(request.parameter83Name),
+            "Parameter83.Value" to SdkClient.omitIfNull(request.parameter83Value),
+            "Parameter84.Name" to SdkClient.omitIfNull(request.parameter84Name),
+            "Parameter84.Value" to SdkClient.omitIfNull(request.parameter84Value),
+            "Parameter85.Name" to SdkClient.omitIfNull(request.parameter85Name),
+            "Parameter85.Value" to SdkClient.omitIfNull(request.parameter85Value),
+            "Parameter86.Name" to SdkClient.omitIfNull(request.parameter86Name),
+            "Parameter86.Value" to SdkClient.omitIfNull(request.parameter86Value),
+            "Parameter87.Name" to SdkClient.omitIfNull(request.parameter87Name),
+            "Parameter87.Value" to SdkClient.omitIfNull(request.parameter87Value),
+            "Parameter88.Name" to SdkClient.omitIfNull(request.parameter88Name),
         )
 
     private fun buildCreateCallsStreamsBodyFromParameter88Value(
         request: CallsStreams.CreateCallsStreamsRequest
     ): Map<String, Any?> =
         SdkClient.bodyMap(
-            "Parameter88.Value" to
-    SdkClient.omitIfNull(request.parameter88Value),
-            "Parameter89.Name" to
-    SdkClient.omitIfNull(request.parameter89Name),
-            "Parameter89.Value" to
-    SdkClient.omitIfNull(request.parameter89Value),
-            "Parameter90.Name" to
-    SdkClient.omitIfNull(request.parameter90Name),
-            "Parameter90.Value" to
-    SdkClient.omitIfNull(request.parameter90Value),
-            "Parameter91.Name" to
-    SdkClient.omitIfNull(request.parameter91Name),
-            "Parameter91.Value" to
-    SdkClient.omitIfNull(request.parameter91Value),
-            "Parameter92.Name" to
-    SdkClient.omitIfNull(request.parameter92Name),
-            "Parameter92.Value" to
-    SdkClient.omitIfNull(request.parameter92Value),
-            "Parameter93.Name" to
-    SdkClient.omitIfNull(request.parameter93Name),
-            "Parameter93.Value" to
-    SdkClient.omitIfNull(request.parameter93Value),
-            "Parameter94.Name" to
-    SdkClient.omitIfNull(request.parameter94Name),
+            "Parameter88.Value" to SdkClient.omitIfNull(request.parameter88Value),
+            "Parameter89.Name" to SdkClient.omitIfNull(request.parameter89Name),
+            "Parameter89.Value" to SdkClient.omitIfNull(request.parameter89Value),
+            "Parameter90.Name" to SdkClient.omitIfNull(request.parameter90Name),
+            "Parameter90.Value" to SdkClient.omitIfNull(request.parameter90Value),
+            "Parameter91.Name" to SdkClient.omitIfNull(request.parameter91Name),
+            "Parameter91.Value" to SdkClient.omitIfNull(request.parameter91Value),
+            "Parameter92.Name" to SdkClient.omitIfNull(request.parameter92Name),
+            "Parameter92.Value" to SdkClient.omitIfNull(request.parameter92Value),
+            "Parameter93.Name" to SdkClient.omitIfNull(request.parameter93Name),
+            "Parameter93.Value" to SdkClient.omitIfNull(request.parameter93Value),
+            "Parameter94.Name" to SdkClient.omitIfNull(request.parameter94Name),
         )
 
     private fun buildCreateCallsStreamsBodyFromParameter94Value(
         request: CallsStreams.CreateCallsStreamsRequest
     ): Map<String, Any?> =
         SdkClient.bodyMap(
-            "Parameter94.Value" to
-    SdkClient.omitIfNull(request.parameter94Value),
-            "Parameter95.Name" to
-    SdkClient.omitIfNull(request.parameter95Name),
-            "Parameter95.Value" to
-    SdkClient.omitIfNull(request.parameter95Value),
-            "Parameter96.Name" to
-    SdkClient.omitIfNull(request.parameter96Name),
-            "Parameter96.Value" to
-    SdkClient.omitIfNull(request.parameter96Value),
-            "Parameter97.Name" to
-    SdkClient.omitIfNull(request.parameter97Name),
-            "Parameter97.Value" to
-    SdkClient.omitIfNull(request.parameter97Value),
-            "Parameter98.Name" to
-    SdkClient.omitIfNull(request.parameter98Name),
-            "Parameter98.Value" to
-    SdkClient.omitIfNull(request.parameter98Value),
-            "Parameter99.Name" to
-    SdkClient.omitIfNull(request.parameter99Name),
-            "Parameter99.Value" to
-    SdkClient.omitIfNull(request.parameter99Value),
+            "Parameter94.Value" to SdkClient.omitIfNull(request.parameter94Value),
+            "Parameter95.Name" to SdkClient.omitIfNull(request.parameter95Name),
+            "Parameter95.Value" to SdkClient.omitIfNull(request.parameter95Value),
+            "Parameter96.Name" to SdkClient.omitIfNull(request.parameter96Name),
+            "Parameter96.Value" to SdkClient.omitIfNull(request.parameter96Value),
+            "Parameter97.Name" to SdkClient.omitIfNull(request.parameter97Name),
+            "Parameter97.Value" to SdkClient.omitIfNull(request.parameter97Value),
+            "Parameter98.Name" to SdkClient.omitIfNull(request.parameter98Name),
+            "Parameter98.Value" to SdkClient.omitIfNull(request.parameter98Value),
+            "Parameter99.Name" to SdkClient.omitIfNull(request.parameter99Name),
+            "Parameter99.Value" to SdkClient.omitIfNull(request.parameter99Value),
         )
 }
 
 internal object CallsStreamsUpdateCallsStreamsOperation {
     /**
-     * Stops a Stream associated with a call. Set `Status` to `stopped`, and identify the Stream by its SID or the name
-     * used when it was created.
+     * Stops a Stream associated with a call. Set `Status` to `stopped`, and identify the Stream by
+     * its SID or the name used when it was created.
      *
-     * Stop a Stream using either the SID of the Stream resource or the `name` used when creating the resource
+     * Stop a Stream using either the SID of the Stream resource or the `name` used when creating
+     * the resource
      *
      * @param accountSid The SID of the Account that created this Stream resource.
      * @param callSid The SID of the Call the Stream resource is associated with.
@@ -818,21 +629,36 @@ internal object CallsStreamsUpdateCallsStreamsOperation {
         callSid: String,
         sid: String,
         status: StreamEnumUpdateStatus,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountCallStream {
-        return updateCallsStreamsWithRawResponse(clientConfig, accountSid, callSid, sid, status, options).data
+        return updateCallsStreamsWithRawResponse(
+                clientConfig,
+                accountSid,
+                callSid,
+                sid,
+                status,
+                options,
+            )
+            .data
     }
 
-    /** [updateCallsStreams], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateCallsStreams], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateCallsStreamsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         callSid: String,
         sid: String,
         status: StreamEnumUpdateStatus,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountCallStream> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("CallSid", callSid, Validation.LengthOpts(min = 34, max = 34))
@@ -849,7 +675,7 @@ internal object CallsStreamsUpdateCallsStreamsOperation {
                 body = SdkClient.bodyMap("Status" to status),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "updateCallsStreams",
-                options = options
+                options = options,
             )
         )
     }

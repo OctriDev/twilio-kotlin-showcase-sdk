@@ -11,9 +11,9 @@ import kotlinx.coroutines.flow.Flow
 
 class CallsRecordingsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a recording for a specific call. Configure callback events, recording channels, and audio tracks with the
-     * form fields; omitted options use their documented defaults. A successful response includes the recording resource
-     * and its current status.
+     * Creates a recording for a specific call. Configure callback events, recording channels, and
+     * audio tracks with the form fields; omitted options use their documented defaults. A
+     * successful response includes the recording resource and its current status.
      *
      * Create a recording for the call
      */
@@ -22,12 +22,13 @@ class CallsRecordingsNamespace(private val clientConfig: ClientConfig) {
         callSid: String,
         recordingStatusCallbackEvent: List<String>? = null,
         recordingStatusCallback: String? = null,
-        recordingStatusCallbackMethod: CreateCallsRecordingsRecordingStatusCallbackMethodEnum? = null,
+        recordingStatusCallbackMethod: CreateCallsRecordingsRecordingStatusCallbackMethodEnum? =
+            null,
         trim: String? = null,
         recordingChannels: String? = null,
         recordingTrack: String? = null,
         recordingConfigurationId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountCallCallRecording {
         return dev.octri.showcase.twilio.methods.calls.CallsRecordings.createCallsRecordings(
             clientConfig,
@@ -40,13 +41,14 @@ class CallsRecordingsNamespace(private val clientConfig: ClientConfig) {
             recordingChannels,
             recordingTrack,
             recordingConfigurationId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists recordings associated with a specific call. Use the date filters to narrow the results to recordings
-     * created on or around a given date, and use the page parameters to navigate the list.
+     * Lists recordings associated with a specific call. Use the date filters to narrow the results
+     * to recordings created on or around a given date, and use the page parameters to navigate the
+     * list.
      *
      * Retrieve a list of recordings belonging to the call used to make the request
      */
@@ -59,7 +61,7 @@ class CallsRecordingsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.calls.CallsRecordings.ListCallsRecordingsResponse {
         return dev.octri.showcase.twilio.methods.calls.CallsRecordings.listCallsRecordings(
             clientConfig,
@@ -71,13 +73,14 @@ class CallsRecordingsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists recordings associated with a specific call. Use the date filters to narrow the results to recordings
-     * created on or around a given date, and use the page parameters to navigate the list.
+     * Lists recordings associated with a specific call. Use the date filters to narrow the results
+     * to recordings created on or around a given date, and use the page parameters to navigate the
+     * list.
      *
      * Retrieve a list of recordings belonging to the call used to make the request
      */
@@ -90,7 +93,7 @@ class CallsRecordingsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountCallCallRecording> {
         return dev.octri.showcase.twilio.methods.calls.CallsRecordings.listCallsRecordingsPaginated(
             clientConfig,
@@ -102,13 +105,14 @@ class CallsRecordingsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists recordings associated with a specific call. Use the date filters to narrow the results to recordings
-     * created on or around a given date, and use the page parameters to navigate the list.
+     * Lists recordings associated with a specific call. Use the date filters to narrow the results
+     * to recordings created on or around a given date, and use the page parameters to navigate the
+     * list.
      *
      * Retrieve a list of recordings belonging to the call used to make the request
      */
@@ -121,8 +125,13 @@ class CallsRecordingsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.calls.CallsRecordings.ListCallsRecordingsResponse, ApiV2010AccountCallCallRecording>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.calls.CallsRecordings.ListCallsRecordingsResponse,
+            ApiV2010AccountCallCallRecording,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.calls.CallsRecordings.listCallsRecordingsPages(
             clientConfig,
             accountSid,
@@ -133,17 +142,17 @@ class CallsRecordingsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the status or pause behavior of a recording associated with a call. Supply the required `Status` field to
-     * pause, stop, or resume the recording, and use `Twilio.CURRENT` as the recording identifier to target the current
-     * active recording.
+     * Updates the status or pause behavior of a recording associated with a call. Supply the
+     * required `Status` field to pause, stop, or resume the recording, and use `Twilio.CURRENT` as
+     * the recording identifier to target the current active recording.
      *
-     * Changes the status of the recording to paused, stopped, or in-progress. Note: Pass `Twilio.CURRENT` instead of
-     * recording sid to reference current active recording.
+     * Changes the status of the recording to paused, stopped, or in-progress. Note: Pass
+     * `Twilio.CURRENT` instead of recording sid to reference current active recording.
      */
     suspend fun update(
         accountSid: String,
@@ -151,7 +160,7 @@ class CallsRecordingsNamespace(private val clientConfig: ClientConfig) {
         sid: String,
         status: CallRecordingEnumStatus,
         pauseBehavior: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountCallCallRecording {
         return dev.octri.showcase.twilio.methods.calls.CallsRecordings.updateCallsRecordings(
             clientConfig,
@@ -160,13 +169,13 @@ class CallsRecordingsNamespace(private val clientConfig: ClientConfig) {
             sid,
             status,
             pauseBehavior,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a specific recording associated with a call. Use the account, call, and recording SIDs to identify the
-     * recording and inspect its status, timing, and recording details.
+     * Retrieves a specific recording associated with a call. Use the account, call, and recording
+     * SIDs to identify the recording and inspect its status, timing, and recording details.
      *
      * Fetch an instance of a recording for a call
      */
@@ -174,42 +183,53 @@ class CallsRecordingsNamespace(private val clientConfig: ClientConfig) {
         accountSid: String,
         callSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountCallCallRecording {
         return dev.octri.showcase.twilio.methods.calls.CallsRecordings.fetchCallsRecordings(
             clientConfig,
             accountSid,
             callSid,
             sid,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a recording associated with a specific call from the account. Supply the account, call, and recording
-     * SIDs to identify the recording to remove.
+     * Deletes a recording associated with a specific call from the account. Supply the account,
+     * call, and recording SIDs to identify the recording to remove.
      *
      * Delete a recording from your account
      */
-    suspend fun delete(accountSid: String, callSid: String, sid: String, options: RequestOptions? = null): Unit {
+    suspend fun delete(
+        accountSid: String,
+        callSid: String,
+        sid: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.twilio.methods.calls.CallsRecordings.deleteCallsRecordings(
             clientConfig,
             accountSid,
             callSid,
             sid,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [CallsRecordingsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [CallsRecordingsNamespace], returning the [SdkResponse] envelope around
+     * each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a recording for a specific call. Configure callback events, recording channels, and audio tracks with
-         * the form fields; omitted options use their documented defaults. A successful response includes the recording
-         * resource and its current status.
+         * Creates a recording for a specific call. Configure callback events, recording channels,
+         * and audio tracks with the form fields; omitted options use their documented defaults. A
+         * successful response includes the recording resource and its current status.
          *
          * Create a recording for the call
          */
@@ -218,31 +238,34 @@ class CallsRecordingsNamespace(private val clientConfig: ClientConfig) {
             callSid: String,
             recordingStatusCallbackEvent: List<String>? = null,
             recordingStatusCallback: String? = null,
-            recordingStatusCallbackMethod: CreateCallsRecordingsRecordingStatusCallbackMethodEnum? = null,
+            recordingStatusCallbackMethod: CreateCallsRecordingsRecordingStatusCallbackMethodEnum? =
+                null,
             trim: String? = null,
             recordingChannels: String? = null,
             recordingTrack: String? = null,
             recordingConfigurationId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountCallCallRecording> {
-            return dev.octri.showcase.twilio.methods.calls.CallsRecordings.createCallsRecordingsWithRawResponse(
-                clientConfig,
-                accountSid,
-                callSid,
-                recordingStatusCallbackEvent,
-                recordingStatusCallback,
-                recordingStatusCallbackMethod,
-                trim,
-                recordingChannels,
-                recordingTrack,
-                recordingConfigurationId,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.calls.CallsRecordings
+                .createCallsRecordingsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    callSid,
+                    recordingStatusCallbackEvent,
+                    recordingStatusCallback,
+                    recordingStatusCallbackMethod,
+                    trim,
+                    recordingChannels,
+                    recordingTrack,
+                    recordingConfigurationId,
+                    options,
+                )
         }
 
         /**
-         * Lists recordings associated with a specific call. Use the date filters to narrow the results to recordings
-         * created on or around a given date, and use the page parameters to navigate the list.
+         * Lists recordings associated with a specific call. Use the date filters to narrow the
+         * results to recordings created on or around a given date, and use the page parameters to
+         * navigate the list.
          *
          * Retrieve a list of recordings belonging to the call used to make the request
          */
@@ -255,29 +278,32 @@ class CallsRecordingsNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.calls.CallsRecordings.ListCallsRecordingsResponse> {
-            return dev.octri.showcase.twilio.methods.calls.CallsRecordings.listCallsRecordingsWithRawResponse(
-                clientConfig,
-                accountSid,
-                callSid,
-                dateCreated,
-                dateCreated2,
-                dateCreated3,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.calls.CallsRecordings.ListCallsRecordingsResponse
+        > {
+            return dev.octri.showcase.twilio.methods.calls.CallsRecordings
+                .listCallsRecordingsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    callSid,
+                    dateCreated,
+                    dateCreated2,
+                    dateCreated3,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
 
         /**
-         * Updates the status or pause behavior of a recording associated with a call. Supply the required `Status`
-         * field to pause, stop, or resume the recording, and use `Twilio.CURRENT` as the recording identifier to target
-         * the current active recording.
+         * Updates the status or pause behavior of a recording associated with a call. Supply the
+         * required `Status` field to pause, stop, or resume the recording, and use `Twilio.CURRENT`
+         * as the recording identifier to target the current active recording.
          *
-         * Changes the status of the recording to paused, stopped, or in-progress. Note: Pass `Twilio.CURRENT` instead
-         * of recording sid to reference current active recording.
+         * Changes the status of the recording to paused, stopped, or in-progress. Note: Pass
+         * `Twilio.CURRENT` instead of recording sid to reference current active recording.
          */
         suspend fun update(
             accountSid: String,
@@ -285,22 +311,24 @@ class CallsRecordingsNamespace(private val clientConfig: ClientConfig) {
             sid: String,
             status: CallRecordingEnumStatus,
             pauseBehavior: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountCallCallRecording> {
-            return dev.octri.showcase.twilio.methods.calls.CallsRecordings.updateCallsRecordingsWithRawResponse(
-                clientConfig,
-                accountSid,
-                callSid,
-                sid,
-                status,
-                pauseBehavior,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.calls.CallsRecordings
+                .updateCallsRecordingsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    callSid,
+                    sid,
+                    status,
+                    pauseBehavior,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a specific recording associated with a call. Use the account, call, and recording SIDs to identify
-         * the recording and inspect its status, timing, and recording details.
+         * Retrieves a specific recording associated with a call. Use the account, call, and
+         * recording SIDs to identify the recording and inspect its status, timing, and recording
+         * details.
          *
          * Fetch an instance of a recording for a call
          */
@@ -308,20 +336,21 @@ class CallsRecordingsNamespace(private val clientConfig: ClientConfig) {
             accountSid: String,
             callSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountCallCallRecording> {
-            return dev.octri.showcase.twilio.methods.calls.CallsRecordings.fetchCallsRecordingsWithRawResponse(
-                clientConfig,
-                accountSid,
-                callSid,
-                sid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.calls.CallsRecordings
+                .fetchCallsRecordingsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    callSid,
+                    sid,
+                    options,
+                )
         }
 
         /**
-         * Deletes a recording associated with a specific call from the account. Supply the account, call, and recording
-         * SIDs to identify the recording to remove.
+         * Deletes a recording associated with a specific call from the account. Supply the account,
+         * call, and recording SIDs to identify the recording to remove.
          *
          * Delete a recording from your account
          */
@@ -329,16 +358,16 @@ class CallsRecordingsNamespace(private val clientConfig: ClientConfig) {
             accountSid: String,
             callSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.twilio.methods.calls.CallsRecordings.deleteCallsRecordingsWithRawResponse(
-                clientConfig,
-                accountSid,
-                callSid,
-                sid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.calls.CallsRecordings
+                .deleteCallsRecordingsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    callSid,
+                    sid,
+                    options,
+                )
         }
-
     }
 }

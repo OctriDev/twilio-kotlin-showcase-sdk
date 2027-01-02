@@ -30,36 +30,33 @@ object ConferencesRecordings {
         @JsonProperty("previous_page_uri") val previousPageUri: String? = null,
         val start: Long? = null,
         val uri: String? = null,
-        val recordings: List<ApiV2010AccountConferenceConferenceRecording>? = null
+        val recordings: List<ApiV2010AccountConferenceConferenceRecording>? = null,
     ) : SdkResource()
 
     /**
-     * Lists recordings associated with a conference. Use the date filter to narrow results and the page parameters to
-     * navigate through the conference's recordings.
+     * Lists recordings associated with a conference. Use the date filter to narrow results and the
+     * page parameters to navigate through the conference's recordings.
      *
      * Retrieve a list of recordings belonging to the call used to make the request
      *
-     * @param accountSid The SID of the Account that created the Conference Recording
-     *   resources to read.
-     * @param conferenceSid The Conference SID that identifies the conference
-     *   associated with the recording to read.
-     * @param dateCreated The `date_created` value, specified as `YYYY-MM-DD`, of the
-     *   resources to read. You can also specify inequality: `DateCreated<=YYYY-MM-DD`
-     *   will return recordings generated at or before midnight on a given date, and
-     *   `DateCreated>=YYYY-MM-DD` returns recordings generated at or after midnight on
-     *   a date.
-     * @param dateCreated2 The `date_created` value, specified as `YYYY-MM-DD`, of
-     *   the resources to read. You can also specify inequality:
-     *   `DateCreated<=YYYY-MM-DD` will return recordings generated at or before
-     *   midnight on a given date, and `DateCreated>=YYYY-MM-DD` returns recordings
-     *   generated at or after midnight on a date.
-     * @param dateCreated3 The `date_created` value, specified as `YYYY-MM-DD`, of
-     *   the resources to read. You can also specify inequality:
-     *   `DateCreated<=YYYY-MM-DD` will return recordings generated at or before
-     *   midnight on a given date, and `DateCreated>=YYYY-MM-DD` returns recordings
-     *   generated at or after midnight on a date.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the Conference Recording resources to
+     *   read.
+     * @param conferenceSid The Conference SID that identifies the conference associated with the
+     *   recording to read.
+     * @param dateCreated The `date_created` value, specified as `YYYY-MM-DD`, of the resources to
+     *   read. You can also specify inequality: `DateCreated<=YYYY-MM-DD` will return recordings
+     *   generated at or before midnight on a given date, and `DateCreated>=YYYY-MM-DD` returns
+     *   recordings generated at or after midnight on a date.
+     * @param dateCreated2 The `date_created` value, specified as `YYYY-MM-DD`, of the resources to
+     *   read. You can also specify inequality: `DateCreated<=YYYY-MM-DD` will return recordings
+     *   generated at or before midnight on a given date, and `DateCreated>=YYYY-MM-DD` returns
+     *   recordings generated at or after midnight on a date.
+     * @param dateCreated3 The `date_created` value, specified as `YYYY-MM-DD`, of the resources to
+     *   read. You can also specify inequality: `DateCreated<=YYYY-MM-DD` will return recordings
+     *   generated at or before midnight on a given date, and `DateCreated>=YYYY-MM-DD` returns
+     *   recordings generated at or after midnight on a date.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -73,24 +70,26 @@ object ConferencesRecordings {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListConferencesRecordingsResponse {
         return listConferencesRecordingsWithRawResponse(
-            clientConfig,
-            accountSid,
-            conferenceSid,
-            dateCreated,
-            dateCreated2,
-            dateCreated3,
-            pageSize,
-            page,
-            pageToken,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                conferenceSid,
+                dateCreated,
+                dateCreated2,
+                dateCreated3,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listConferencesRecordings], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listConferencesRecordings], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listConferencesRecordingsWithRawResponse(
         clientConfig: ClientConfig,
@@ -102,12 +101,20 @@ object ConferencesRecordings {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListConferencesRecordingsResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
-        Validation.validateLength("ConferenceSid", conferenceSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "ConferenceSid",
+            conferenceSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("ConferenceSid", conferenceSid, "^CF[0-9a-fA-F]{32}$")
 
         if (dateCreated != null) {
@@ -123,7 +130,11 @@ object ConferencesRecordings {
         }
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -138,46 +149,45 @@ object ConferencesRecordings {
                     "/${SdkClient.encodePathSegment(conferenceSid, name = "ConferenceSid")}" +
                     "/Recordings.json",
                 config = clientConfig,
-                query = mapOf("DateCreated" to
-                        SdkClient.queryValue(dateCreated, format = "date"), "DateCreated<" to
-                        SdkClient.queryValue(dateCreated2, format = "date"), "DateCreated>" to
-                        SdkClient.queryValue(dateCreated3, format = "date"),
+                query =
+                    mapOf(
+                        "DateCreated" to SdkClient.queryValue(dateCreated, format = "date"),
+                        "DateCreated<" to SdkClient.queryValue(dateCreated2, format = "date"),
+                        "DateCreated>" to SdkClient.queryValue(dateCreated3, format = "date"),
                         "PageSize" to SdkClient.queryValue(pageSize),
                         "Page" to SdkClient.queryValue(page),
-                        "PageToken" to SdkClient.queryValue(pageToken)),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listConferencesRecordings",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists recordings associated with a conference. Use the date filter to narrow results and the page parameters to
-     * navigate through the conference's recordings.
+     * Lists recordings associated with a conference. Use the date filter to narrow results and the
+     * page parameters to navigate through the conference's recordings.
      *
      * Retrieve a list of recordings belonging to the call used to make the request
      *
-     * @param accountSid The SID of the Account that created the Conference Recording
-     *   resources to read.
-     * @param conferenceSid The Conference SID that identifies the conference
-     *   associated with the recording to read.
-     * @param dateCreated The `date_created` value, specified as `YYYY-MM-DD`, of the
-     *   resources to read. You can also specify inequality: `DateCreated<=YYYY-MM-DD`
-     *   will return recordings generated at or before midnight on a given date, and
-     *   `DateCreated>=YYYY-MM-DD` returns recordings generated at or after midnight on
-     *   a date.
-     * @param dateCreated2 The `date_created` value, specified as `YYYY-MM-DD`, of
-     *   the resources to read. You can also specify inequality:
-     *   `DateCreated<=YYYY-MM-DD` will return recordings generated at or before
-     *   midnight on a given date, and `DateCreated>=YYYY-MM-DD` returns recordings
-     *   generated at or after midnight on a date.
-     * @param dateCreated3 The `date_created` value, specified as `YYYY-MM-DD`, of
-     *   the resources to read. You can also specify inequality:
-     *   `DateCreated<=YYYY-MM-DD` will return recordings generated at or before
-     *   midnight on a given date, and `DateCreated>=YYYY-MM-DD` returns recordings
-     *   generated at or after midnight on a date.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the Conference Recording resources to
+     *   read.
+     * @param conferenceSid The Conference SID that identifies the conference associated with the
+     *   recording to read.
+     * @param dateCreated The `date_created` value, specified as `YYYY-MM-DD`, of the resources to
+     *   read. You can also specify inequality: `DateCreated<=YYYY-MM-DD` will return recordings
+     *   generated at or before midnight on a given date, and `DateCreated>=YYYY-MM-DD` returns
+     *   recordings generated at or after midnight on a date.
+     * @param dateCreated2 The `date_created` value, specified as `YYYY-MM-DD`, of the resources to
+     *   read. You can also specify inequality: `DateCreated<=YYYY-MM-DD` will return recordings
+     *   generated at or before midnight on a given date, and `DateCreated>=YYYY-MM-DD` returns
+     *   recordings generated at or after midnight on a date.
+     * @param dateCreated3 The `date_created` value, specified as `YYYY-MM-DD`, of the resources to
+     *   read. You can also specify inequality: `DateCreated<=YYYY-MM-DD` will return recordings
+     *   generated at or before midnight on a given date, and `DateCreated>=YYYY-MM-DD` returns
+     *   recordings generated at or after midnight on a date.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -191,7 +201,7 @@ object ConferencesRecordings {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountConferenceConferenceRecording> =
         sdkItems(
             listConferencesRecordingsPages(
@@ -204,7 +214,7 @@ object ConferencesRecordings {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         )
 
@@ -219,59 +229,65 @@ object ConferencesRecordings {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListConferencesRecordingsResponse, ApiV2010AccountConferenceConferenceRecording>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<ListConferencesRecordingsResponse, ApiV2010AccountConferenceConferenceRecording>
+    > =
         sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listConferencesRecordingsWithRawResponse(
-                clientConfig,
-                accountSid,
-                conferenceSid,
-                dateCreated,
-                dateCreated2,
-                dateCreated3,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<ListConferencesRecordingsResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listConferencesRecordings",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.recordings.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
+            val response =
+                if (position == null)
+                    listConferencesRecordingsWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        conferenceSid,
+                        dateCreated,
+                        dateCreated2,
+                        dateCreated3,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<ListConferencesRecordingsResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listConferencesRecordings",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.recordings.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Updates the status of a conference recording and, when pausing it, can control how the pause is recorded. Supply
-     * `Status` to select the recording state; use `Twilio.CURRENT` as `Sid` to target the active recording.
+     * Updates the status of a conference recording and, when pausing it, can control how the pause
+     * is recorded. Supply `Status` to select the recording state; use `Twilio.CURRENT` as `Sid` to
+     * target the active recording.
      *
-     * Changes the status of the recording to paused, stopped, or in-progress. Note: To use `Twilio.CURRENT`, pass it as
-     * recording sid.
+     * Changes the status of the recording to paused, stopped, or in-progress. Note: To use
+     * `Twilio.CURRENT`, pass it as recording sid.
      *
-     * @param accountSid The SID of the Account that created the Conference Recording
-     *   resource to update.
-     * @param conferenceSid The Conference SID that identifies the conference
-     *   associated with the recording to update.
-     * @param sid The Twilio-provided string that uniquely identifies the Conference
-     *   Recording resource to update. Use `Twilio.CURRENT` to reference the current
-     *   active recording.
-     * @param status The status of the recording. Can be: `processing`, `completed`
-     *   and `absent`. For more detailed statuses on in-progress recordings, check out
-     *   how to Update a Recording Resource.
-     * @param pauseBehavior Whether to record during a pause. Can be: `skip` or
-     *   `silence` and the default is `silence`. `skip` does not record during the
-     *   pause period, while `silence` will replace the actual audio of the call with
-     *   silence during the pause period. This parameter only applies when setting
-     *   `status` is set to `paused`.
+     * @param accountSid The SID of the Account that created the Conference Recording resource to
+     *   update.
+     * @param conferenceSid The Conference SID that identifies the conference associated with the
+     *   recording to update.
+     * @param sid The Twilio-provided string that uniquely identifies the Conference Recording
+     *   resource to update. Use `Twilio.CURRENT` to reference the current active recording.
+     * @param status The status of the recording. Can be: `processing`, `completed` and `absent`.
+     *   For more detailed statuses on in-progress recordings, check out how to Update a Recording
+     *   Resource.
+     * @param pauseBehavior Whether to record during a pause. Can be: `skip` or `silence` and the
+     *   default is `silence`. `skip` does not record during the pause period, while `silence` will
+     *   replace the actual audio of the call with silence during the pause period. This parameter
+     *   only applies when setting `status` is set to `paused`.
      */
     suspend fun updateConferencesRecordings(
         clientConfig: ClientConfig,
@@ -280,22 +296,23 @@ object ConferencesRecordings {
         sid: String,
         status: ConferenceRecordingEnumStatus,
         pauseBehavior: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountConferenceConferenceRecording {
         return updateConferencesRecordingsWithRawResponse(
-            clientConfig,
-            accountSid,
-            conferenceSid,
-            sid,
-            status,
-            pauseBehavior,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                conferenceSid,
+                sid,
+                status,
+                pauseBehavior,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateConferencesRecordings], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateConferencesRecordings], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateConferencesRecordingsWithRawResponse(
         clientConfig: ClientConfig,
@@ -304,12 +321,20 @@ object ConferencesRecordings {
         sid: String,
         status: ConferenceRecordingEnumStatus,
         pauseBehavior: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountConferenceConferenceRecording> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
-        Validation.validateLength("ConferenceSid", conferenceSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "ConferenceSid",
+            conferenceSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("ConferenceSid", conferenceSid, "^CF[0-9a-fA-F]{32}$")
 
         return SdkClient.request<ApiV2010AccountConferenceConferenceRecording>(
@@ -320,51 +345,71 @@ object ConferencesRecordings {
                     "/${SdkClient.encodePathSegment(conferenceSid, name = "ConferenceSid")}" +
                     "/Recordings/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
-                body = SdkClient.bodyMap("Status" to status, "PauseBehavior" to SdkClient.omitIfNull(pauseBehavior)),
+                body =
+                    SdkClient.bodyMap(
+                        "Status" to status,
+                        "PauseBehavior" to SdkClient.omitIfNull(pauseBehavior),
+                    ),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "updateConferencesRecordings",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves a specific recording associated with a conference. Provide the account, conference, and recording
-     * identifiers to identify the recording resource.
+     * Retrieves a specific recording associated with a conference. Provide the account, conference,
+     * and recording identifiers to identify the recording resource.
      *
      * Fetch an instance of a recording for a call
      *
-     * @param accountSid The SID of the Account that created the Conference Recording
+     * @param accountSid The SID of the Account that created the Conference Recording resource to
+     *   fetch.
+     * @param conferenceSid The Conference SID that identifies the conference associated with the
+     *   recording to fetch.
+     * @param sid The Twilio-provided string that uniquely identifies the Conference Recording
      *   resource to fetch.
-     * @param conferenceSid The Conference SID that identifies the conference
-     *   associated with the recording to fetch.
-     * @param sid The Twilio-provided string that uniquely identifies the Conference
-     *   Recording resource to fetch.
      */
     suspend fun fetchConferencesRecordings(
         clientConfig: ClientConfig,
         accountSid: String,
         conferenceSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountConferenceConferenceRecording {
-        return fetchConferencesRecordingsWithRawResponse(clientConfig, accountSid, conferenceSid, sid, options).data
+        return fetchConferencesRecordingsWithRawResponse(
+                clientConfig,
+                accountSid,
+                conferenceSid,
+                sid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [fetchConferencesRecordings], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [fetchConferencesRecordings], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun fetchConferencesRecordingsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         conferenceSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountConferenceConferenceRecording> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
-        Validation.validateLength("ConferenceSid", conferenceSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "ConferenceSid",
+            conferenceSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("ConferenceSid", conferenceSid, "^CF[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -379,49 +424,64 @@ object ConferencesRecordings {
                     "/Recordings/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
                 operationId = "fetchConferencesRecordings",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes a recording associated with a conference from the account. Provide the account, conference, and recording
-     * identifiers to specify the resource to remove.
+     * Deletes a recording associated with a conference from the account. Provide the account,
+     * conference, and recording identifiers to specify the resource to remove.
      *
      * Delete a recording from your account
      *
-     * @param accountSid The SID of the Account that created the Conference Recording
-     *   resources to delete.
-     * @param conferenceSid The Conference SID that identifies the conference
-     *   associated with the recording to delete.
-     * @param sid The Twilio-provided string that uniquely identifies the Conference
-     *   Recording resource to delete.
+     * @param accountSid The SID of the Account that created the Conference Recording resources to
+     *   delete.
+     * @param conferenceSid The Conference SID that identifies the conference associated with the
+     *   recording to delete.
+     * @param sid The Twilio-provided string that uniquely identifies the Conference Recording
+     *   resource to delete.
      */
     suspend fun deleteConferencesRecordings(
         clientConfig: ClientConfig,
         accountSid: String,
         conferenceSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return deleteConferencesRecordingsWithRawResponse(clientConfig, accountSid, conferenceSid, sid, options).data
+        return deleteConferencesRecordingsWithRawResponse(
+                clientConfig,
+                accountSid,
+                conferenceSid,
+                sid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteConferencesRecordings], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deleteConferencesRecordings], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteConferencesRecordingsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         conferenceSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
-        Validation.validateLength("ConferenceSid", conferenceSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "ConferenceSid",
+            conferenceSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("ConferenceSid", conferenceSid, "^CF[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -437,9 +497,8 @@ object ConferencesRecordings {
                 config = clientConfig,
                 operationId = "deleteConferencesRecordings",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
-
 }

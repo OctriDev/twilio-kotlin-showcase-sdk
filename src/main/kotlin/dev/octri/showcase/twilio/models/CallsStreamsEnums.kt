@@ -7,15 +7,16 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * The HTTP method Twilio uses when sending `status_callback` requests. Possible values are `GET` and `POST`. Default is
- * `POST`.
+ * The HTTP method Twilio uses when sending `status_callback` requests. Possible values are `GET`
+ * and `POST`. Default is `POST`.
  */
-class CreateCallsStreamsStatusCallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateCallsStreamsStatusCallbackMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateCallsStreamsStatusCallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -24,6 +25,7 @@ class CreateCallsStreamsStatusCallbackMethodEnum private constructor(
         @JvmField val POST = CreateCallsStreamsStatusCallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateCallsStreamsStatusCallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateCallsStreamsStatusCallbackMethodEnum(value)
     }
 }

@@ -8,47 +8,30 @@ import dev.octri.showcase.twilio.SdkResource
 
 data class ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload(
     /**
-     * The unique string that that we created to identify the Recording AddOnResult Payload resource.
+     * The unique string that that we created to identify the Recording AddOnResult Payload
+     * resource.
      */
     val sid: String? = null,
-    /**
-     * The SID of the AddOnResult to which the payload belongs.
-     */
+    /** The SID of the AddOnResult to which the payload belongs. */
     @JsonProperty("add_on_result_sid") val addOnResultSid: String? = null,
-    /**
-     * The SID of the Account that created the Recording AddOnResult Payload resource.
-     */
+    /** The SID of the Account that created the Recording AddOnResult Payload resource. */
     @JsonProperty("account_sid") val accountSid: String? = null,
-    /**
-     * The string provided by the vendor that describes the payload.
-     */
+    /** The string provided by the vendor that describes the payload. */
     val label: String? = null,
-    /**
-     * The SID of the Add-on to which the result belongs.
-     */
+    /** The SID of the Add-on to which the result belongs. */
     @JsonProperty("add_on_sid") val addOnSid: String? = null,
-    /**
-     * The SID of the Add-on configuration.
-     */
+    /** The SID of the Add-on configuration. */
     @JsonProperty("add_on_configuration_sid") val addOnConfigurationSid: String? = null,
-    /**
-     * The MIME type of the payload.
-     */
+    /** The MIME type of the payload. */
     @JsonProperty("content_type") val contentType: String? = null,
-    /**
-     * The date and time in GMT that the resource was created specified in RFC 2822 format.
-     */
+    /** The date and time in GMT that the resource was created specified in RFC 2822 format. */
     @JsonProperty("date_created") val dateCreated: String? = null,
-    /**
-     * The date and time in GMT that the resource was last updated specified in RFC 2822 format.
-     */
+    /** The date and time in GMT that the resource was last updated specified in RFC 2822 format. */
     @JsonProperty("date_updated") val dateUpdated: String? = null,
     /**
      * The SID of the recording to which the AddOnResult resource that contains the payload belongs.
      */
     @JsonProperty("reference_sid") val referenceSid: String? = null,
-    /**
-     * A list of related resources identified by their relative URIs.
-     */
-    @JsonProperty("subresource_uris") val subresourceUris: Map<String, Any>? = null
+    /** A list of related resources identified by their relative URIs. */
+    @JsonProperty("subresource_uris") val subresourceUris: Map<String, Any>? = null,
 ) : SdkResource()

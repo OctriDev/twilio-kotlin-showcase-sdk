@@ -28,20 +28,20 @@ object SipCredentialLists {
         @JsonProperty("previous_page_uri") val previousPageUri: String? = null,
         val start: Long? = null,
         val uri: String? = null,
-        @JsonProperty("credential_lists") val credentialLists: List<ApiV2010AccountSipSipCredentialList>? = null
+        @JsonProperty("credential_lists")
+        val credentialLists: List<ApiV2010AccountSipSipCredentialList>? = null,
     ) : SdkResource()
 
     /**
-     * Lists SIP credential lists for the specified account. Use `PageSize` to control the number of resources on a page
-     * and `PageToken` to request a page identified by a token from the API. The response includes page metadata and a
-     * `credential_lists` array.
+     * Lists SIP credential lists for the specified account. Use `PageSize` to control the number of
+     * resources on a page and `PageToken` to request a page identified by a token from the API. The
+     * response includes page metadata and a `credential_lists` array.
      *
      * Get All Credential Lists
      *
-     * @param accountSid The unique id of the Account that is responsible for this
-     *   resource.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The unique id of the Account that is responsible for this resource.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -51,25 +51,44 @@ object SipCredentialLists {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListSipCredentialListsResponse {
-        return listSipCredentialListsWithRawResponse(clientConfig, accountSid, pageSize, page, pageToken, options).data
+        return listSipCredentialListsWithRawResponse(
+                clientConfig,
+                accountSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
-    /** [listSipCredentialLists], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listSipCredentialLists], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listSipCredentialListsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListSipCredentialListsResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -83,28 +102,28 @@ object SipCredentialLists {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/SIP" +
                     "/CredentialLists.json",
                 config = clientConfig,
-                query = mapOf(
-                    "PageSize" to SdkClient.queryValue(pageSize),
-                    "Page" to SdkClient.queryValue(page),
-                    "PageToken" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "PageSize" to SdkClient.queryValue(pageSize),
+                        "Page" to SdkClient.queryValue(page),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listSipCredentialLists",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists SIP credential lists for the specified account. Use `PageSize` to control the number of resources on a page
-     * and `PageToken` to request a page identified by a token from the API. The response includes page metadata and a
-     * `credential_lists` array.
+     * Lists SIP credential lists for the specified account. Use `PageSize` to control the number of
+     * resources on a page and `PageToken` to request a page identified by a token from the API. The
+     * response includes page metadata and a `credential_lists` array.
      *
      * Get All Credential Lists
      *
-     * @param accountSid The unique id of the Account that is responsible for this
-     *   resource.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The unique id of the Account that is responsible for this resource.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -114,9 +133,18 @@ object SipCredentialLists {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountSipSipCredentialList> =
-        sdkItems(listSipCredentialListsPages(clientConfig, accountSid, pageSize, page, pageToken, options))
+        sdkItems(
+            listSipCredentialListsPages(
+                clientConfig,
+                accountSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+        )
 
     /** The pages of [listSipCredentialListsPaginated], each with the answer it came in. */
     fun listSipCredentialListsPages(
@@ -125,64 +153,79 @@ object SipCredentialLists {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListSipCredentialListsResponse, ApiV2010AccountSipSipCredentialList>> =
         sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listSipCredentialListsWithRawResponse(
-                clientConfig,
-                accountSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<ListSipCredentialListsResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listSipCredentialLists",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.credentialLists.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
+            val response =
+                if (position == null)
+                    listSipCredentialListsWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<ListSipCredentialListsResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listSipCredentialLists",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.credentialLists.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a SIP credential list for the specified account. Provide a `FriendlyName` to describe the list; the
-     * schema requires this field and the documented description limits it to 64 characters. The response includes the
-     * created list's identifier and resource metadata.
+     * Creates a SIP credential list for the specified account. Provide a `FriendlyName` to describe
+     * the list; the schema requires this field and the documented description limits it to 64
+     * characters. The response includes the created list's identifier and resource metadata.
      *
      * Create a Credential List
      *
-     * @param accountSid The unique id of the Account that is responsible for this
-     *   resource.
-     * @param friendlyName A human readable descriptive text that describes the
-     *   CredentialList, up to 64 characters long.
+     * @param accountSid The unique id of the Account that is responsible for this resource.
+     * @param friendlyName A human readable descriptive text that describes the CredentialList, up
+     *   to 64 characters long.
      */
     suspend fun createSipCredentialLists(
         clientConfig: ClientConfig,
         accountSid: String,
         friendlyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountSipSipCredentialList {
-        return createSipCredentialListsWithRawResponse(clientConfig, accountSid, friendlyName, options).data
+        return createSipCredentialListsWithRawResponse(
+                clientConfig,
+                accountSid,
+                friendlyName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createSipCredentialLists], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createSipCredentialLists], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createSipCredentialListsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         friendlyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountSipSipCredentialList> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         return SdkClient.request<ApiV2010AccountSipSipCredentialList>(
@@ -195,41 +238,45 @@ object SipCredentialLists {
                 body = SdkClient.bodyMap("FriendlyName" to friendlyName),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "createSipCredentialLists",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves a SIP credential list for the specified account. Provide the account identifier and credential list
-     * identifier to select the resource. The response includes the list's friendly name, subresource URIs, and other
-     * resource metadata.
+     * Retrieves a SIP credential list for the specified account. Provide the account identifier and
+     * credential list identifier to select the resource. The response includes the list's friendly
+     * name, subresource URIs, and other resource metadata.
      *
      * Get a Credential List
      *
-     * @param accountSid The unique id of the Account that is responsible for this
-     *   resource.
+     * @param accountSid The unique id of the Account that is responsible for this resource.
      * @param sid The credential list Sid that uniquely identifies this resource
      */
     suspend fun fetchSipCredentialLists(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountSipSipCredentialList {
         return fetchSipCredentialListsWithRawResponse(clientConfig, accountSid, sid, options).data
     }
 
     /**
-     * [fetchSipCredentialLists], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [fetchSipCredentialLists], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun fetchSipCredentialListsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountSipSipCredentialList> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -243,45 +290,57 @@ object SipCredentialLists {
                     "/CredentialLists/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
                 operationId = "fetchSipCredentialLists",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates the friendly name of a SIP credential list for the specified account. Supply `FriendlyName` in the
-     * request body; the schema requires this field and the documented description limits it to 64 characters. The
-     * response contains the updated list and its resource metadata.
+     * Updates the friendly name of a SIP credential list for the specified account. Supply
+     * `FriendlyName` in the request body; the schema requires this field and the documented
+     * description limits it to 64 characters. The response contains the updated list and its
+     * resource metadata.
      *
      * Update a Credential List
      *
-     * @param accountSid The unique id of the Account that is responsible for this
-     *   resource.
+     * @param accountSid The unique id of the Account that is responsible for this resource.
      * @param sid The credential list Sid that uniquely identifies this resource
-     * @param friendlyName A human readable descriptive text for a CredentialList, up
-     *   to 64 characters long.
+     * @param friendlyName A human readable descriptive text for a CredentialList, up to 64
+     *   characters long.
      */
     suspend fun updateSipCredentialLists(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
         friendlyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountSipSipCredentialList {
-        return updateSipCredentialListsWithRawResponse(clientConfig, accountSid, sid, friendlyName, options).data
+        return updateSipCredentialListsWithRawResponse(
+                clientConfig,
+                accountSid,
+                sid,
+                friendlyName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateSipCredentialLists], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateSipCredentialLists], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateSipCredentialListsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
         friendlyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountSipSipCredentialList> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -297,41 +356,45 @@ object SipCredentialLists {
                 body = SdkClient.bodyMap("FriendlyName" to friendlyName),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "updateSipCredentialLists",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes a SIP credential list for the specified account. Provide the account identifier and credential list
-     * identifier to select the resource to remove. The response confirms deletion and contains no resource
-     * representation.
+     * Deletes a SIP credential list for the specified account. Provide the account identifier and
+     * credential list identifier to select the resource to remove. The response confirms deletion
+     * and contains no resource representation.
      *
      * Delete a Credential List
      *
-     * @param accountSid The unique id of the Account that is responsible for this
-     *   resource.
+     * @param accountSid The unique id of the Account that is responsible for this resource.
      * @param sid The credential list Sid that uniquely identifies this resource
      */
     suspend fun deleteSipCredentialLists(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteSipCredentialListsWithRawResponse(clientConfig, accountSid, sid, options).data
     }
 
     /**
-     * [deleteSipCredentialLists], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [deleteSipCredentialLists], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteSipCredentialListsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -346,9 +409,8 @@ object SipCredentialLists {
                 config = clientConfig,
                 operationId = "deleteSipCredentialLists",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
-
 }

@@ -29,35 +29,40 @@ object Keys {
         @JsonProperty("previous_page_uri") val previousPageUri: String? = null,
         val start: Long? = null,
         val uri: String? = null,
-        val keys: List<ApiV2010AccountKey>? = null
+        val keys: List<ApiV2010AccountKey>? = null,
     ) : SdkResource()
 
     /**
-     * Retrieves a Key resource from an account. Use the account SID and Key SID to identify the resource whose name and
-     * timestamps you need.
+     * Retrieves a Key resource from an account. Use the account SID and Key SID to identify the
+     * resource whose name and timestamps you need.
      *
-     * @param accountSid The SID of the Account that created the Key resource to
-     *   fetch.
-     * @param sid The Twilio-provided string that uniquely identifies the Key
-     *   resource to fetch.
+     * @param accountSid The SID of the Account that created the Key resource to fetch.
+     * @param sid The Twilio-provided string that uniquely identifies the Key resource to fetch.
      */
     suspend fun fetchKeys(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountKey {
         return fetchKeysWithRawResponse(clientConfig, accountSid, sid, options).data
     }
 
-    /** [fetchKeys], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [fetchKeys], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun fetchKeysWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountKey> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -71,41 +76,47 @@ object Keys {
                     "/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
                 operationId = "fetchKeys",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates the friendly name of a Key resource in an account. Supply `FriendlyName` to change the resource's
-     * descriptive name; the request body may be omitted when you have no field to update.
+     * Updates the friendly name of a Key resource in an account. Supply `FriendlyName` to change
+     * the resource's descriptive name; the request body may be omitted when you have no field to
+     * update.
      *
-     * @param accountSid The SID of the Account that created the Key resources to
-     *   update.
-     * @param sid The Twilio-provided string that uniquely identifies the Key
-     *   resource to update.
-     * @param friendlyName A descriptive string that you create to describe the
-     *   resource. It can be up to 64 characters long.
+     * @param accountSid The SID of the Account that created the Key resources to update.
+     * @param sid The Twilio-provided string that uniquely identifies the Key resource to update.
+     * @param friendlyName A descriptive string that you create to describe the resource. It can be
+     *   up to 64 characters long.
      */
     suspend fun updateKeys(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
         friendlyName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountKey {
         return updateKeysWithRawResponse(clientConfig, accountSid, sid, friendlyName, options).data
     }
 
-    /** [updateKeys], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateKeys], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateKeysWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
         friendlyName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountKey> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -121,36 +132,42 @@ object Keys {
                 body = SdkClient.bodyMap("FriendlyName" to SdkClient.omitIfNull(friendlyName)),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "updateKeys",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes a specific API Key from an account. Supply the account SID and the SID of the key you want to remove.
+     * Deletes a specific API Key from an account. Supply the account SID and the SID of the key you
+     * want to remove.
      *
-     * @param accountSid The SID of the Account that created the Key resources to
-     *   delete.
-     * @param sid The Twilio-provided string that uniquely identifies the Key
-     *   resource to delete.
+     * @param accountSid The SID of the Account that created the Key resources to delete.
+     * @param sid The Twilio-provided string that uniquely identifies the Key resource to delete.
      */
     suspend fun deleteKeys(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteKeysWithRawResponse(clientConfig, accountSid, sid, options).data
     }
 
-    /** [deleteKeys], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteKeys], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteKeysWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -165,19 +182,18 @@ object Keys {
                 config = clientConfig,
                 operationId = "deleteKeys",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists API Keys created by a specific account. Use the page parameters to navigate the results, and set `PageSize`
-     * to control how many keys each page contains.
+     * Lists API Keys created by a specific account. Use the page parameters to navigate the
+     * results, and set `PageSize` to control how many keys each page contains.
      *
-     * @param accountSid The SID of the Account that created the Key resources to
-     *   read.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the Key resources to read.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -187,25 +203,37 @@ object Keys {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListKeysResponse {
-        return listKeysWithRawResponse(clientConfig, accountSid, pageSize, page, pageToken, options).data
+        return listKeysWithRawResponse(clientConfig, accountSid, pageSize, page, pageToken, options)
+            .data
     }
 
-    /** [listKeys], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listKeys], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listKeysWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListKeysResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -218,25 +246,25 @@ object Keys {
                 "/2010-04-01/Accounts" +
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/Keys.json",
                 config = clientConfig,
-                query = mapOf(
-                    "PageSize" to SdkClient.queryValue(pageSize),
-                    "Page" to SdkClient.queryValue(page),
-                    "PageToken" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "PageSize" to SdkClient.queryValue(pageSize),
+                        "Page" to SdkClient.queryValue(page),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listKeys",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists API Keys created by a specific account. Use the page parameters to navigate the results, and set `PageSize`
-     * to control how many keys each page contains.
+     * Lists API Keys created by a specific account. Use the page parameters to navigate the
+     * results, and set `PageSize` to control how many keys each page contains.
      *
-     * @param accountSid The SID of the Account that created the Key resources to
-     *   read.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the Key resources to read.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -246,7 +274,7 @@ object Keys {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountKey> =
         sdkItems(listKeysPages(clientConfig, accountSid, pageSize, page, pageToken, options))
 
@@ -257,51 +285,70 @@ object Keys {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListKeysResponse, ApiV2010AccountKey>> = sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listKeysWithRawResponse(clientConfig, accountSid, pageSize, page, pageToken, options)
-            else SdkClient.request<ListKeysResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listKeys",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.keys.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListKeysResponse, ApiV2010AccountKey>> =
+        sdkPages(null as String?) { position ->
+            val response =
+                if (position == null)
+                    listKeysWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<ListKeysResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listKeys",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.keys.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a new API Key for an account. Optionally provide `FriendlyName` to label the key; the response includes
-     * its secret, which is returned only when the key is first created.
+     * Creates a new API Key for an account. Optionally provide `FriendlyName` to label the key; the
+     * response includes its secret, which is returned only when the key is first created.
      *
-     * @param accountSid The SID of the Account that will be responsible for the new
-     *   Key resource.
-     * @param friendlyName A descriptive string that you create to describe the
-     *   resource. It can be up to 64 characters long.
+     * @param accountSid The SID of the Account that will be responsible for the new Key resource.
+     * @param friendlyName A descriptive string that you create to describe the resource. It can be
+     *   up to 64 characters long.
      */
     suspend fun createKeys(
         clientConfig: ClientConfig,
         accountSid: String,
         friendlyName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountNewKey {
         return createKeysWithRawResponse(clientConfig, accountSid, friendlyName, options).data
     }
 
-    /** [createKeys], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createKeys], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createKeysWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         friendlyName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountNewKey> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         return SdkClient.request<ApiV2010AccountNewKey>(
@@ -313,9 +360,8 @@ object Keys {
                 body = SdkClient.bodyMap("FriendlyName" to SdkClient.omitIfNull(friendlyName)),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "createKeys",
-                options = options
+                options = options,
             )
         )
     }
-
 }

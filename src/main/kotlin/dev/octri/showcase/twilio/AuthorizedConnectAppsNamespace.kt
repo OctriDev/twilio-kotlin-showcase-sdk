@@ -8,27 +8,27 @@ import kotlinx.coroutines.flow.Flow
 
 class AuthorizedConnectAppsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves an authorized Connect App for an account. Use the account SID and Connect App SID to identify the
-     * authorization and review the app details and permissions granted to it.
+     * Retrieves an authorized Connect App for an account. Use the account SID and Connect App SID
+     * to identify the authorization and review the app details and permissions granted to it.
      *
      * Fetch an instance of an authorized-connect-app
      */
     suspend fun fetch(
         accountSid: String,
         connectAppSid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountAuthorizedConnectApp {
         return dev.octri.showcase.twilio.methods.AuthorizedConnectApps.fetchAuthorizedConnectApps(
             clientConfig,
             accountSid,
             connectAppSid,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the Connect Apps authorized for an account. Use the pagination parameters to browse the account's
-     * authorized apps and their granted permissions.
+     * Lists the Connect Apps authorized for an account. Use the pagination parameters to browse the
+     * account's authorized apps and their granted permissions.
      *
      * Retrieve a list of authorized-connect-apps belonging to the account used to make the request
      */
@@ -37,7 +37,7 @@ class AuthorizedConnectAppsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.AuthorizedConnectApps.ListAuthorizedConnectAppsResponse {
         return dev.octri.showcase.twilio.methods.AuthorizedConnectApps.listAuthorizedConnectApps(
             clientConfig,
@@ -45,13 +45,13 @@ class AuthorizedConnectAppsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the Connect Apps authorized for an account. Use the pagination parameters to browse the account's
-     * authorized apps and their granted permissions.
+     * Lists the Connect Apps authorized for an account. Use the pagination parameters to browse the
+     * account's authorized apps and their granted permissions.
      *
      * Retrieve a list of authorized-connect-apps belonging to the account used to make the request
      */
@@ -60,21 +60,22 @@ class AuthorizedConnectAppsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountAuthorizedConnectApp> {
-        return dev.octri.showcase.twilio.methods.AuthorizedConnectApps.listAuthorizedConnectAppsPaginated(
-            clientConfig,
-            accountSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        return dev.octri.showcase.twilio.methods.AuthorizedConnectApps
+            .listAuthorizedConnectAppsPaginated(
+                clientConfig,
+                accountSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
     /**
-     * Lists the Connect Apps authorized for an account. Use the pagination parameters to browse the account's
-     * authorized apps and their granted permissions.
+     * Lists the Connect Apps authorized for an account. Use the pagination parameters to browse the
+     * account's authorized apps and their granted permissions.
      *
      * Retrieve a list of authorized-connect-apps belonging to the account used to make the request
      */
@@ -83,64 +84,81 @@ class AuthorizedConnectAppsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.AuthorizedConnectApps.ListAuthorizedConnectAppsResponse, ApiV2010AccountAuthorizedConnectApp>> {
-        return dev.octri.showcase.twilio.methods.AuthorizedConnectApps.listAuthorizedConnectAppsPages(
-            clientConfig,
-            accountSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.AuthorizedConnectApps.ListAuthorizedConnectAppsResponse,
+            ApiV2010AccountAuthorizedConnectApp,
+        >
+    > {
+        return dev.octri.showcase.twilio.methods.AuthorizedConnectApps
+            .listAuthorizedConnectAppsPages(
+                clientConfig,
+                accountSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [AuthorizedConnectAppsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [AuthorizedConnectAppsNamespace], returning the [SdkResponse] envelope
+     * around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves an authorized Connect App for an account. Use the account SID and Connect App SID to identify the
-         * authorization and review the app details and permissions granted to it.
+         * Retrieves an authorized Connect App for an account. Use the account SID and Connect App
+         * SID to identify the authorization and review the app details and permissions granted to
+         * it.
          *
          * Fetch an instance of an authorized-connect-app
          */
         suspend fun fetch(
             accountSid: String,
             connectAppSid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountAuthorizedConnectApp> {
-            return dev.octri.showcase.twilio.methods.AuthorizedConnectApps.fetchAuthorizedConnectAppsWithRawResponse(
-                clientConfig,
-                accountSid,
-                connectAppSid,
-                options
-            )
+            return dev.octri.showcase.twilio.methods.AuthorizedConnectApps
+                .fetchAuthorizedConnectAppsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    connectAppSid,
+                    options,
+                )
         }
 
         /**
-         * Lists the Connect Apps authorized for an account. Use the pagination parameters to browse the account's
-         * authorized apps and their granted permissions.
+         * Lists the Connect Apps authorized for an account. Use the pagination parameters to browse
+         * the account's authorized apps and their granted permissions.
          *
-         * Retrieve a list of authorized-connect-apps belonging to the account used to make the request
+         * Retrieve a list of authorized-connect-apps belonging to the account used to make the
+         * request
          */
         suspend fun list(
             accountSid: String,
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.AuthorizedConnectApps.ListAuthorizedConnectAppsResponse> {
-            return dev.octri.showcase.twilio.methods.AuthorizedConnectApps.listAuthorizedConnectAppsWithRawResponse(
-                clientConfig,
-                accountSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.AuthorizedConnectApps.ListAuthorizedConnectAppsResponse
+        > {
+            return dev.octri.showcase.twilio.methods.AuthorizedConnectApps
+                .listAuthorizedConnectAppsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
-
     }
 }

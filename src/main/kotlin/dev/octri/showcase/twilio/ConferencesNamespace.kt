@@ -13,23 +13,35 @@ import kotlinx.coroutines.flow.Flow
 class ConferencesNamespace(private val clientConfig: ClientConfig) {
     val recordings: ConferencesRecordingsNamespace
     val participants: ConferencesParticipantsNamespace
+
     init {
         recordings = ConferencesRecordingsNamespace(clientConfig)
         participants = ConferencesParticipantsNamespace(clientConfig)
     }
+
     /**
-     * Retrieves a specific conference for an account. Use the conference SID to identify it and inspect its status,
-     * region, and reason for ending.
+     * Retrieves a specific conference for an account. Use the conference SID to identify it and
+     * inspect its status, region, and reason for ending.
      *
      * Fetch an instance of a conference
      */
-    suspend fun fetch(accountSid: String, sid: String, options: RequestOptions? = null): ApiV2010AccountConference {
-        return dev.octri.showcase.twilio.methods.Conferences.fetchConferences(clientConfig, accountSid, sid, options)
+    suspend fun fetch(
+        accountSid: String,
+        sid: String,
+        options: RequestOptions? = null,
+    ): ApiV2010AccountConference {
+        return dev.octri.showcase.twilio.methods.Conferences.fetchConferences(
+            clientConfig,
+            accountSid,
+            sid,
+            options,
+        )
     }
 
     /**
-     * Updates a conference's status or announcement configuration. Set `Status` to `completed` to end the conference,
-     * or provide an announcement URL and its HTTP method. The response contains the updated conference resource.
+     * Updates a conference's status or announcement configuration. Set `Status` to `completed` to
+     * end the conference, or provide an announcement URL and its HTTP method. The response contains
+     * the updated conference resource.
      */
     suspend fun update(
         accountSid: String,
@@ -37,7 +49,7 @@ class ConferencesNamespace(private val clientConfig: ClientConfig) {
         status: ConferenceEnumUpdateStatus? = null,
         announceUrl: String? = null,
         announceMethod: UpdateConferencesAnnounceMethodEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountConference {
         return dev.octri.showcase.twilio.methods.Conferences.updateConferences(
             clientConfig,
@@ -46,13 +58,13 @@ class ConferencesNamespace(private val clientConfig: ClientConfig) {
             status,
             announceUrl,
             announceMethod,
-            options
+            options,
         )
     }
 
     /**
-     * Lists conferences belonging to the specified account. Filter results by creation or update date, friendly name,
-     * or status, and use the page parameters to navigate the results.
+     * Lists conferences belonging to the specified account. Filter results by creation or update
+     * date, friendly name, or status, and use the page parameters to navigate the results.
      *
      * Retrieve a list of conferences belonging to the account used to make the request
      */
@@ -69,7 +81,7 @@ class ConferencesNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.Conferences.ListConferencesResponse {
         return dev.octri.showcase.twilio.methods.Conferences.listConferences(
             clientConfig,
@@ -85,13 +97,13 @@ class ConferencesNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists conferences belonging to the specified account. Filter results by creation or update date, friendly name,
-     * or status, and use the page parameters to navigate the results.
+     * Lists conferences belonging to the specified account. Filter results by creation or update
+     * date, friendly name, or status, and use the page parameters to navigate the results.
      *
      * Retrieve a list of conferences belonging to the account used to make the request
      */
@@ -108,7 +120,7 @@ class ConferencesNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountConference> {
         return dev.octri.showcase.twilio.methods.Conferences.listConferencesPaginated(
             clientConfig,
@@ -124,13 +136,13 @@ class ConferencesNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists conferences belonging to the specified account. Filter results by creation or update date, friendly name,
-     * or status, and use the page parameters to navigate the results.
+     * Lists conferences belonging to the specified account. Filter results by creation or update
+     * date, friendly name, or status, and use the page parameters to navigate the results.
      *
      * Retrieve a list of conferences belonging to the account used to make the request
      */
@@ -147,8 +159,13 @@ class ConferencesNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.Conferences.ListConferencesResponse, ApiV2010AccountConference>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.Conferences.ListConferencesResponse,
+            ApiV2010AccountConference,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.Conferences.listConferencesPages(
             clientConfig,
             accountSid,
@@ -163,38 +180,44 @@ class ConferencesNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ConferencesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ConferencesNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves a specific conference for an account. Use the conference SID to identify it and inspect its status,
-         * region, and reason for ending.
+         * Retrieves a specific conference for an account. Use the conference SID to identify it and
+         * inspect its status, region, and reason for ending.
          *
          * Fetch an instance of a conference
          */
         suspend fun fetch(
             accountSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountConference> {
             return dev.octri.showcase.twilio.methods.Conferences.fetchConferencesWithRawResponse(
                 clientConfig,
                 accountSid,
                 sid,
-                options
+                options,
             )
         }
 
         /**
-         * Updates a conference's status or announcement configuration. Set `Status` to `completed` to end the
-         * conference, or provide an announcement URL and its HTTP method. The response contains the updated conference
-         * resource.
+         * Updates a conference's status or announcement configuration. Set `Status` to `completed`
+         * to end the conference, or provide an announcement URL and its HTTP method. The response
+         * contains the updated conference resource.
          */
         suspend fun update(
             accountSid: String,
@@ -202,7 +225,7 @@ class ConferencesNamespace(private val clientConfig: ClientConfig) {
             status: ConferenceEnumUpdateStatus? = null,
             announceUrl: String? = null,
             announceMethod: UpdateConferencesAnnounceMethodEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountConference> {
             return dev.octri.showcase.twilio.methods.Conferences.updateConferencesWithRawResponse(
                 clientConfig,
@@ -211,13 +234,14 @@ class ConferencesNamespace(private val clientConfig: ClientConfig) {
                 status,
                 announceUrl,
                 announceMethod,
-                options
+                options,
             )
         }
 
         /**
-         * Lists conferences belonging to the specified account. Filter results by creation or update date, friendly
-         * name, or status, and use the page parameters to navigate the results.
+         * Lists conferences belonging to the specified account. Filter results by creation or
+         * update date, friendly name, or status, and use the page parameters to navigate the
+         * results.
          *
          * Retrieve a list of conferences belonging to the account used to make the request
          */
@@ -234,7 +258,7 @@ class ConferencesNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.twilio.methods.Conferences.ListConferencesResponse> {
             return dev.octri.showcase.twilio.methods.Conferences.listConferencesWithRawResponse(
                 clientConfig,
@@ -250,9 +274,8 @@ class ConferencesNamespace(private val clientConfig: ClientConfig) {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         }
-
     }
 }

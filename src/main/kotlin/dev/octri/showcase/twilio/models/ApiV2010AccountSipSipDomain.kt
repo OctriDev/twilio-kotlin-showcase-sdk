@@ -9,109 +9,87 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.twilio.SdkResource
 
 data class ApiV2010AccountSipSipDomain(
-    /**
-     * The SID of the Account that created the SipDomain resource.
-     */
+    /** The SID of the Account that created the SipDomain resource. */
     @JsonProperty("account_sid") val accountSid: String? = null,
-    /**
-     * The API version used to process the call.
-     */
+    /** The API version used to process the call. */
     @JsonProperty("api_version") val apiVersion: String? = null,
     /**
-     * The types of authentication you have mapped to your domain. Can be: `IP_ACL` and `CREDENTIAL_LIST`. If you have
-     * both defined for your domain, both will be returned in a comma delimited string. If `auth_type` is not defined,
-     * the domain will not be able to receive any traffic.
+     * The types of authentication you have mapped to your domain. Can be: `IP_ACL` and
+     * `CREDENTIAL_LIST`. If you have both defined for your domain, both will be returned in a comma
+     * delimited string. If `auth_type` is not defined, the domain will not be able to receive any
+     * traffic.
      */
     @JsonProperty("auth_type") val authType: String? = null,
-    /**
-     * The date and time in GMT that the resource was created specified in RFC 2822 format.
-     */
+    /** The date and time in GMT that the resource was created specified in RFC 2822 format. */
     @JsonProperty("date_created") val dateCreated: String? = null,
-    /**
-     * The date and time in GMT that the resource was last updated specified in RFC 2822 format.
-     */
+    /** The date and time in GMT that the resource was last updated specified in RFC 2822 format. */
     @JsonProperty("date_updated") val dateUpdated: String? = null,
     /**
-     * The unique address you reserve on Twilio to which you route your SIP traffic. Domain names can contain letters,
-     * digits, and "-" and must end with `sip.twilio.com`.
+     * The unique address you reserve on Twilio to which you route your SIP traffic. Domain names
+     * can contain letters, digits, and "-" and must end with `sip.twilio.com`.
      */
     @JsonProperty("domain_name") val domainName: String? = null,
-    /**
-     * The string that you assigned to describe the resource.
-     */
+    /** The string that you assigned to describe the resource. */
     @JsonProperty("friendly_name") val friendlyName: String? = null,
-    /**
-     * The unique string that that we created to identify the SipDomain resource.
-     */
+    /** The unique string that that we created to identify the SipDomain resource. */
     val sid: String? = null,
-    /**
-     * The URI of the resource, relative to `api.twilio.com`.
-     */
+    /** The URI of the resource, relative to `api.twilio.com`. */
     val uri: String? = null,
-    /**
-     * The HTTP method we use to call `voice_fallback_url`. Can be: `GET` or `POST`.
-     */
+    /** The HTTP method we use to call `voice_fallback_url`. Can be: `GET` or `POST`. */
     @JsonProperty("voice_fallback_method")
     val voiceFallbackMethod: ApiV2010AccountSipSipDomainVoiceFallbackMethodEnum? = null,
     /**
-     * The URL that we call when an error occurs while retrieving or executing the TwiML requested from `voice_url`.
+     * The URL that we call when an error occurs while retrieving or executing the TwiML requested
+     * from `voice_url`.
      */
     @JsonProperty("voice_fallback_url") val voiceFallbackUrl: String? = null,
-    /**
-     * The HTTP method we use to call `voice_url`. Can be: `GET` or `POST`.
-     */
-    @JsonProperty("voice_method") val voiceMethod: ApiV2010AccountSipSipDomainVoiceMethodEnum? = null,
-    /**
-     * The HTTP method we use to call `voice_status_callback_url`. Either `GET` or `POST`.
-     */
+    /** The HTTP method we use to call `voice_url`. Can be: `GET` or `POST`. */
+    @JsonProperty("voice_method")
+    val voiceMethod: ApiV2010AccountSipSipDomainVoiceMethodEnum? = null,
+    /** The HTTP method we use to call `voice_status_callback_url`. Either `GET` or `POST`. */
     @JsonProperty("voice_status_callback_method")
     val voiceStatusCallbackMethod: ApiV2010AccountSipSipDomainVoiceStatusCallbackMethodEnum? = null,
-    /**
-     * The URL that we call to pass status parameters (such as call ended) to your application.
-     */
+    /** The URL that we call to pass status parameters (such as call ended) to your application. */
     @JsonProperty("voice_status_callback_url") val voiceStatusCallbackUrl: String? = null,
-    /**
-     * The URL we call using the `voice_method` when the domain receives a call.
-     */
+    /** The URL we call using the `voice_method` when the domain receives a call. */
     @JsonProperty("voice_url") val voiceUrl: String? = null,
     /**
-     * A list of mapping resources associated with the SIP Domain resource identified by their relative URIs.
+     * A list of mapping resources associated with the SIP Domain resource identified by their
+     * relative URIs.
      */
     @JsonProperty("subresource_uris") val subresourceUris: Map<String, Any>? = null,
-    /**
-     * Whether to allow SIP Endpoints to register with the domain to receive calls.
-     */
+    /** Whether to allow SIP Endpoints to register with the domain to receive calls. */
     @JsonProperty("sip_registration") val sipRegistration: Boolean? = null,
     /**
-     * Whether emergency calling is enabled for the domain. If enabled, allows emergency calls on the domain from phone
-     * numbers with validated addresses.
+     * Whether emergency calling is enabled for the domain. If enabled, allows emergency calls on
+     * the domain from phone numbers with validated addresses.
      */
     @JsonProperty("emergency_calling_enabled") val emergencyCallingEnabled: Boolean? = null,
     /**
-     * Whether secure SIP is enabled for the domain. If enabled, TLS will be enforced and SRTP will be negotiated on all
-     * incoming calls to this sip domain.
+     * Whether secure SIP is enabled for the domain. If enabled, TLS will be enforced and SRTP will
+     * be negotiated on all incoming calls to this sip domain.
      */
     val secure: Boolean? = null,
     /**
-     * The SID of the BYOC Trunk(Bring Your Own Carrier) resource that the Sip Domain will be associated with.
+     * The SID of the BYOC Trunk(Bring Your Own Carrier) resource that the Sip Domain will be
+     * associated with.
      */
     @JsonProperty("byoc_trunk_sid") val byocTrunkSid: String? = null,
     /**
-     * Whether an emergency caller sid is configured for the domain. If present, this phone number will be used as the
-     * callback for the emergency call.
+     * Whether an emergency caller sid is configured for the domain. If present, this phone number
+     * will be used as the callback for the emergency call.
      */
-    @JsonProperty("emergency_caller_sid") val emergencyCallerSid: String? = null
+    @JsonProperty("emergency_caller_sid") val emergencyCallerSid: String? = null,
 ) : SdkResource()
 
-/**
- * The HTTP method we use to call `voice_fallback_url`. Can be: `GET` or `POST`.
- */
-class ApiV2010AccountSipSipDomainVoiceFallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The HTTP method we use to call `voice_fallback_url`. Can be: `GET` or `POST`. */
+class ApiV2010AccountSipSipDomainVoiceFallbackMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ApiV2010AccountSipSipDomainVoiceFallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -120,19 +98,19 @@ class ApiV2010AccountSipSipDomainVoiceFallbackMethodEnum private constructor(
         @JvmField val POST = ApiV2010AccountSipSipDomainVoiceFallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiV2010AccountSipSipDomainVoiceFallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiV2010AccountSipSipDomainVoiceFallbackMethodEnum(value)
     }
 }
 
-/**
- * The HTTP method we use to call `voice_url`. Can be: `GET` or `POST`.
- */
-class ApiV2010AccountSipSipDomainVoiceMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The HTTP method we use to call `voice_url`. Can be: `GET` or `POST`. */
+class ApiV2010AccountSipSipDomainVoiceMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ApiV2010AccountSipSipDomainVoiceMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -141,19 +119,19 @@ class ApiV2010AccountSipSipDomainVoiceMethodEnum private constructor(
         @JvmField val POST = ApiV2010AccountSipSipDomainVoiceMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiV2010AccountSipSipDomainVoiceMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiV2010AccountSipSipDomainVoiceMethodEnum(value)
     }
 }
 
-/**
- * The HTTP method we use to call `voice_status_callback_url`. Either `GET` or `POST`.
- */
-class ApiV2010AccountSipSipDomainVoiceStatusCallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The HTTP method we use to call `voice_status_callback_url`. Either `GET` or `POST`. */
+class ApiV2010AccountSipSipDomainVoiceStatusCallbackMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ApiV2010AccountSipSipDomainVoiceStatusCallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -162,6 +140,8 @@ class ApiV2010AccountSipSipDomainVoiceStatusCallbackMethodEnum private construct
         @JvmField val POST = ApiV2010AccountSipSipDomainVoiceStatusCallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiV2010AccountSipSipDomainVoiceStatusCallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ApiV2010AccountSipSipDomainVoiceStatusCallbackMethodEnum(value)
     }
 }

@@ -16,14 +16,16 @@ import kotlinx.coroutines.flow.Flow
 class MessagesNamespace(private val clientConfig: ClientConfig) {
     val media: MessagesMediaNamespace
     val feedback: MessagesFeedbackNamespace
+
     init {
         media = MessagesMediaNamespace(clientConfig)
         feedback = MessagesFeedbackNamespace(clientConfig)
     }
+
     /**
-     * Creates and sends a message to a phone number or channel address. Supply `To` in E.164 format or as a channel
-     * address, and use the optional fields to configure delivery, privacy, or scheduling. A 201 response returns the
-     * created Message resource.
+     * Creates and sends a message to a phone number or channel address. Supply `To` in E.164 format
+     * or as a channel address, and use the optional fields to configure delivery, privacy, or
+     * scheduling. A 201 response returns the created Message resource.
      *
      * Send a message
      */
@@ -55,7 +57,7 @@ class MessagesNamespace(private val clientConfig: ClientConfig) {
         body: String? = null,
         mediaUrl: List<String>? = null,
         contentSid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountMessage {
         return dev.octri.showcase.twilio.methods.Messages.createMessages(
             clientConfig,
@@ -86,13 +88,13 @@ class MessagesNamespace(private val clientConfig: ClientConfig) {
             body,
             mediaUrl,
             contentSid,
-            options
+            options,
         )
     }
 
     /**
-     * Lists message resources associated with an account. Filter the results by recipient, sender, or sent date, and
-     * use the page parameters to navigate the list.
+     * Lists message resources associated with an account. Filter the results by recipient, sender,
+     * or sent date, and use the page parameters to navigate the list.
      *
      * Retrieve a list of Message resources associated with a Twilio Account
      */
@@ -106,7 +108,7 @@ class MessagesNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.Messages.ListMessagesResponse {
         return dev.octri.showcase.twilio.methods.Messages.listMessages(
             clientConfig,
@@ -119,13 +121,13 @@ class MessagesNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists message resources associated with an account. Filter the results by recipient, sender, or sent date, and
-     * use the page parameters to navigate the list.
+     * Lists message resources associated with an account. Filter the results by recipient, sender,
+     * or sent date, and use the page parameters to navigate the list.
      *
      * Retrieve a list of Message resources associated with a Twilio Account
      */
@@ -139,7 +141,7 @@ class MessagesNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountMessage> {
         return dev.octri.showcase.twilio.methods.Messages.listMessagesPaginated(
             clientConfig,
@@ -152,13 +154,13 @@ class MessagesNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists message resources associated with an account. Filter the results by recipient, sender, or sent date, and
-     * use the page parameters to navigate the list.
+     * Lists message resources associated with an account. Filter the results by recipient, sender,
+     * or sent date, and use the page parameters to navigate the list.
      *
      * Retrieve a list of Message resources associated with a Twilio Account
      */
@@ -172,8 +174,13 @@ class MessagesNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.Messages.ListMessagesResponse, ApiV2010AccountMessage>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.Messages.ListMessagesResponse,
+            ApiV2010AccountMessage,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.Messages.listMessagesPages(
             clientConfig,
             accountSid,
@@ -185,43 +192,59 @@ class MessagesNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a Message resource from an account. Supply the account SID and Message SID for the resource you want to
-     * remove. The operation does not return a response body.
+     * Deletes a Message resource from an account. Supply the account SID and Message SID for the
+     * resource you want to remove. The operation does not return a response body.
      *
      * Deletes a Message resource from your account
      */
     suspend fun delete(accountSid: String, sid: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.twilio.methods.Messages.deleteMessages(clientConfig, accountSid, sid, options)
+        return dev.octri.showcase.twilio.methods.Messages.deleteMessages(
+            clientConfig,
+            accountSid,
+            sid,
+            options,
+        )
     }
 
     /**
-     * Retrieves a specific Message resource belonging to an account. Provide the account SID and Message SID to
-     * identify the resource. The response includes the message content, delivery status, and resource metadata.
+     * Retrieves a specific Message resource belonging to an account. Provide the account SID and
+     * Message SID to identify the resource. The response includes the message content, delivery
+     * status, and resource metadata.
      *
      * Fetch a specific Message
      */
-    suspend fun fetch(accountSid: String, sid: String, options: RequestOptions? = null): ApiV2010AccountMessage {
-        return dev.octri.showcase.twilio.methods.Messages.fetchMessages(clientConfig, accountSid, sid, options)
+    suspend fun fetch(
+        accountSid: String,
+        sid: String,
+        options: RequestOptions? = null,
+    ): ApiV2010AccountMessage {
+        return dev.octri.showcase.twilio.methods.Messages.fetchMessages(
+            clientConfig,
+            accountSid,
+            sid,
+            options,
+        )
     }
 
     /**
-     * Updates a Message resource to change its body or cancel a message that has not yet been sent. Supply `Body` to
-     * replace the message text or set it to an empty string to redact the text; use `Status` to cancel the message. The
-     * response returns the updated Message resource.
+     * Updates a Message resource to change its body or cancel a message that has not yet been sent.
+     * Supply `Body` to replace the message text or set it to an empty string to redact the text;
+     * use `Status` to cancel the message. The response returns the updated Message resource.
      *
-     * Update a Message resource (used to redact Message `body` text and to cancel not-yet-sent messages)
+     * Update a Message resource (used to redact Message `body` text and to cancel not-yet-sent
+     * messages)
      */
     suspend fun update(
         accountSid: String,
         sid: String,
         body: String? = null,
         status: MessageEnumUpdateStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountMessage {
         return dev.octri.showcase.twilio.methods.Messages.updateMessages(
             clientConfig,
@@ -229,19 +252,25 @@ class MessagesNamespace(private val clientConfig: ClientConfig) {
             sid,
             body,
             status,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [MessagesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [MessagesNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates and sends a message to a phone number or channel address. Supply `To` in E.164 format or as a channel
-         * address, and use the optional fields to configure delivery, privacy, or scheduling. A 201 response returns
-         * the created Message resource.
+         * Creates and sends a message to a phone number or channel address. Supply `To` in E.164
+         * format or as a channel address, and use the optional fields to configure delivery,
+         * privacy, or scheduling. A 201 response returns the created Message resource.
          *
          * Send a message
          */
@@ -273,7 +302,7 @@ class MessagesNamespace(private val clientConfig: ClientConfig) {
             body: String? = null,
             mediaUrl: List<String>? = null,
             contentSid: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountMessage> {
             return dev.octri.showcase.twilio.methods.Messages.createMessagesWithRawResponse(
                 clientConfig,
@@ -304,13 +333,13 @@ class MessagesNamespace(private val clientConfig: ClientConfig) {
                 body,
                 mediaUrl,
                 contentSid,
-                options
+                options,
             )
         }
 
         /**
-         * Lists message resources associated with an account. Filter the results by recipient, sender, or sent date,
-         * and use the page parameters to navigate the list.
+         * Lists message resources associated with an account. Filter the results by recipient,
+         * sender, or sent date, and use the page parameters to navigate the list.
          *
          * Retrieve a list of Message resources associated with a Twilio Account
          */
@@ -324,7 +353,7 @@ class MessagesNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.twilio.methods.Messages.ListMessagesResponse> {
             return dev.octri.showcase.twilio.methods.Messages.listMessagesWithRawResponse(
                 clientConfig,
@@ -337,57 +366,64 @@ class MessagesNamespace(private val clientConfig: ClientConfig) {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a Message resource from an account. Supply the account SID and Message SID for the resource you want
-         * to remove. The operation does not return a response body.
+         * Deletes a Message resource from an account. Supply the account SID and Message SID for
+         * the resource you want to remove. The operation does not return a response body.
          *
          * Deletes a Message resource from your account
          */
-        suspend fun delete(accountSid: String, sid: String, options: RequestOptions? = null): SdkResponse<Unit> {
+        suspend fun delete(
+            accountSid: String,
+            sid: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
             return dev.octri.showcase.twilio.methods.Messages.deleteMessagesWithRawResponse(
                 clientConfig,
                 accountSid,
                 sid,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a specific Message resource belonging to an account. Provide the account SID and Message SID to
-         * identify the resource. The response includes the message content, delivery status, and resource metadata.
+         * Retrieves a specific Message resource belonging to an account. Provide the account SID
+         * and Message SID to identify the resource. The response includes the message content,
+         * delivery status, and resource metadata.
          *
          * Fetch a specific Message
          */
         suspend fun fetch(
             accountSid: String,
             sid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountMessage> {
             return dev.octri.showcase.twilio.methods.Messages.fetchMessagesWithRawResponse(
                 clientConfig,
                 accountSid,
                 sid,
-                options
+                options,
             )
         }
 
         /**
-         * Updates a Message resource to change its body or cancel a message that has not yet been sent. Supply `Body`
-         * to replace the message text or set it to an empty string to redact the text; use `Status` to cancel the
-         * message. The response returns the updated Message resource.
+         * Updates a Message resource to change its body or cancel a message that has not yet been
+         * sent. Supply `Body` to replace the message text or set it to an empty string to redact
+         * the text; use `Status` to cancel the message. The response returns the updated Message
+         * resource.
          *
-         * Update a Message resource (used to redact Message `body` text and to cancel not-yet-sent messages)
+         * Update a Message resource (used to redact Message `body` text and to cancel not-yet-sent
+         * messages)
          */
         suspend fun update(
             accountSid: String,
             sid: String,
             body: String? = null,
             status: MessageEnumUpdateStatus? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiV2010AccountMessage> {
             return dev.octri.showcase.twilio.methods.Messages.updateMessagesWithRawResponse(
                 clientConfig,
@@ -395,9 +431,8 @@ class MessagesNamespace(private val clientConfig: ClientConfig) {
                 sid,
                 body,
                 status,
-                options
+                options,
             )
         }
-
     }
 }

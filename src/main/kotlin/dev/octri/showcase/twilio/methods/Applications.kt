@@ -38,51 +38,48 @@ object Applications {
         @JsonProperty("previous_page_uri") val previousPageUri: String? = null,
         val start: Long? = null,
         val uri: String? = null,
-        val applications: List<ApiV2010AccountApplication>? = null
+        val applications: List<ApiV2010AccountApplication>? = null,
     ) : SdkResource()
 
     /**
-     * Creates a new application within an account. Configure voice and messaging URLs and callback methods with fields
-     * such as `VoiceUrl`, `SmsUrl`, and `StatusCallback`; URL fields must use URI format, and callback methods accept
-     * GET or POST. The 201 response returns the created application with its generated SID.
+     * Creates a new application within an account. Configure voice and messaging URLs and callback
+     * methods with fields such as `VoiceUrl`, `SmsUrl`, and `StatusCallback`; URL fields must use
+     * URI format, and callback methods accept GET or POST. The 201 response returns the created
+     * application with its generated SID.
      *
      * Create a new application within your account
      *
      * @param accountSid The SID of the Account that will create the resource.
-     * @param apiVersion The API version to use to start a new TwiML session. Can be:
-     *   `2010-04-01` or `2008-08-01`. The default value is the account's default API
-     *   version.
-     * @param voiceUrl The URL we should call when the phone number assigned to this
-     *   application receives a call.
-     * @param voiceMethod The HTTP method we should use to call `voice_url`. Can be:
+     * @param apiVersion The API version to use to start a new TwiML session. Can be: `2010-04-01`
+     *   or `2008-08-01`. The default value is the account's default API version.
+     * @param voiceUrl The URL we should call when the phone number assigned to this application
+     *   receives a call.
+     * @param voiceMethod The HTTP method we should use to call `voice_url`. Can be: `GET` or
+     *   `POST`.
+     * @param voiceFallbackUrl The URL that we should call when an error occurs retrieving or
+     *   executing the TwiML requested by `url`.
+     * @param voiceFallbackMethod The HTTP method we should use to call `voice_fallback_url`. Can
+     *   be: `GET` or `POST`.
+     * @param statusCallback The URL we should call using the `status_callback_method` to send
+     *   status information to your application.
+     * @param statusCallbackMethod The HTTP method we should use to call `status_callback`. Can be:
      *   `GET` or `POST`.
-     * @param voiceFallbackUrl The URL that we should call when an error occurs
-     *   retrieving or executing the TwiML requested by `url`.
-     * @param voiceFallbackMethod The HTTP method we should use to call
-     *   `voice_fallback_url`. Can be: `GET` or `POST`.
-     * @param statusCallback The URL we should call using the
-     *   `status_callback_method` to send status information to your application.
-     * @param statusCallbackMethod The HTTP method we should use to call
-     *   `status_callback`. Can be: `GET` or `POST`.
-     * @param voiceCallerIdLookup Whether we should look up the caller's caller-ID
-     *   name from the CNAM database (additional charges apply). Can be: `true` or
-     *   `false`.
-     * @param smsUrl The URL we should call when the phone number receives an
-     *   incoming SMS message.
-     * @param smsMethod The HTTP method we should use to call `sms_url`. Can be:
+     * @param voiceCallerIdLookup Whether we should look up the caller's caller-ID name from the
+     *   CNAM database (additional charges apply). Can be: `true` or `false`.
+     * @param smsUrl The URL we should call when the phone number receives an incoming SMS message.
+     * @param smsMethod The HTTP method we should use to call `sms_url`. Can be: `GET` or `POST`.
+     * @param smsFallbackUrl The URL that we should call when an error occurs while retrieving or
+     *   executing the TwiML from `sms_url`.
+     * @param smsFallbackMethod The HTTP method we should use to call `sms_fallback_url`. Can be:
      *   `GET` or `POST`.
-     * @param smsFallbackUrl The URL that we should call when an error occurs while
-     *   retrieving or executing the TwiML from `sms_url`.
-     * @param smsFallbackMethod The HTTP method we should use to call
-     *   `sms_fallback_url`. Can be: `GET` or `POST`.
-     * @param smsStatusCallback The URL we should call using a POST method to send
-     *   status information about SMS messages sent by the application.
-     * @param messageStatusCallback The URL we should call using a POST method to
-     *   send message status information to your application.
-     * @param friendlyName A descriptive string that you create to describe the new
-     *   application. It can be up to 64 characters long.
-     * @param publicApplicationConnectEnabled Whether to allow other Twilio accounts
-     *   to dial this applicaton using Dial verb. Can be: `true` or `false`.
+     * @param smsStatusCallback The URL we should call using a POST method to send status
+     *   information about SMS messages sent by the application.
+     * @param messageStatusCallback The URL we should call using a POST method to send message
+     *   status information to your application.
+     * @param friendlyName A descriptive string that you create to describe the new application. It
+     *   can be up to 64 characters long.
+     * @param publicApplicationConnectEnabled Whether to allow other Twilio accounts to dial this
+     *   applicaton using Dial verb. Can be: `true` or `false`.
      */
     suspend fun createApplications(
         clientConfig: ClientConfig,
@@ -103,32 +100,36 @@ object Applications {
         messageStatusCallback: String? = null,
         friendlyName: String? = null,
         publicApplicationConnectEnabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountApplication {
         return createApplicationsWithRawResponse(
-            clientConfig,
-            accountSid,
-            apiVersion,
-            voiceUrl,
-            voiceMethod,
-            voiceFallbackUrl,
-            voiceFallbackMethod,
-            statusCallback,
-            statusCallbackMethod,
-            voiceCallerIdLookup,
-            smsUrl,
-            smsMethod,
-            smsFallbackUrl,
-            smsFallbackMethod,
-            smsStatusCallback,
-            messageStatusCallback,
-            friendlyName,
-            publicApplicationConnectEnabled,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                apiVersion,
+                voiceUrl,
+                voiceMethod,
+                voiceFallbackUrl,
+                voiceFallbackMethod,
+                statusCallback,
+                statusCallbackMethod,
+                voiceCallerIdLookup,
+                smsUrl,
+                smsMethod,
+                smsFallbackUrl,
+                smsFallbackMethod,
+                smsStatusCallback,
+                messageStatusCallback,
+                friendlyName,
+                publicApplicationConnectEnabled,
+                options,
+            )
+            .data
     }
 
-    /** [createApplications], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createApplications], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createApplicationsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
@@ -148,9 +149,13 @@ object Applications {
         messageStatusCallback: String? = null,
         friendlyName: String? = null,
         publicApplicationConnectEnabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountApplication> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         if (voiceUrl != null) {
@@ -188,46 +193,43 @@ object Applications {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}" +
                     "/Applications.json",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "ApiVersion" to SdkClient.omitIfNull(apiVersion),
-                    "VoiceUrl" to SdkClient.omitIfNull(voiceUrl),
-                    "VoiceMethod" to SdkClient.omitIfNull(voiceMethod),
-                    "VoiceFallbackUrl" to SdkClient.omitIfNull(voiceFallbackUrl),
-                    "VoiceFallbackMethod" to
-                            SdkClient.omitIfNull(voiceFallbackMethod),
-                            "StatusCallback" to SdkClient.omitIfNull(statusCallback),
-                            "StatusCallbackMethod" to
-                            SdkClient.omitIfNull(statusCallbackMethod), "VoiceCallerIdLookup" to
-                            SdkClient.omitIfNull(voiceCallerIdLookup),
-                            "SmsUrl" to SdkClient.omitIfNull(smsUrl),
-                            "SmsMethod" to SdkClient.omitIfNull(smsMethod),
-                            "SmsFallbackUrl" to SdkClient.omitIfNull(smsFallbackUrl),
-                            "SmsFallbackMethod" to
-                            SdkClient.omitIfNull(smsFallbackMethod), "SmsStatusCallback" to
-                            SdkClient.omitIfNull(smsStatusCallback), "MessageStatusCallback" to
-                            SdkClient.omitIfNull(messageStatusCallback),
-                            "FriendlyName" to SdkClient.omitIfNull(friendlyName),
-                            "PublicApplicationConnectEnabled" to
-                            SdkClient.omitIfNull(publicApplicationConnectEnabled)),
+                body =
+                    SdkClient.bodyMap(
+                        "ApiVersion" to SdkClient.omitIfNull(apiVersion),
+                        "VoiceUrl" to SdkClient.omitIfNull(voiceUrl),
+                        "VoiceMethod" to SdkClient.omitIfNull(voiceMethod),
+                        "VoiceFallbackUrl" to SdkClient.omitIfNull(voiceFallbackUrl),
+                        "VoiceFallbackMethod" to SdkClient.omitIfNull(voiceFallbackMethod),
+                        "StatusCallback" to SdkClient.omitIfNull(statusCallback),
+                        "StatusCallbackMethod" to SdkClient.omitIfNull(statusCallbackMethod),
+                        "VoiceCallerIdLookup" to SdkClient.omitIfNull(voiceCallerIdLookup),
+                        "SmsUrl" to SdkClient.omitIfNull(smsUrl),
+                        "SmsMethod" to SdkClient.omitIfNull(smsMethod),
+                        "SmsFallbackUrl" to SdkClient.omitIfNull(smsFallbackUrl),
+                        "SmsFallbackMethod" to SdkClient.omitIfNull(smsFallbackMethod),
+                        "SmsStatusCallback" to SdkClient.omitIfNull(smsStatusCallback),
+                        "MessageStatusCallback" to SdkClient.omitIfNull(messageStatusCallback),
+                        "FriendlyName" to SdkClient.omitIfNull(friendlyName),
+                        "PublicApplicationConnectEnabled" to
+                            SdkClient.omitIfNull(publicApplicationConnectEnabled),
+                    ),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "createApplications",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists application resources created by a specific account. Filter the results by `FriendlyName`, and use the
-     * pagination parameters to navigate the list.
+     * Lists application resources created by a specific account. Filter the results by
+     * `FriendlyName`, and use the pagination parameters to navigate the list.
      *
      * Retrieve a list of applications representing an application within the requesting account
      *
-     * @param accountSid The SID of the Account that created the Application
-     *   resources to read.
-     * @param friendlyName The string that identifies the Application resources to
-     *   read.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the Application resources to read.
+     * @param friendlyName The string that identifies the Application resources to read.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -238,20 +240,24 @@ object Applications {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListApplicationsResponse {
         return listApplicationsWithRawResponse(
-            clientConfig,
-            accountSid,
-            friendlyName,
-            pageSize,
-            page,
-            pageToken,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                friendlyName,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
-    /** [listApplications], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listApplications], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listApplicationsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
@@ -259,13 +265,21 @@ object Applications {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListApplicationsResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -279,30 +293,29 @@ object Applications {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}" +
                     "/Applications.json",
                 config = clientConfig,
-                query = mapOf(
-                    "FriendlyName" to SdkClient.queryValue(friendlyName),
-                    "PageSize" to SdkClient.queryValue(pageSize),
-                    "Page" to SdkClient.queryValue(page),
-                    "PageToken" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "FriendlyName" to SdkClient.queryValue(friendlyName),
+                        "PageSize" to SdkClient.queryValue(pageSize),
+                        "Page" to SdkClient.queryValue(page),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listApplications",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists application resources created by a specific account. Filter the results by `FriendlyName`, and use the
-     * pagination parameters to navigate the list.
+     * Lists application resources created by a specific account. Filter the results by
+     * `FriendlyName`, and use the pagination parameters to navigate the list.
      *
      * Retrieve a list of applications representing an application within the requesting account
      *
-     * @param accountSid The SID of the Account that created the Application
-     *   resources to read.
-     * @param friendlyName The string that identifies the Application resources to
-     *   read.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the Application resources to read.
+     * @param friendlyName The string that identifies the Application resources to read.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -313,9 +326,19 @@ object Applications {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountApplication> =
-        sdkItems(listApplicationsPages(clientConfig, accountSid, friendlyName, pageSize, page, pageToken, options))
+        sdkItems(
+            listApplicationsPages(
+                clientConfig,
+                accountSid,
+                friendlyName,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+        )
 
     /** The pages of [listApplicationsPaginated], each with the answer it came in. */
     fun listApplicationsPages(
@@ -325,58 +348,70 @@ object Applications {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListApplicationsResponse, ApiV2010AccountApplication>> = sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listApplicationsWithRawResponse(
-                clientConfig,
-                accountSid,
-                friendlyName,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<ListApplicationsResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listApplications",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.applications.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListApplicationsResponse, ApiV2010AccountApplication>> =
+        sdkPages(null as String?) { position ->
+            val response =
+                if (position == null)
+                    listApplicationsWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        friendlyName,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<ListApplicationsResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listApplications",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.applications.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 
     /**
      * Delete the application by the specified application sid
      *
-     * @param accountSid The SID of the Account that created the Application
-     *   resources to delete.
-     * @param sid The Twilio-provided string that uniquely identifies the Application
-     *   resource to delete.
+     * @param accountSid The SID of the Account that created the Application resources to delete.
+     * @param sid The Twilio-provided string that uniquely identifies the Application resource to
+     *   delete.
      */
     suspend fun deleteApplications(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteApplicationsWithRawResponse(clientConfig, accountSid, sid, options).data
     }
 
-    /** [deleteApplications], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteApplications], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteApplicationsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -391,39 +426,46 @@ object Applications {
                 config = clientConfig,
                 operationId = "deleteApplications",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves an application from an account by its SID. Supply the account SID and application SID to identify the
-     * resource and retrieve its configuration, including voice and messaging settings.
+     * Retrieves an application from an account by its SID. Supply the account SID and application
+     * SID to identify the resource and retrieve its configuration, including voice and messaging
+     * settings.
      *
      * Fetch the application specified by the provided sid
      *
-     * @param accountSid The SID of the Account that created the Application resource
-     *   to fetch.
-     * @param sid The Twilio-provided string that uniquely identifies the Application
-     *   resource to fetch.
+     * @param accountSid The SID of the Account that created the Application resource to fetch.
+     * @param sid The Twilio-provided string that uniquely identifies the Application resource to
+     *   fetch.
      */
     suspend fun fetchApplications(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountApplication {
         return fetchApplicationsWithRawResponse(clientConfig, accountSid, sid, options).data
     }
 
-    /** [fetchApplications], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [fetchApplications], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun fetchApplicationsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountApplication> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -437,56 +479,52 @@ object Applications {
                     "/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
                 operationId = "fetchApplications",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates the properties of an existing application. Supply the fields you want to change, such as `FriendlyName`,
-     * `VoiceUrl`, or `SmsUrl`; URL fields must use URI format, and HTTP method fields accept GET or POST.
+     * Updates the properties of an existing application. Supply the fields you want to change, such
+     * as `FriendlyName`, `VoiceUrl`, or `SmsUrl`; URL fields must use URI format, and HTTP method
+     * fields accept GET or POST.
      *
      * Updates the application's properties
      *
-     * @param accountSid The SID of the Account that created the Application
-     *   resources to update.
-     * @param sid The Twilio-provided string that uniquely identifies the Application
-     *   resource to update.
-     * @param friendlyName A descriptive string that you create to describe the
-     *   resource. It can be up to 64 characters long.
-     * @param apiVersion The API version to use to start a new TwiML session. Can be:
-     *   `2010-04-01` or `2008-08-01`. The default value is your account's default API
-     *   version.
-     * @param voiceUrl The URL we should call when the phone number assigned to this
-     *   application receives a call.
-     * @param voiceMethod The HTTP method we should use to call `voice_url`. Can be:
+     * @param accountSid The SID of the Account that created the Application resources to update.
+     * @param sid The Twilio-provided string that uniquely identifies the Application resource to
+     *   update.
+     * @param friendlyName A descriptive string that you create to describe the resource. It can be
+     *   up to 64 characters long.
+     * @param apiVersion The API version to use to start a new TwiML session. Can be: `2010-04-01`
+     *   or `2008-08-01`. The default value is your account's default API version.
+     * @param voiceUrl The URL we should call when the phone number assigned to this application
+     *   receives a call.
+     * @param voiceMethod The HTTP method we should use to call `voice_url`. Can be: `GET` or
+     *   `POST`.
+     * @param voiceFallbackUrl The URL that we should call when an error occurs retrieving or
+     *   executing the TwiML requested by `url`.
+     * @param voiceFallbackMethod The HTTP method we should use to call `voice_fallback_url`. Can
+     *   be: `GET` or `POST`.
+     * @param statusCallback The URL we should call using the `status_callback_method` to send
+     *   status information to your application.
+     * @param statusCallbackMethod The HTTP method we should use to call `status_callback`. Can be:
      *   `GET` or `POST`.
-     * @param voiceFallbackUrl The URL that we should call when an error occurs
-     *   retrieving or executing the TwiML requested by `url`.
-     * @param voiceFallbackMethod The HTTP method we should use to call
-     *   `voice_fallback_url`. Can be: `GET` or `POST`.
-     * @param statusCallback The URL we should call using the
-     *   `status_callback_method` to send status information to your application.
-     * @param statusCallbackMethod The HTTP method we should use to call
-     *   `status_callback`. Can be: `GET` or `POST`.
-     * @param voiceCallerIdLookup Whether we should look up the caller's caller-ID
-     *   name from the CNAM database (additional charges apply). Can be: `true` or
-     *   `false`.
-     * @param smsUrl The URL we should call when the phone number receives an
-     *   incoming SMS message.
-     * @param smsMethod The HTTP method we should use to call `sms_url`. Can be:
+     * @param voiceCallerIdLookup Whether we should look up the caller's caller-ID name from the
+     *   CNAM database (additional charges apply). Can be: `true` or `false`.
+     * @param smsUrl The URL we should call when the phone number receives an incoming SMS message.
+     * @param smsMethod The HTTP method we should use to call `sms_url`. Can be: `GET` or `POST`.
+     * @param smsFallbackUrl The URL that we should call when an error occurs while retrieving or
+     *   executing the TwiML from `sms_url`.
+     * @param smsFallbackMethod The HTTP method we should use to call `sms_fallback_url`. Can be:
      *   `GET` or `POST`.
-     * @param smsFallbackUrl The URL that we should call when an error occurs while
-     *   retrieving or executing the TwiML from `sms_url`.
-     * @param smsFallbackMethod The HTTP method we should use to call
-     *   `sms_fallback_url`. Can be: `GET` or `POST`.
-     * @param smsStatusCallback Same as message_status_callback: The URL we should
-     *   call using a POST method to send status information about SMS messages sent by
-     *   the application. Deprecated, included for backwards compatibility.
-     * @param messageStatusCallback The URL we should call using a POST method to
-     *   send message status information to your application.
-     * @param publicApplicationConnectEnabled Whether to allow other Twilio accounts
-     *   to dial this applicaton using Dial verb. Can be: `true` or `false`.
+     * @param smsStatusCallback Same as message_status_callback: The URL we should call using a POST
+     *   method to send status information about SMS messages sent by the application. Deprecated,
+     *   included for backwards compatibility.
+     * @param messageStatusCallback The URL we should call using a POST method to send message
+     *   status information to your application.
+     * @param publicApplicationConnectEnabled Whether to allow other Twilio accounts to dial this
+     *   applicaton using Dial verb. Can be: `true` or `false`.
      */
     suspend fun updateApplications(
         clientConfig: ClientConfig,
@@ -508,33 +546,37 @@ object Applications {
         smsStatusCallback: String? = null,
         messageStatusCallback: String? = null,
         publicApplicationConnectEnabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountApplication {
         return updateApplicationsWithRawResponse(
-            clientConfig,
-            accountSid,
-            sid,
-            friendlyName,
-            apiVersion,
-            voiceUrl,
-            voiceMethod,
-            voiceFallbackUrl,
-            voiceFallbackMethod,
-            statusCallback,
-            statusCallbackMethod,
-            voiceCallerIdLookup,
-            smsUrl,
-            smsMethod,
-            smsFallbackUrl,
-            smsFallbackMethod,
-            smsStatusCallback,
-            messageStatusCallback,
-            publicApplicationConnectEnabled,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                sid,
+                friendlyName,
+                apiVersion,
+                voiceUrl,
+                voiceMethod,
+                voiceFallbackUrl,
+                voiceFallbackMethod,
+                statusCallback,
+                statusCallbackMethod,
+                voiceCallerIdLookup,
+                smsUrl,
+                smsMethod,
+                smsFallbackUrl,
+                smsFallbackMethod,
+                smsStatusCallback,
+                messageStatusCallback,
+                publicApplicationConnectEnabled,
+                options,
+            )
+            .data
     }
 
-    /** [updateApplications], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateApplications], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateApplicationsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
@@ -555,9 +597,13 @@ object Applications {
         smsStatusCallback: String? = null,
         messageStatusCallback: String? = null,
         publicApplicationConnectEnabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountApplication> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -598,31 +644,30 @@ object Applications {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}/Applications" +
                     "/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "FriendlyName" to SdkClient.omitIfNull(friendlyName),
-                    "ApiVersion" to SdkClient.omitIfNull(apiVersion),
-                    "VoiceUrl" to SdkClient.omitIfNull(voiceUrl),
-                    "VoiceMethod" to SdkClient.omitIfNull(voiceMethod),
-                    "VoiceFallbackUrl" to SdkClient.omitIfNull(voiceFallbackUrl),
-                    "VoiceFallbackMethod" to
-                            SdkClient.omitIfNull(voiceFallbackMethod),
-                            "StatusCallback" to SdkClient.omitIfNull(statusCallback),
-                            "StatusCallbackMethod" to
-                            SdkClient.omitIfNull(statusCallbackMethod), "VoiceCallerIdLookup" to
-                            SdkClient.omitIfNull(voiceCallerIdLookup),
-                            "SmsUrl" to SdkClient.omitIfNull(smsUrl),
-                            "SmsMethod" to SdkClient.omitIfNull(smsMethod),
-                            "SmsFallbackUrl" to SdkClient.omitIfNull(smsFallbackUrl),
-                            "SmsFallbackMethod" to
-                            SdkClient.omitIfNull(smsFallbackMethod), "SmsStatusCallback" to
-                            SdkClient.omitIfNull(smsStatusCallback), "MessageStatusCallback" to
-                            SdkClient.omitIfNull(messageStatusCallback), "PublicApplicationConnectEnabled" to
-                            SdkClient.omitIfNull(publicApplicationConnectEnabled)),
+                body =
+                    SdkClient.bodyMap(
+                        "FriendlyName" to SdkClient.omitIfNull(friendlyName),
+                        "ApiVersion" to SdkClient.omitIfNull(apiVersion),
+                        "VoiceUrl" to SdkClient.omitIfNull(voiceUrl),
+                        "VoiceMethod" to SdkClient.omitIfNull(voiceMethod),
+                        "VoiceFallbackUrl" to SdkClient.omitIfNull(voiceFallbackUrl),
+                        "VoiceFallbackMethod" to SdkClient.omitIfNull(voiceFallbackMethod),
+                        "StatusCallback" to SdkClient.omitIfNull(statusCallback),
+                        "StatusCallbackMethod" to SdkClient.omitIfNull(statusCallbackMethod),
+                        "VoiceCallerIdLookup" to SdkClient.omitIfNull(voiceCallerIdLookup),
+                        "SmsUrl" to SdkClient.omitIfNull(smsUrl),
+                        "SmsMethod" to SdkClient.omitIfNull(smsMethod),
+                        "SmsFallbackUrl" to SdkClient.omitIfNull(smsFallbackUrl),
+                        "SmsFallbackMethod" to SdkClient.omitIfNull(smsFallbackMethod),
+                        "SmsStatusCallback" to SdkClient.omitIfNull(smsStatusCallback),
+                        "MessageStatusCallback" to SdkClient.omitIfNull(messageStatusCallback),
+                        "PublicApplicationConnectEnabled" to
+                            SdkClient.omitIfNull(publicApplicationConnectEnabled),
+                    ),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "updateApplications",
-                options = options
+                options = options,
             )
         )
     }
-
 }

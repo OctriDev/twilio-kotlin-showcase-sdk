@@ -24,19 +24,19 @@ import kotlinx.coroutines.flow.Flow
 
 internal object IncomingPhoneNumbersListIncomingPhoneNumbersLocalOperation {
     /**
-     * Lists local incoming phone numbers available to an account. Use the filters to narrow results by name, phone
-     * number, or origin, and the paging parameters to select a page of results.
+     * Lists local incoming phone numbers available to an account. Use the filters to narrow results
+     * by name, phone number, or origin, and the paging parameters to select a page of results.
      *
      * @param accountSid The SID of the Account that created the resources to read.
-     * @param beta Whether to include phone numbers new to the Twilio platform. Can
-     *   be: `true` or `false` and the default is `true`.
+     * @param beta Whether to include phone numbers new to the Twilio platform. Can be: `true` or
+     *   `false` and the default is `true`.
      * @param friendlyName A string that identifies the resources to read.
-     * @param phoneNumber The phone numbers of the IncomingPhoneNumber resources to
-     *   read. You can specify partial numbers and use '*' as a wildcard for any digit.
-     * @param origin Whether to include phone numbers based on their origin. Can be:
-     *   `twilio` or `hosted`. By default, phone numbers of all origin are included.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param phoneNumber The phone numbers of the IncomingPhoneNumber resources to read. You can
+     *   specify partial numbers and use '*' as a wildcard for any digit.
+     * @param origin Whether to include phone numbers based on their origin. Can be: `twilio` or
+     *   `hosted`. By default, phone numbers of all origin are included.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -50,25 +50,26 @@ internal object IncomingPhoneNumbersListIncomingPhoneNumbersLocalOperation {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): IncomingPhoneNumbers.ListIncomingPhoneNumbersLocalResponse {
         return listIncomingPhoneNumbersLocalWithRawResponse(
-            clientConfig,
-            accountSid,
-            beta,
-            friendlyName,
-            phoneNumber,
-            origin,
-            pageSize,
-            page,
-            pageToken,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                beta,
+                friendlyName,
+                phoneNumber,
+                origin,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listIncomingPhoneNumbersLocal], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listIncomingPhoneNumbersLocal], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listIncomingPhoneNumbersLocalWithRawResponse(
         clientConfig: ClientConfig,
@@ -80,13 +81,21 @@ internal object IncomingPhoneNumbersListIncomingPhoneNumbersLocalOperation {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<IncomingPhoneNumbers.ListIncomingPhoneNumbersLocalResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -100,35 +109,36 @@ internal object IncomingPhoneNumbersListIncomingPhoneNumbersLocalOperation {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}" +
                     "/IncomingPhoneNumbers/Local.json",
                 config = clientConfig,
-                query = mapOf(
-                    "Beta" to SdkClient.queryValue(beta),
-                    "FriendlyName" to SdkClient.queryValue(friendlyName),
-                    "PhoneNumber" to SdkClient.queryValue(phoneNumber),
-                    "Origin" to SdkClient.queryValue(origin),
-                    "PageSize" to SdkClient.queryValue(pageSize),
-                    "Page" to SdkClient.queryValue(page),
-                    "PageToken" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "Beta" to SdkClient.queryValue(beta),
+                        "FriendlyName" to SdkClient.queryValue(friendlyName),
+                        "PhoneNumber" to SdkClient.queryValue(phoneNumber),
+                        "Origin" to SdkClient.queryValue(origin),
+                        "PageSize" to SdkClient.queryValue(pageSize),
+                        "Page" to SdkClient.queryValue(page),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listIncomingPhoneNumbersLocal",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists local incoming phone numbers available to an account. Use the filters to narrow results by name, phone
-     * number, or origin, and the paging parameters to select a page of results.
+     * Lists local incoming phone numbers available to an account. Use the filters to narrow results
+     * by name, phone number, or origin, and the paging parameters to select a page of results.
      *
      * @param accountSid The SID of the Account that created the resources to read.
-     * @param beta Whether to include phone numbers new to the Twilio platform. Can
-     *   be: `true` or `false` and the default is `true`.
+     * @param beta Whether to include phone numbers new to the Twilio platform. Can be: `true` or
+     *   `false` and the default is `true`.
      * @param friendlyName A string that identifies the resources to read.
-     * @param phoneNumber The phone numbers of the IncomingPhoneNumber resources to
-     *   read. You can specify partial numbers and use '*' as a wildcard for any digit.
-     * @param origin Whether to include phone numbers based on their origin. Can be:
-     *   `twilio` or `hosted`. By default, phone numbers of all origin are included.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param phoneNumber The phone numbers of the IncomingPhoneNumber resources to read. You can
+     *   specify partial numbers and use '*' as a wildcard for any digit.
+     * @param origin Whether to include phone numbers based on their origin. Can be: `twilio` or
+     *   `hosted`. By default, phone numbers of all origin are included.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -142,7 +152,7 @@ internal object IncomingPhoneNumbersListIncomingPhoneNumbersLocalOperation {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal> =
         sdkItems(
             listIncomingPhoneNumbersLocalPages(
@@ -155,7 +165,7 @@ internal object IncomingPhoneNumbersListIncomingPhoneNumbersLocalOperation {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         )
 
@@ -170,100 +180,107 @@ internal object IncomingPhoneNumbersListIncomingPhoneNumbersLocalOperation {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<IncomingPhoneNumbers.ListIncomingPhoneNumbersLocalResponse, ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            IncomingPhoneNumbers.ListIncomingPhoneNumbersLocalResponse,
+            ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal,
+        >
+    > =
         sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listIncomingPhoneNumbersLocalWithRawResponse(
-                clientConfig,
-                accountSid,
-                beta,
-                friendlyName,
-                phoneNumber,
-                origin,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<IncomingPhoneNumbers.ListIncomingPhoneNumbersLocalResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listIncomingPhoneNumbersLocal",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.incomingPhoneNumbers.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
+            val response =
+                if (position == null)
+                    listIncomingPhoneNumbersLocalWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        beta,
+                        friendlyName,
+                        phoneNumber,
+                        origin,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<IncomingPhoneNumbers.ListIncomingPhoneNumbersLocalResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listIncomingPhoneNumbersLocal",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.incomingPhoneNumbers.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 }
 
 internal object IncomingPhoneNumbersCreateIncomingPhoneNumbersLocalOperation {
     /**
-     * Creates a local incoming phone number for an account. Supply `PhoneNumber` in E.164 format and configure optional
-     * voice, SMS, and callback settings as needed. The response includes the created phone number resource and its SID.
+     * Creates a local incoming phone number for an account. Supply `PhoneNumber` in E.164 format
+     * and configure optional voice, SMS, and callback settings as needed. The response includes the
+     * created phone number resource and its SID.
      *
      * @param accountSid The SID of the Account that will create the resource.
-     * @param phoneNumber The phone number to purchase specified in E.164 format.
-     *   E.164 phone numbers consist of a + followed by the country code and subscriber
-     *   number without punctuation characters. For example, +14155551234.
-     * @param apiVersion The API version to use for incoming calls made to the new
-     *   phone number. The default is `2010-04-01`.
-     * @param friendlyName A descriptive string that you created to describe the new
-     *   phone number. It can be up to 64 characters long. By default, this is a
-     *   formatted version of the phone number.
-     * @param smsApplicationSid The SID of the application that should handle SMS
-     *   messages sent to the new phone number. If an `sms_application_sid` is present,
-     *   we ignore all of the `sms_*_url` urls and use those set on the application.
-     * @param smsFallbackMethod The HTTP method that we should use to call
-     *   `sms_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.
-     * @param smsFallbackUrl The URL that we should call when an error occurs while
-     *   requesting or executing the TwiML defined by `sms_url`.
-     * @param smsMethod The HTTP method that we should use to call `sms_url`. Can be:
-     *   `GET` or `POST` and defaults to `POST`.
-     * @param smsUrl The URL we should call when the new phone number receives an
-     *   incoming SMS message.
-     * @param statusCallback The URL we should call using the
-     *   `status_callback_method` to send status information to your application.
-     * @param statusCallbackMethod The HTTP method we should use to call
-     *   `status_callback`. Can be: `GET` or `POST` and defaults to `POST`.
-     * @param voiceApplicationSid The SID of the application we should use to handle
-     *   calls to the new phone number. If a `voice_application_sid` is present, we
-     *   ignore all of the voice urls and use only those set on the application.
-     *   Setting a `voice_application_sid` will automatically delete your `trunk_sid`
-     *   and vice versa.
-     * @param voiceCallerIdLookup Whether to lookup the caller's name from the CNAM
-     *   database and post it to your app. Can be: `true` or `false` and defaults to
-     *   `false`.
-     * @param voiceFallbackMethod The HTTP method that we should use to call
-     *   `voice_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.
-     * @param voiceFallbackUrl The URL that we should call when an error occurs
-     *   retrieving or executing the TwiML requested by `url`.
-     * @param voiceMethod The HTTP method that we should use to call `voice_url`. Can
+     * @param phoneNumber The phone number to purchase specified in E.164 format. E.164 phone
+     *   numbers consist of a + followed by the country code and subscriber number without
+     *   punctuation characters. For example, +14155551234.
+     * @param apiVersion The API version to use for incoming calls made to the new phone number. The
+     *   default is `2010-04-01`.
+     * @param friendlyName A descriptive string that you created to describe the new phone number.
+     *   It can be up to 64 characters long. By default, this is a formatted version of the phone
+     *   number.
+     * @param smsApplicationSid The SID of the application that should handle SMS messages sent to
+     *   the new phone number. If an `sms_application_sid` is present, we ignore all of the
+     *   `sms_*_url` urls and use those set on the application.
+     * @param smsFallbackMethod The HTTP method that we should use to call `sms_fallback_url`. Can
      *   be: `GET` or `POST` and defaults to `POST`.
-     * @param voiceUrl The URL that we should call to answer a call to the new phone
-     *   number. The `voice_url` will not be called if a `voice_application_sid` or a
-     *   `trunk_sid` is set.
-     * @param identitySid The SID of the Identity resource that we should associate
-     *   with the new phone number. Some regions require an identity to meet local
-     *   regulations.
-     * @param addressSid The SID of the Address resource we should associate with the
-     *   new phone number. Some regions require addresses to meet local regulations.
-     * @param emergencyStatus The parameter displays if emergency calling is enabled
-     *   for this number. Active numbers may place emergency calls by dialing valid
-     *   emergency numbers for the country.
-     * @param emergencyAddressSid The SID of the emergency address configuration to
-     *   use for emergency calling from the new phone number.
-     * @param trunkSid The SID of the Trunk we should use to handle calls to the new
-     *   phone number. If a `trunk_sid` is present, we ignore all of the voice urls and
-     *   voice applications and use only those set on the Trunk. Setting a `trunk_sid`
-     *   will automatically delete your `voice_application_sid` and vice versa.
-     * @param bundleSid The SID of the Bundle resource that you associate with the
-     *   phone number. Some regions require a Bundle to meet local Regulations.
+     * @param smsFallbackUrl The URL that we should call when an error occurs while requesting or
+     *   executing the TwiML defined by `sms_url`.
+     * @param smsMethod The HTTP method that we should use to call `sms_url`. Can be: `GET` or
+     *   `POST` and defaults to `POST`.
+     * @param smsUrl The URL we should call when the new phone number receives an incoming SMS
+     *   message.
+     * @param statusCallback The URL we should call using the `status_callback_method` to send
+     *   status information to your application.
+     * @param statusCallbackMethod The HTTP method we should use to call `status_callback`. Can be:
+     *   `GET` or `POST` and defaults to `POST`.
+     * @param voiceApplicationSid The SID of the application we should use to handle calls to the
+     *   new phone number. If a `voice_application_sid` is present, we ignore all of the voice urls
+     *   and use only those set on the application. Setting a `voice_application_sid` will
+     *   automatically delete your `trunk_sid` and vice versa.
+     * @param voiceCallerIdLookup Whether to lookup the caller's name from the CNAM database and
+     *   post it to your app. Can be: `true` or `false` and defaults to `false`.
+     * @param voiceFallbackMethod The HTTP method that we should use to call `voice_fallback_url`.
+     *   Can be: `GET` or `POST` and defaults to `POST`.
+     * @param voiceFallbackUrl The URL that we should call when an error occurs retrieving or
+     *   executing the TwiML requested by `url`.
+     * @param voiceMethod The HTTP method that we should use to call `voice_url`. Can be: `GET` or
+     *   `POST` and defaults to `POST`.
+     * @param voiceUrl The URL that we should call to answer a call to the new phone number. The
+     *   `voice_url` will not be called if a `voice_application_sid` or a `trunk_sid` is set.
+     * @param identitySid The SID of the Identity resource that we should associate with the new
+     *   phone number. Some regions require an identity to meet local regulations.
+     * @param addressSid The SID of the Address resource we should associate with the new phone
+     *   number. Some regions require addresses to meet local regulations.
+     * @param emergencyStatus The parameter displays if emergency calling is enabled for this
+     *   number. Active numbers may place emergency calls by dialing valid emergency numbers for the
+     *   country.
+     * @param emergencyAddressSid The SID of the emergency address configuration to use for
+     *   emergency calling from the new phone number.
+     * @param trunkSid The SID of the Trunk we should use to handle calls to the new phone number.
+     *   If a `trunk_sid` is present, we ignore all of the voice urls and voice applications and use
+     *   only those set on the Trunk. Setting a `trunk_sid` will automatically delete your
+     *   `voice_application_sid` and vice versa.
+     * @param bundleSid The SID of the Bundle resource that you associate with the phone number.
+     *   Some regions require a Bundle to meet local Regulations.
      */
     suspend fun createIncomingPhoneNumbersLocal(
         clientConfig: ClientConfig,
@@ -291,41 +308,42 @@ internal object IncomingPhoneNumbersCreateIncomingPhoneNumbersLocalOperation {
         trunkSid: String? = null,
         voiceReceiveMode: IncomingPhoneNumberLocalEnumVoiceReceiveMode? = null,
         bundleSid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal {
         return createIncomingPhoneNumbersLocalWithRawResponse(
-            clientConfig,
-            accountSid,
-            phoneNumber,
-            apiVersion,
-            friendlyName,
-            smsApplicationSid,
-            smsFallbackMethod,
-            smsFallbackUrl,
-            smsMethod,
-            smsUrl,
-            statusCallback,
-            statusCallbackMethod,
-            voiceApplicationSid,
-            voiceCallerIdLookup,
-            voiceFallbackMethod,
-            voiceFallbackUrl,
-            voiceMethod,
-            voiceUrl,
-            identitySid,
-            addressSid,
-            emergencyStatus,
-            emergencyAddressSid,
-            trunkSid,
-            voiceReceiveMode,
-            bundleSid,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                phoneNumber,
+                apiVersion,
+                friendlyName,
+                smsApplicationSid,
+                smsFallbackMethod,
+                smsFallbackUrl,
+                smsMethod,
+                smsUrl,
+                statusCallback,
+                statusCallbackMethod,
+                voiceApplicationSid,
+                voiceCallerIdLookup,
+                voiceFallbackMethod,
+                voiceFallbackUrl,
+                voiceMethod,
+                voiceUrl,
+                identitySid,
+                addressSid,
+                emergencyStatus,
+                emergencyAddressSid,
+                trunkSid,
+                voiceReceiveMode,
+                bundleSid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createIncomingPhoneNumbersLocal], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createIncomingPhoneNumbersLocal], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun createIncomingPhoneNumbersLocalWithRawResponse(
         clientConfig: ClientConfig,
@@ -353,7 +371,7 @@ internal object IncomingPhoneNumbersCreateIncomingPhoneNumbersLocalOperation {
         trunkSid: String? = null,
         voiceReceiveMode: IncomingPhoneNumberLocalEnumVoiceReceiveMode? = null,
         bundleSid: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal> {
         validateCreateIncomingPhoneNumbersLocalRequest(
             accountSid,
@@ -368,7 +386,7 @@ internal object IncomingPhoneNumbersCreateIncomingPhoneNumbersLocalOperation {
             addressSid,
             emergencyAddressSid,
             trunkSid,
-            bundleSid
+            bundleSid,
         )
 
         return SdkClient.request<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal>(
@@ -378,36 +396,35 @@ internal object IncomingPhoneNumbersCreateIncomingPhoneNumbersLocalOperation {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}" +
                     "/IncomingPhoneNumbers/Local.json",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "PhoneNumber" to phoneNumber,
-                    "ApiVersion" to SdkClient.omitIfNull(apiVersion),
-                    "FriendlyName" to SdkClient.omitIfNull(friendlyName),
-                    "SmsApplicationSid" to
-                            SdkClient.omitIfNull(smsApplicationSid), "SmsFallbackMethod" to
-                            SdkClient.omitIfNull(smsFallbackMethod),
-                            "SmsFallbackUrl" to SdkClient.omitIfNull(smsFallbackUrl),
-                            "SmsMethod" to SdkClient.omitIfNull(smsMethod),
-                            "SmsUrl" to SdkClient.omitIfNull(smsUrl),
-                            "StatusCallback" to SdkClient.omitIfNull(statusCallback),
-                            "StatusCallbackMethod" to
-                            SdkClient.omitIfNull(statusCallbackMethod), "VoiceApplicationSid" to
-                            SdkClient.omitIfNull(voiceApplicationSid), "VoiceCallerIdLookup" to
-                            SdkClient.omitIfNull(voiceCallerIdLookup), "VoiceFallbackMethod" to
-                            SdkClient.omitIfNull(voiceFallbackMethod),
-                            "VoiceFallbackUrl" to SdkClient.omitIfNull(voiceFallbackUrl),
-                            "VoiceMethod" to SdkClient.omitIfNull(voiceMethod),
-                            "VoiceUrl" to SdkClient.omitIfNull(voiceUrl),
-                            "IdentitySid" to SdkClient.omitIfNull(identitySid),
-                            "AddressSid" to SdkClient.omitIfNull(addressSid),
-                            "EmergencyStatus" to SdkClient.omitIfNull(emergencyStatus),
-                            "EmergencyAddressSid" to
-                            SdkClient.omitIfNull(emergencyAddressSid),
-                            "TrunkSid" to SdkClient.omitIfNull(trunkSid),
-                            "VoiceReceiveMode" to SdkClient.omitIfNull(voiceReceiveMode),
-                            "BundleSid" to SdkClient.omitIfNull(bundleSid)),
+                body =
+                    SdkClient.bodyMap(
+                        "PhoneNumber" to phoneNumber,
+                        "ApiVersion" to SdkClient.omitIfNull(apiVersion),
+                        "FriendlyName" to SdkClient.omitIfNull(friendlyName),
+                        "SmsApplicationSid" to SdkClient.omitIfNull(smsApplicationSid),
+                        "SmsFallbackMethod" to SdkClient.omitIfNull(smsFallbackMethod),
+                        "SmsFallbackUrl" to SdkClient.omitIfNull(smsFallbackUrl),
+                        "SmsMethod" to SdkClient.omitIfNull(smsMethod),
+                        "SmsUrl" to SdkClient.omitIfNull(smsUrl),
+                        "StatusCallback" to SdkClient.omitIfNull(statusCallback),
+                        "StatusCallbackMethod" to SdkClient.omitIfNull(statusCallbackMethod),
+                        "VoiceApplicationSid" to SdkClient.omitIfNull(voiceApplicationSid),
+                        "VoiceCallerIdLookup" to SdkClient.omitIfNull(voiceCallerIdLookup),
+                        "VoiceFallbackMethod" to SdkClient.omitIfNull(voiceFallbackMethod),
+                        "VoiceFallbackUrl" to SdkClient.omitIfNull(voiceFallbackUrl),
+                        "VoiceMethod" to SdkClient.omitIfNull(voiceMethod),
+                        "VoiceUrl" to SdkClient.omitIfNull(voiceUrl),
+                        "IdentitySid" to SdkClient.omitIfNull(identitySid),
+                        "AddressSid" to SdkClient.omitIfNull(addressSid),
+                        "EmergencyStatus" to SdkClient.omitIfNull(emergencyStatus),
+                        "EmergencyAddressSid" to SdkClient.omitIfNull(emergencyAddressSid),
+                        "TrunkSid" to SdkClient.omitIfNull(trunkSid),
+                        "VoiceReceiveMode" to SdkClient.omitIfNull(voiceReceiveMode),
+                        "BundleSid" to SdkClient.omitIfNull(bundleSid),
+                    ),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "createIncomingPhoneNumbersLocal",
-                options = options
+                options = options,
             )
         )
     }
@@ -425,23 +442,27 @@ internal object IncomingPhoneNumbersCreateIncomingPhoneNumbersLocalOperation {
         addressSid: String?,
         emergencyAddressSid: String?,
         trunkSid: String?,
-        bundleSid: String?
+        bundleSid: String?,
     ) {
         validateCreateIncomingPhoneNumbersLocalRequestFromAccountSid(
             accountSid,
             smsApplicationSid,
             smsFallbackUrl,
             smsUrl,
-            statusCallback
+            statusCallback,
         )
         validateCreateIncomingPhoneNumbersLocalRequestFromVoiceApplicationSid(
             voiceApplicationSid,
             voiceFallbackUrl,
             voiceUrl,
             identitySid,
-            addressSid
+            addressSid,
         )
-        validateCreateIncomingPhoneNumbersLocalRequestFromEmergencyAddressSid(emergencyAddressSid, trunkSid, bundleSid)
+        validateCreateIncomingPhoneNumbersLocalRequestFromEmergencyAddressSid(
+            emergencyAddressSid,
+            trunkSid,
+            bundleSid,
+        )
     }
 
     private fun validateCreateIncomingPhoneNumbersLocalRequestFromAccountSid(
@@ -449,14 +470,26 @@ internal object IncomingPhoneNumbersCreateIncomingPhoneNumbersLocalOperation {
         smsApplicationSid: String?,
         smsFallbackUrl: String?,
         smsUrl: String?,
-        statusCallback: String?
+        statusCallback: String?,
     ) {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         if (smsApplicationSid != null) {
-            Validation.validateLength("SmsApplicationSid", smsApplicationSid, Validation.LengthOpts(min = 34, max = 34))
-            Validation.validatePattern("SmsApplicationSid", smsApplicationSid, "^AP[0-9a-fA-F]{32}$")
+            Validation.validateLength(
+                "SmsApplicationSid",
+                smsApplicationSid,
+                Validation.LengthOpts(min = 34, max = 34),
+            )
+            Validation.validatePattern(
+                "SmsApplicationSid",
+                smsApplicationSid,
+                "^AP[0-9a-fA-F]{32}$",
+            )
         }
 
         if (smsFallbackUrl != null) {
@@ -477,15 +510,19 @@ internal object IncomingPhoneNumbersCreateIncomingPhoneNumbersLocalOperation {
         voiceFallbackUrl: String?,
         voiceUrl: String?,
         identitySid: String?,
-        addressSid: String?
+        addressSid: String?,
     ) {
         if (voiceApplicationSid != null) {
             Validation.validateLength(
                 "VoiceApplicationSid",
                 voiceApplicationSid,
-                Validation.LengthOpts(min = 34, max = 34)
+                Validation.LengthOpts(min = 34, max = 34),
             )
-            Validation.validatePattern("VoiceApplicationSid", voiceApplicationSid, "^AP[0-9a-fA-F]{32}$")
+            Validation.validatePattern(
+                "VoiceApplicationSid",
+                voiceApplicationSid,
+                "^AP[0-9a-fA-F]{32}$",
+            )
         }
 
         if (voiceFallbackUrl != null) {
@@ -497,12 +534,20 @@ internal object IncomingPhoneNumbersCreateIncomingPhoneNumbersLocalOperation {
         }
 
         if (identitySid != null) {
-            Validation.validateLength("IdentitySid", identitySid, Validation.LengthOpts(min = 34, max = 34))
+            Validation.validateLength(
+                "IdentitySid",
+                identitySid,
+                Validation.LengthOpts(min = 34, max = 34),
+            )
             Validation.validatePattern("IdentitySid", identitySid, "^RI[0-9a-fA-F]{32}$")
         }
 
         if (addressSid != null) {
-            Validation.validateLength("AddressSid", addressSid, Validation.LengthOpts(min = 34, max = 34))
+            Validation.validateLength(
+                "AddressSid",
+                addressSid,
+                Validation.LengthOpts(min = 34, max = 34),
+            )
             Validation.validatePattern("AddressSid", addressSid, "^AD[0-9a-fA-F]{32}$")
         }
     }
@@ -510,24 +555,36 @@ internal object IncomingPhoneNumbersCreateIncomingPhoneNumbersLocalOperation {
     private fun validateCreateIncomingPhoneNumbersLocalRequestFromEmergencyAddressSid(
         emergencyAddressSid: String?,
         trunkSid: String?,
-        bundleSid: String?
+        bundleSid: String?,
     ) {
         if (emergencyAddressSid != null) {
             Validation.validateLength(
                 "EmergencyAddressSid",
                 emergencyAddressSid,
-                Validation.LengthOpts(min = 34, max = 34)
+                Validation.LengthOpts(min = 34, max = 34),
             )
-            Validation.validatePattern("EmergencyAddressSid", emergencyAddressSid, "^AD[0-9a-fA-F]{32}$")
+            Validation.validatePattern(
+                "EmergencyAddressSid",
+                emergencyAddressSid,
+                "^AD[0-9a-fA-F]{32}$",
+            )
         }
 
         if (trunkSid != null) {
-            Validation.validateLength("TrunkSid", trunkSid, Validation.LengthOpts(min = 34, max = 34))
+            Validation.validateLength(
+                "TrunkSid",
+                trunkSid,
+                Validation.LengthOpts(min = 34, max = 34),
+            )
             Validation.validatePattern("TrunkSid", trunkSid, "^TK[0-9a-fA-F]{32}$")
         }
 
         if (bundleSid != null) {
-            Validation.validateLength("BundleSid", bundleSid, Validation.LengthOpts(min = 34, max = 34))
+            Validation.validateLength(
+                "BundleSid",
+                bundleSid,
+                Validation.LengthOpts(min = 34, max = 34),
+            )
             Validation.validatePattern("BundleSid", bundleSid, "^BU[0-9a-fA-F]{32}$")
         }
     }

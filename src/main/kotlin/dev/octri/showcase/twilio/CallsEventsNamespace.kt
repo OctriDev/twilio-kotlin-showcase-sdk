@@ -8,8 +8,8 @@ import kotlinx.coroutines.flow.Flow
 
 class CallsEventsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists the events recorded for a specific call. Use `AccountSid` and `CallSid` to identify the account and call,
-     * and use the page parameters to navigate the results.
+     * Lists the events recorded for a specific call. Use `AccountSid` and `CallSid` to identify the
+     * account and call, and use the page parameters to navigate the results.
      *
      * Retrieve a list of all events for a call.
      */
@@ -19,7 +19,7 @@ class CallsEventsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.twilio.methods.calls.CallsEvents.ListCallsEventsResponse {
         return dev.octri.showcase.twilio.methods.calls.CallsEvents.listCallsEvents(
             clientConfig,
@@ -28,13 +28,13 @@ class CallsEventsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the events recorded for a specific call. Use `AccountSid` and `CallSid` to identify the account and call,
-     * and use the page parameters to navigate the results.
+     * Lists the events recorded for a specific call. Use `AccountSid` and `CallSid` to identify the
+     * account and call, and use the page parameters to navigate the results.
      *
      * Retrieve a list of all events for a call.
      */
@@ -44,7 +44,7 @@ class CallsEventsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountCallCallEvent> {
         return dev.octri.showcase.twilio.methods.calls.CallsEvents.listCallsEventsPaginated(
             clientConfig,
@@ -53,13 +53,13 @@ class CallsEventsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the events recorded for a specific call. Use `AccountSid` and `CallSid` to identify the account and call,
-     * and use the page parameters to navigate the results.
+     * Lists the events recorded for a specific call. Use `AccountSid` and `CallSid` to identify the
+     * account and call, and use the page parameters to navigate the results.
      *
      * Retrieve a list of all events for a call.
      */
@@ -69,8 +69,13 @@ class CallsEventsNamespace(private val clientConfig: ClientConfig) {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.twilio.methods.calls.CallsEvents.ListCallsEventsResponse, ApiV2010AccountCallCallEvent>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.twilio.methods.calls.CallsEvents.ListCallsEventsResponse,
+            ApiV2010AccountCallCallEvent,
+        >
+    > {
         return dev.octri.showcase.twilio.methods.calls.CallsEvents.listCallsEventsPages(
             clientConfig,
             accountSid,
@@ -78,18 +83,24 @@ class CallsEventsNamespace(private val clientConfig: ClientConfig) {
             pageSize,
             page,
             pageToken,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [CallsEventsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [CallsEventsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists the events recorded for a specific call. Use `AccountSid` and `CallSid` to identify the account and
-         * call, and use the page parameters to navigate the results.
+         * Lists the events recorded for a specific call. Use `AccountSid` and `CallSid` to identify
+         * the account and call, and use the page parameters to navigate the results.
          *
          * Retrieve a list of all events for a call.
          */
@@ -99,18 +110,20 @@ class CallsEventsNamespace(private val clientConfig: ClientConfig) {
             pageSize: Long? = null,
             page: Long? = null,
             pageToken: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.twilio.methods.calls.CallsEvents.ListCallsEventsResponse> {
-            return dev.octri.showcase.twilio.methods.calls.CallsEvents.listCallsEventsWithRawResponse(
-                clientConfig,
-                accountSid,
-                callSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.twilio.methods.calls.CallsEvents.ListCallsEventsResponse
+        > {
+            return dev.octri.showcase.twilio.methods.calls.CallsEvents
+                .listCallsEventsWithRawResponse(
+                    clientConfig,
+                    accountSid,
+                    callSid,
+                    pageSize,
+                    page,
+                    pageToken,
+                    options,
+                )
         }
-
     }
 }

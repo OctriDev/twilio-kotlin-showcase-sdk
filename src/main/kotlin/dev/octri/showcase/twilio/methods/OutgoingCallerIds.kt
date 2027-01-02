@@ -28,37 +28,45 @@ object OutgoingCallerIds {
         @JsonProperty("previous_page_uri") val previousPageUri: String? = null,
         val start: Long? = null,
         val uri: String? = null,
-        @JsonProperty("outgoing_caller_ids") val outgoingCallerIds: List<ApiV2010AccountOutgoingCallerId>? = null
+        @JsonProperty("outgoing_caller_ids")
+        val outgoingCallerIds: List<ApiV2010AccountOutgoingCallerId>? = null,
     ) : SdkResource()
 
     /**
-     * Retrieves an outgoing caller ID belonging to an account. Supply the account SID and outgoing caller ID SID to
-     * identify the resource. The response includes the caller ID's phone number, friendly name, and resource metadata.
+     * Retrieves an outgoing caller ID belonging to an account. Supply the account SID and outgoing
+     * caller ID SID to identify the resource. The response includes the caller ID's phone number,
+     * friendly name, and resource metadata.
      *
      * Fetch an outgoing-caller-id belonging to the account used to make the request
      *
-     * @param accountSid The SID of the Account that created the OutgoingCallerId
-     *   resource to fetch.
-     * @param sid The Twilio-provided string that uniquely identifies the
-     *   OutgoingCallerId resource to fetch.
+     * @param accountSid The SID of the Account that created the OutgoingCallerId resource to fetch.
+     * @param sid The Twilio-provided string that uniquely identifies the OutgoingCallerId resource
+     *   to fetch.
      */
     suspend fun fetchOutgoingCallerIds(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountOutgoingCallerId {
         return fetchOutgoingCallerIdsWithRawResponse(clientConfig, accountSid, sid, options).data
     }
 
-    /** [fetchOutgoingCallerIds], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [fetchOutgoingCallerIds], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun fetchOutgoingCallerIdsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountOutgoingCallerId> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -72,46 +80,58 @@ object OutgoingCallerIds {
                     "/OutgoingCallerIds/${SdkClient.encodePathSegment(sid, name = "Sid")}.json",
                 config = clientConfig,
                 operationId = "fetchOutgoingCallerIds",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates the friendly name of an outgoing caller ID resource. Use `AccountSid` and `Sid` to identify the account
-     * and caller ID, and supply `FriendlyName` to change its description. The friendly name can contain up to 64
-     * characters.
+     * Updates the friendly name of an outgoing caller ID resource. Use `AccountSid` and `Sid` to
+     * identify the account and caller ID, and supply `FriendlyName` to change its description. The
+     * friendly name can contain up to 64 characters.
      *
      * Updates the caller-id
      *
-     * @param accountSid The SID of the Account that created the OutgoingCallerId
-     *   resources to update.
-     * @param sid The Twilio-provided string that uniquely identifies the
-     *   OutgoingCallerId resource to update.
-     * @param friendlyName A descriptive string that you create to describe the
-     *   resource. It can be up to 64 characters long.
+     * @param accountSid The SID of the Account that created the OutgoingCallerId resources to
+     *   update.
+     * @param sid The Twilio-provided string that uniquely identifies the OutgoingCallerId resource
+     *   to update.
+     * @param friendlyName A descriptive string that you create to describe the resource. It can be
+     *   up to 64 characters long.
      */
     suspend fun updateOutgoingCallerIds(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
         friendlyName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountOutgoingCallerId {
-        return updateOutgoingCallerIdsWithRawResponse(clientConfig, accountSid, sid, friendlyName, options).data
+        return updateOutgoingCallerIdsWithRawResponse(
+                clientConfig,
+                accountSid,
+                sid,
+                friendlyName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateOutgoingCallerIds], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateOutgoingCallerIds], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateOutgoingCallerIdsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
         friendlyName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountOutgoingCallerId> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -127,41 +147,46 @@ object OutgoingCallerIds {
                 body = SdkClient.bodyMap("FriendlyName" to SdkClient.omitIfNull(friendlyName)),
                 contentType = "application/x-www-form-urlencoded",
                 operationId = "updateOutgoingCallerIds",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes an outgoing caller ID resource from an account. Use `AccountSid` and `Sid` to identify the account and
-     * the caller ID to remove. The caller ID SID must use the `PN` format.
+     * Deletes an outgoing caller ID resource from an account. Use `AccountSid` and `Sid` to
+     * identify the account and the caller ID to remove. The caller ID SID must use the `PN` format.
      *
      * Delete the caller-id specified from the account
      *
-     * @param accountSid The SID of the Account that created the OutgoingCallerId
-     *   resources to delete.
-     * @param sid The Twilio-provided string that uniquely identifies the
-     *   OutgoingCallerId resource to delete.
+     * @param accountSid The SID of the Account that created the OutgoingCallerId resources to
+     *   delete.
+     * @param sid The Twilio-provided string that uniquely identifies the OutgoingCallerId resource
+     *   to delete.
      */
     suspend fun deleteOutgoingCallerIds(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteOutgoingCallerIdsWithRawResponse(clientConfig, accountSid, sid, options).data
     }
 
     /**
-     * [deleteOutgoingCallerIds], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [deleteOutgoingCallerIds], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteOutgoingCallerIdsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         sid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         Validation.validateLength("Sid", sid, Validation.LengthOpts(min = 34, max = 34))
@@ -176,24 +201,23 @@ object OutgoingCallerIds {
                 config = clientConfig,
                 operationId = "deleteOutgoingCallerIds",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists outgoing caller IDs belonging to an account. Filter the results by `PhoneNumber` or `FriendlyName`, and use
-     * the page parameters to retrieve results across multiple pages. `PageSize` defaults to 50 and can be set up to 1000.
+     * Lists outgoing caller IDs belonging to an account. Filter the results by `PhoneNumber` or
+     * `FriendlyName`, and use the page parameters to retrieve results across multiple pages.
+     * `PageSize` defaults to 50 and can be set up to 1000.
      *
      * Retrieve a list of outgoing-caller-ids belonging to the account used to make the request
      *
-     * @param accountSid The SID of the Account that created the OutgoingCallerId
-     *   resources to read.
+     * @param accountSid The SID of the Account that created the OutgoingCallerId resources to read.
      * @param phoneNumber The phone number of the OutgoingCallerId resources to read.
-     * @param friendlyName The string that identifies the OutgoingCallerId resources
-     *   to read.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param friendlyName The string that identifies the OutgoingCallerId resources to read.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -205,21 +229,25 @@ object OutgoingCallerIds {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListOutgoingCallerIdsResponse {
         return listOutgoingCallerIdsWithRawResponse(
-            clientConfig,
-            accountSid,
-            phoneNumber,
-            friendlyName,
-            pageSize,
-            page,
-            pageToken,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                phoneNumber,
+                friendlyName,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
-    /** [listOutgoingCallerIds], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listOutgoingCallerIds], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listOutgoingCallerIdsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
@@ -228,13 +256,21 @@ object OutgoingCallerIds {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListOutgoingCallerIdsResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -248,32 +284,32 @@ object OutgoingCallerIds {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}" +
                     "/OutgoingCallerIds.json",
                 config = clientConfig,
-                query = mapOf(
-                    "PhoneNumber" to SdkClient.queryValue(phoneNumber),
-                    "FriendlyName" to SdkClient.queryValue(friendlyName),
-                    "PageSize" to SdkClient.queryValue(pageSize),
-                    "Page" to SdkClient.queryValue(page),
-                    "PageToken" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "PhoneNumber" to SdkClient.queryValue(phoneNumber),
+                        "FriendlyName" to SdkClient.queryValue(friendlyName),
+                        "PageSize" to SdkClient.queryValue(pageSize),
+                        "Page" to SdkClient.queryValue(page),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listOutgoingCallerIds",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists outgoing caller IDs belonging to an account. Filter the results by `PhoneNumber` or `FriendlyName`, and use
-     * the page parameters to retrieve results across multiple pages. `PageSize` defaults to 50 and can be set up to 1000.
+     * Lists outgoing caller IDs belonging to an account. Filter the results by `PhoneNumber` or
+     * `FriendlyName`, and use the page parameters to retrieve results across multiple pages.
+     * `PageSize` defaults to 50 and can be set up to 1000.
      *
      * Retrieve a list of outgoing-caller-ids belonging to the account used to make the request
      *
-     * @param accountSid The SID of the Account that created the OutgoingCallerId
-     *   resources to read.
+     * @param accountSid The SID of the Account that created the OutgoingCallerId resources to read.
      * @param phoneNumber The phone number of the OutgoingCallerId resources to read.
-     * @param friendlyName The string that identifies the OutgoingCallerId resources
-     *   to read.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param friendlyName The string that identifies the OutgoingCallerId resources to read.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -285,7 +321,7 @@ object OutgoingCallerIds {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountOutgoingCallerId> =
         sdkItems(
             listOutgoingCallerIdsPages(
@@ -296,7 +332,7 @@ object OutgoingCallerIds {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         )
 
@@ -309,33 +345,37 @@ object OutgoingCallerIds {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListOutgoingCallerIdsResponse, ApiV2010AccountOutgoingCallerId>> =
         sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listOutgoingCallerIdsWithRawResponse(
-                clientConfig,
-                accountSid,
-                phoneNumber,
-                friendlyName,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<ListOutgoingCallerIdsResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listOutgoingCallerIds",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.outgoingCallerIds.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
-
+            val response =
+                if (position == null)
+                    listOutgoingCallerIdsWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        phoneNumber,
+                        friendlyName,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<ListOutgoingCallerIdsResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listOutgoingCallerIds",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.outgoingCallerIds.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 }

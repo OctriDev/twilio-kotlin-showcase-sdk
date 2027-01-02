@@ -7,24 +7,14 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.twilio.SdkResource
 
 data class ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrationsSipAuthRegistrationsCredentialListMapping(
-    /**
-     * The SID of the Account that created the CredentialListMapping resource.
-     */
+    /** The SID of the Account that created the CredentialListMapping resource. */
     @JsonProperty("account_sid") val accountSid: String? = null,
-    /**
-     * The date and time in GMT that the resource was created specified in RFC 2822 format.
-     */
+    /** The date and time in GMT that the resource was created specified in RFC 2822 format. */
     @JsonProperty("date_created") val dateCreated: String? = null,
-    /**
-     * The date and time in GMT that the resource was last updated specified in RFC 2822 format.
-     */
+    /** The date and time in GMT that the resource was last updated specified in RFC 2822 format. */
     @JsonProperty("date_updated") val dateUpdated: String? = null,
-    /**
-     * The string that you assigned to describe the resource.
-     */
+    /** The string that you assigned to describe the resource. */
     @JsonProperty("friendly_name") val friendlyName: String? = null,
-    /**
-     * The unique string that that we created to identify the CredentialListMapping resource.
-     */
-    val sid: String? = null
+    /** The unique string that that we created to identify the CredentialListMapping resource. */
+    val sid: String? = null,
 ) : SdkResource()

@@ -9,105 +9,83 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.twilio.SdkResource
 
 data class ApiV2010AccountApplication(
-    /**
-     * The SID of the Account that created the Application resource.
-     */
+    /** The SID of the Account that created the Application resource. */
     @JsonProperty("account_sid") val accountSid: String? = null,
-    /**
-     * The API version used to start a new TwiML session.
-     */
+    /** The API version used to start a new TwiML session. */
     @JsonProperty("api_version") val apiVersion: String? = null,
-    /**
-     * The date and time in GMT that the resource was created specified in RFC 2822 format.
-     */
+    /** The date and time in GMT that the resource was created specified in RFC 2822 format. */
     @JsonProperty("date_created") val dateCreated: String? = null,
-    /**
-     * The date and time in GMT that the resource was last updated specified in RFC 2822 format.
-     */
+    /** The date and time in GMT that the resource was last updated specified in RFC 2822 format. */
     @JsonProperty("date_updated") val dateUpdated: String? = null,
-    /**
-     * The string that you assigned to describe the resource.
-     */
+    /** The string that you assigned to describe the resource. */
     @JsonProperty("friendly_name") val friendlyName: String? = null,
     /**
      * The URL we call using a POST method to send message status information to your application.
      */
     @JsonProperty("message_status_callback") val messageStatusCallback: String? = null,
-    /**
-     * The unique string that that we created to identify the Application resource.
-     */
+    /** The unique string that that we created to identify the Application resource. */
     val sid: String? = null,
+    /** The HTTP method we use to call `sms_fallback_url`. Can be: `GET` or `POST`. */
+    @JsonProperty("sms_fallback_method")
+    val smsFallbackMethod: ApiV2010AccountApplicationSmsFallbackMethodEnum? = null,
     /**
-     * The HTTP method we use to call `sms_fallback_url`. Can be: `GET` or `POST`.
-     */
-    @JsonProperty("sms_fallback_method") val smsFallbackMethod: ApiV2010AccountApplicationSmsFallbackMethodEnum? = null,
-    /**
-     * The URL that we call when an error occurs while retrieving or executing the TwiML from `sms_url`.
+     * The URL that we call when an error occurs while retrieving or executing the TwiML from
+     * `sms_url`.
      */
     @JsonProperty("sms_fallback_url") val smsFallbackUrl: String? = null,
-    /**
-     * The HTTP method we use to call `sms_url`. Can be: `GET` or `POST`.
-     */
+    /** The HTTP method we use to call `sms_url`. Can be: `GET` or `POST`. */
     @JsonProperty("sms_method") val smsMethod: ApiV2010AccountApplicationSmsMethodEnum? = null,
     /**
-     * The URL we call using a POST method to send status information to your application about SMS messages that refer
-     * to the application.
+     * The URL we call using a POST method to send status information to your application about SMS
+     * messages that refer to the application.
      */
     @JsonProperty("sms_status_callback") val smsStatusCallback: String? = null,
-    /**
-     * The URL we call when the phone number receives an incoming SMS message.
-     */
+    /** The URL we call when the phone number receives an incoming SMS message. */
     @JsonProperty("sms_url") val smsUrl: String? = null,
     /**
-     * The URL we call using the `status_callback_method` to send status information to your application.
+     * The URL we call using the `status_callback_method` to send status information to your
+     * application.
      */
     @JsonProperty("status_callback") val statusCallback: String? = null,
-    /**
-     * The HTTP method we use to call `status_callback`. Can be: `GET` or `POST`.
-     */
+    /** The HTTP method we use to call `status_callback`. Can be: `GET` or `POST`. */
     @JsonProperty("status_callback_method")
     val statusCallbackMethod: ApiV2010AccountApplicationStatusCallbackMethodEnum? = null,
-    /**
-     * The URI of the resource, relative to `api.twilio.com`.
-     */
+    /** The URI of the resource, relative to `api.twilio.com`. */
     val uri: String? = null,
     /**
-     * Whether we look up the caller's caller-ID name from the CNAM database (additional charges apply). Can be: `true`
-     * or `false`.
+     * Whether we look up the caller's caller-ID name from the CNAM database (additional charges
+     * apply). Can be: `true` or `false`.
      */
     @JsonProperty("voice_caller_id_lookup") val voiceCallerIdLookup: Boolean? = null,
-    /**
-     * The HTTP method we use to call `voice_fallback_url`. Can be: `GET` or `POST`.
-     */
+    /** The HTTP method we use to call `voice_fallback_url`. Can be: `GET` or `POST`. */
     @JsonProperty("voice_fallback_method")
     val voiceFallbackMethod: ApiV2010AccountApplicationVoiceFallbackMethodEnum? = null,
     /**
-     * The URL that we call when an error occurs retrieving or executing the TwiML requested by `url`.
+     * The URL that we call when an error occurs retrieving or executing the TwiML requested by
+     * `url`.
      */
     @JsonProperty("voice_fallback_url") val voiceFallbackUrl: String? = null,
-    /**
-     * The HTTP method we use to call `voice_url`. Can be: `GET` or `POST`.
-     */
-    @JsonProperty("voice_method") val voiceMethod: ApiV2010AccountApplicationVoiceMethodEnum? = null,
-    /**
-     * The URL we call when the phone number assigned to this application receives a call.
-     */
+    /** The HTTP method we use to call `voice_url`. Can be: `GET` or `POST`. */
+    @JsonProperty("voice_method")
+    val voiceMethod: ApiV2010AccountApplicationVoiceMethodEnum? = null,
+    /** The URL we call when the phone number assigned to this application receives a call. */
     @JsonProperty("voice_url") val voiceUrl: String? = null,
     /**
-     * Whether to allow other Twilio accounts to dial this applicaton using Dial verb. Can be: `true` or `false`.
+     * Whether to allow other Twilio accounts to dial this applicaton using Dial verb. Can be:
+     * `true` or `false`.
      */
-    @JsonProperty("public_application_connect_enabled") val publicApplicationConnectEnabled: Boolean? = null
+    @JsonProperty("public_application_connect_enabled")
+    val publicApplicationConnectEnabled: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The HTTP method we use to call `sms_fallback_url`. Can be: `GET` or `POST`.
- */
-class ApiV2010AccountApplicationSmsFallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The HTTP method we use to call `sms_fallback_url`. Can be: `GET` or `POST`. */
+class ApiV2010AccountApplicationSmsFallbackMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ApiV2010AccountApplicationSmsFallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -116,18 +94,19 @@ class ApiV2010AccountApplicationSmsFallbackMethodEnum private constructor(
         @JvmField val POST = ApiV2010AccountApplicationSmsFallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiV2010AccountApplicationSmsFallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiV2010AccountApplicationSmsFallbackMethodEnum(value)
     }
 }
 
-/**
- * The HTTP method we use to call `sms_url`. Can be: `GET` or `POST`.
- */
-class ApiV2010AccountApplicationSmsMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApiV2010AccountApplicationSmsMethodEnum && value == other.value
+/** The HTTP method we use to call `sms_url`. Can be: `GET` or `POST`. */
+class ApiV2010AccountApplicationSmsMethodEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApiV2010AccountApplicationSmsMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -136,19 +115,19 @@ class ApiV2010AccountApplicationSmsMethodEnum private constructor(
         @JvmField val POST = ApiV2010AccountApplicationSmsMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiV2010AccountApplicationSmsMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiV2010AccountApplicationSmsMethodEnum(value)
     }
 }
 
-/**
- * The HTTP method we use to call `status_callback`. Can be: `GET` or `POST`.
- */
-class ApiV2010AccountApplicationStatusCallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The HTTP method we use to call `status_callback`. Can be: `GET` or `POST`. */
+class ApiV2010AccountApplicationStatusCallbackMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ApiV2010AccountApplicationStatusCallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -157,19 +136,19 @@ class ApiV2010AccountApplicationStatusCallbackMethodEnum private constructor(
         @JvmField val POST = ApiV2010AccountApplicationStatusCallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiV2010AccountApplicationStatusCallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiV2010AccountApplicationStatusCallbackMethodEnum(value)
     }
 }
 
-/**
- * The HTTP method we use to call `voice_fallback_url`. Can be: `GET` or `POST`.
- */
-class ApiV2010AccountApplicationVoiceFallbackMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The HTTP method we use to call `voice_fallback_url`. Can be: `GET` or `POST`. */
+class ApiV2010AccountApplicationVoiceFallbackMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ApiV2010AccountApplicationVoiceFallbackMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -178,19 +157,19 @@ class ApiV2010AccountApplicationVoiceFallbackMethodEnum private constructor(
         @JvmField val POST = ApiV2010AccountApplicationVoiceFallbackMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiV2010AccountApplicationVoiceFallbackMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiV2010AccountApplicationVoiceFallbackMethodEnum(value)
     }
 }
 
-/**
- * The HTTP method we use to call `voice_url`. Can be: `GET` or `POST`.
- */
-class ApiV2010AccountApplicationVoiceMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The HTTP method we use to call `voice_url`. Can be: `GET` or `POST`. */
+class ApiV2010AccountApplicationVoiceMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ApiV2010AccountApplicationVoiceMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -199,6 +178,7 @@ class ApiV2010AccountApplicationVoiceMethodEnum private constructor(
         @JvmField val POST = ApiV2010AccountApplicationVoiceMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiV2010AccountApplicationVoiceMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiV2010AccountApplicationVoiceMethodEnum(value)
     }
 }

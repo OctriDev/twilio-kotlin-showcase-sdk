@@ -29,19 +29,18 @@ object AddressesDependentPhoneNumbers {
         val start: Long? = null,
         val uri: String? = null,
         @JsonProperty("dependent_phone_numbers")
-        val dependentPhoneNumbers: List<ApiV2010AccountAddressDependentPhoneNumber>? = null
+        val dependentPhoneNumbers: List<ApiV2010AccountAddressDependentPhoneNumber>? = null,
     ) : SdkResource()
 
     /**
-     * Lists phone numbers that depend on a specified address in an account. Use the account and address SIDs to scope
-     * the results, and use the page parameters to navigate the list.
+     * Lists phone numbers that depend on a specified address in an account. Use the account and
+     * address SIDs to scope the results, and use the page parameters to navigate the list.
      *
-     * @param accountSid The SID of the Account that created the DependentPhoneNumber
-     *   resources to read.
-     * @param addressSid The SID of the Address resource associated with the phone
-     *   number.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the DependentPhoneNumber resources to
+     *   read.
+     * @param addressSid The SID of the Address resource associated with the phone number.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -52,22 +51,23 @@ object AddressesDependentPhoneNumbers {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListAddressesDependentPhoneNumbersResponse {
         return listAddressesDependentPhoneNumbersWithRawResponse(
-            clientConfig,
-            accountSid,
-            addressSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                addressSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listAddressesDependentPhoneNumbers], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listAddressesDependentPhoneNumbers], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun listAddressesDependentPhoneNumbersWithRawResponse(
         clientConfig: ClientConfig,
@@ -76,16 +76,28 @@ object AddressesDependentPhoneNumbers {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListAddressesDependentPhoneNumbersResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
-        Validation.validateLength("AddressSid", addressSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AddressSid",
+            addressSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AddressSid", addressSid, "^AD[0-9a-fA-F]{32}$")
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -100,27 +112,27 @@ object AddressesDependentPhoneNumbers {
                     "/${SdkClient.encodePathSegment(addressSid, name = "AddressSid")}" +
                     "/DependentPhoneNumbers.json",
                 config = clientConfig,
-                query = mapOf(
-                    "PageSize" to SdkClient.queryValue(pageSize),
-                    "Page" to SdkClient.queryValue(page),
-                    "PageToken" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "PageSize" to SdkClient.queryValue(pageSize),
+                        "Page" to SdkClient.queryValue(page),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listAddressesDependentPhoneNumbers",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists phone numbers that depend on a specified address in an account. Use the account and address SIDs to scope
-     * the results, and use the page parameters to navigate the list.
+     * Lists phone numbers that depend on a specified address in an account. Use the account and
+     * address SIDs to scope the results, and use the page parameters to navigate the list.
      *
-     * @param accountSid The SID of the Account that created the DependentPhoneNumber
-     *   resources to read.
-     * @param addressSid The SID of the Address resource associated with the phone
-     *   number.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the DependentPhoneNumber resources to
+     *   read.
+     * @param addressSid The SID of the Address resource associated with the phone number.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -131,7 +143,7 @@ object AddressesDependentPhoneNumbers {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountAddressDependentPhoneNumber> =
         sdkItems(
             listAddressesDependentPhoneNumbersPages(
@@ -141,11 +153,13 @@ object AddressesDependentPhoneNumbers {
                 pageSize,
                 page,
                 pageToken,
-                options
+                options,
             )
         )
 
-    /** The pages of [listAddressesDependentPhoneNumbersPaginated], each with the answer it came in. */
+    /**
+     * The pages of [listAddressesDependentPhoneNumbersPaginated], each with the answer it came in.
+     */
     fun listAddressesDependentPhoneNumbersPages(
         clientConfig: ClientConfig,
         accountSid: String,
@@ -153,32 +167,41 @@ object AddressesDependentPhoneNumbers {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListAddressesDependentPhoneNumbersResponse, ApiV2010AccountAddressDependentPhoneNumber>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            ListAddressesDependentPhoneNumbersResponse,
+            ApiV2010AccountAddressDependentPhoneNumber,
+        >
+    > =
         sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listAddressesDependentPhoneNumbersWithRawResponse(
-                clientConfig,
-                accountSid,
-                addressSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<ListAddressesDependentPhoneNumbersResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listAddressesDependentPhoneNumbers",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.dependentPhoneNumbers.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
-
+            val response =
+                if (position == null)
+                    listAddressesDependentPhoneNumbersWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        addressSid,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<ListAddressesDependentPhoneNumbersResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listAddressesDependentPhoneNumbers",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.dependentPhoneNumbers.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 }

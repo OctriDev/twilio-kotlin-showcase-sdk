@@ -9,45 +9,33 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.twilio.SdkResource
 
 data class ApiV2010AccountCallStream(
-    /**
-     * The SID of the Stream resource.
-     */
+    /** The SID of the Stream resource. */
     val sid: String? = null,
-    /**
-     * The SID of the Account that created this Stream resource.
-     */
+    /** The SID of the Account that created this Stream resource. */
     @JsonProperty("account_sid") val accountSid: String? = null,
-    /**
-     * The SID of the Call the Stream resource is associated with.
-     */
+    /** The SID of the Call the Stream resource is associated with. */
     @JsonProperty("call_sid") val callSid: String? = null,
     /**
-     * The user-specified name of this Stream, if one was given when the Stream was created. This can be used to stop
-     * the Stream.
+     * The user-specified name of this Stream, if one was given when the Stream was created. This
+     * can be used to stop the Stream.
      */
     val name: String? = null,
-    /**
-     * The status of the Stream. Possible values are `stopped` and `in-progress`.
-     */
+    /** The status of the Stream. Possible values are `stopped` and `in-progress`. */
     val status: StreamEnumStatus? = null,
     /**
      * The date and time in GMT that this resource was last updated, specified in RFC 2822 format.
      */
     @JsonProperty("date_updated") val dateUpdated: String? = null,
-    /**
-     * The URI of the resource, relative to `api.twilio.com`.
-     */
-    val uri: String? = null
+    /** The URI of the resource, relative to `api.twilio.com`. */
+    val uri: String? = null,
 ) : SdkResource()
 
-/**
- * The status of the Stream. Possible values are `stopped` and `in-progress`.
- */
-class StreamEnumStatus private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The status of the Stream. Possible values are `stopped` and `in-progress`. */
+class StreamEnumStatus private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is StreamEnumStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -56,6 +44,7 @@ class StreamEnumStatus private constructor(
         @JvmField val STOPPED = StreamEnumStatus("stopped")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = StreamEnumStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = StreamEnumStatus(value)
     }
 }

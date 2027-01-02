@@ -7,25 +7,20 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.twilio.SdkResource
 
 data class ApiV2010AccountValidationRequest(
-    /**
-     * The SID of the Account responsible for the Caller ID.
-     */
+    /** The SID of the Account responsible for the Caller ID. */
     @JsonProperty("account_sid") val accountSid: String? = null,
-    /**
-     * The SID of the Call the Caller ID is associated with.
-     */
+    /** The SID of the Call the Caller ID is associated with. */
     @JsonProperty("call_sid") val callSid: String? = null,
-    /**
-     * The string that you assigned to describe the resource.
-     */
+    /** The string that you assigned to describe the resource. */
     @JsonProperty("friendly_name") val friendlyName: String? = null,
     /**
-     * The phone number to verify in E.164 format, which consists of a + followed by the country code and subscriber
-     * number.
+     * The phone number to verify in E.164 format, which consists of a + followed by the country
+     * code and subscriber number.
      */
     @JsonProperty("phone_number") val phoneNumber: String? = null,
     /**
-     * The 6 digit validation code that someone must enter to validate the Caller ID when `phone_number` is called.
+     * The 6 digit validation code that someone must enter to validate the Caller ID when
+     * `phone_number` is called.
      */
-    @JsonProperty("validation_code") val validationCode: String? = null
+    @JsonProperty("validation_code") val validationCode: String? = null,
 ) : SdkResource()

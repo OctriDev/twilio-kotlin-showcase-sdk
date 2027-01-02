@@ -8,9 +8,7 @@ import java.time.LocalDate
 import java.time.OffsetDateTime
 import java.time.format.DateTimeParseException
 
-/**
- * Canonical validation helpers. Each throws [SdkValidationException] on failure.
- */
+/** Canonical validation helpers. Each throws [SdkValidationException] on failure. */
 object Validation {
 
     private const val MAX_WIRE_YEAR = 9999
@@ -47,24 +45,51 @@ object Validation {
 
     fun validateLength(field: String, value: String, opts: LengthOpts) {
         val n = value.length
-        opts.min?.let { if (n < it) throw SdkValidationException(field, "length",
-            "Validation failed for '$field': length must be >= $it") }
-        opts.max?.let { if (n > it) throw SdkValidationException(field, "length",
-            "Validation failed for '$field': length must be <= $it") }
+        opts.min?.let {
+            if (n < it)
+                throw SdkValidationException(
+                    field,
+                    "length",
+                    "Validation failed for '$field': length must be >= $it",
+                )
+        }
+        opts.max?.let {
+            if (n > it)
+                throw SdkValidationException(
+                    field,
+                    "length",
+                    "Validation failed for '$field': length must be <= $it",
+                )
+        }
     }
 
     fun validateLength(field: String, value: ByteArray, opts: LengthOpts) {
         val n = value.size
-        opts.min?.let { if (n < it) throw SdkValidationException(field, "length",
-            "Validation failed for '$field': length must be >= $it") }
-        opts.max?.let { if (n > it) throw SdkValidationException(field, "length",
-            "Validation failed for '$field': length must be <= $it") }
+        opts.min?.let {
+            if (n < it)
+                throw SdkValidationException(
+                    field,
+                    "length",
+                    "Validation failed for '$field': length must be >= $it",
+                )
+        }
+        opts.max?.let {
+            if (n > it)
+                throw SdkValidationException(
+                    field,
+                    "length",
+                    "Validation failed for '$field': length must be <= $it",
+                )
+        }
     }
 
     fun validatePattern(field: String, value: String, pattern: String) {
         if (!Regex(pattern).containsMatchIn(value)) {
-            throw SdkValidationException(field, "pattern",
-                "Validation failed for '$field': must match pattern $pattern")
+            throw SdkValidationException(
+                field,
+                "pattern",
+                "Validation failed for '$field': must match pattern $pattern",
+            )
         }
     }
 
@@ -76,35 +101,55 @@ object Validation {
                 throw IllegalArgumentException("URI must include a scheme")
             }
         } catch (_: Exception) {
-            throw SdkValidationException(field, "format:uri",
-                "Validation failed for '$field': must be a valid URI")
+            throw SdkValidationException(
+                field,
+                "format:uri",
+                "Validation failed for '$field': must be a valid URI",
+            )
         }
     }
 
     fun validateDate(field: String, value: String) {
-        try { LocalDate.parse(value) } catch (_: DateTimeParseException) {
-            throw SdkValidationException(field, "format:date",
-                "Validation failed for '$field': must be a valid date (YYYY-MM-DD)")
+        try {
+            LocalDate.parse(value)
+        } catch (_: DateTimeParseException) {
+            throw SdkValidationException(
+                field,
+                "format:date",
+                "Validation failed for '$field': must be a valid date (YYYY-MM-DD)",
+            )
         }
     }
+
     fun validateDate(field: String, value: LocalDate) {
         if (value.year !in 0..MAX_WIRE_YEAR) {
-            throw SdkValidationException(field, "format:date",
-                "Validation failed for '$field': must be a valid date (YYYY-MM-DD)")
+            throw SdkValidationException(
+                field,
+                "format:date",
+                "Validation failed for '$field': must be a valid date (YYYY-MM-DD)",
+            )
         }
     }
 
     fun validateDateTime(field: String, value: String) {
-        try { OffsetDateTime.parse(value) } catch (_: DateTimeParseException) {
-            throw SdkValidationException(field, "format:date-time",
-                "Validation failed for '$field': must be a valid ISO 8601 date-time")
-        }
-    }
-    fun validateDateTime(field: String, value: OffsetDateTime) {
-        if (value.year !in 0..MAX_WIRE_YEAR) {
-            throw SdkValidationException(field, "format:date-time",
-                "Validation failed for '$field': must be a valid ISO 8601 date-time")
+        try {
+            OffsetDateTime.parse(value)
+        } catch (_: DateTimeParseException) {
+            throw SdkValidationException(
+                field,
+                "format:date-time",
+                "Validation failed for '$field': must be a valid ISO 8601 date-time",
+            )
         }
     }
 
+    fun validateDateTime(field: String, value: OffsetDateTime) {
+        if (value.year !in 0..MAX_WIRE_YEAR) {
+            throw SdkValidationException(
+                field,
+                "format:date-time",
+                "Validation failed for '$field': must be a valid ISO 8601 date-time",
+            )
+        }
+    }
 }

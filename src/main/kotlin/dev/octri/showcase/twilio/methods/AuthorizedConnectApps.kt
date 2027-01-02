@@ -29,41 +29,56 @@ object AuthorizedConnectApps {
         val start: Long? = null,
         val uri: String? = null,
         @JsonProperty("authorized_connect_apps")
-        val authorizedConnectApps: List<ApiV2010AccountAuthorizedConnectApp>? = null
+        val authorizedConnectApps: List<ApiV2010AccountAuthorizedConnectApp>? = null,
     ) : SdkResource()
 
     /**
-     * Retrieves an authorized Connect App for an account. Use the account SID and Connect App SID to identify the
-     * authorization and review the app details and permissions granted to it.
+     * Retrieves an authorized Connect App for an account. Use the account SID and Connect App SID
+     * to identify the authorization and review the app details and permissions granted to it.
      *
      * Fetch an instance of an authorized-connect-app
      *
-     * @param accountSid The SID of the Account that created the AuthorizedConnectApp
-     *   resource to fetch.
+     * @param accountSid The SID of the Account that created the AuthorizedConnectApp resource to
+     *   fetch.
      * @param connectAppSid The SID of the Connect App to fetch.
      */
     suspend fun fetchAuthorizedConnectApps(
         clientConfig: ClientConfig,
         accountSid: String,
         connectAppSid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiV2010AccountAuthorizedConnectApp {
-        return fetchAuthorizedConnectAppsWithRawResponse(clientConfig, accountSid, connectAppSid, options).data
+        return fetchAuthorizedConnectAppsWithRawResponse(
+                clientConfig,
+                accountSid,
+                connectAppSid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [fetchAuthorizedConnectApps], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [fetchAuthorizedConnectApps], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun fetchAuthorizedConnectAppsWithRawResponse(
         clientConfig: ClientConfig,
         accountSid: String,
         connectAppSid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiV2010AccountAuthorizedConnectApp> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
-        Validation.validateLength("ConnectAppSid", connectAppSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "ConnectAppSid",
+            connectAppSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("ConnectAppSid", connectAppSid, "^CN[0-9a-fA-F]{32}$")
 
         return SdkClient.request<ApiV2010AccountAuthorizedConnectApp>(
@@ -75,21 +90,21 @@ object AuthorizedConnectApps {
                     "/${SdkClient.encodePathSegment(connectAppSid, name = "ConnectAppSid")}.json",
                 config = clientConfig,
                 operationId = "fetchAuthorizedConnectApps",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the Connect Apps authorized for an account. Use the pagination parameters to browse the account's
-     * authorized apps and their granted permissions.
+     * Lists the Connect Apps authorized for an account. Use the pagination parameters to browse the
+     * account's authorized apps and their granted permissions.
      *
      * Retrieve a list of authorized-connect-apps belonging to the account used to make the request
      *
-     * @param accountSid The SID of the Account that created the AuthorizedConnectApp
-     *   resources to read.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the AuthorizedConnectApp resources to
+     *   read.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -99,20 +114,22 @@ object AuthorizedConnectApps {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListAuthorizedConnectAppsResponse {
         return listAuthorizedConnectAppsWithRawResponse(
-            clientConfig,
-            accountSid,
-            pageSize,
-            page,
-            pageToken,
-            options
-        ).data
+                clientConfig,
+                accountSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listAuthorizedConnectApps], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listAuthorizedConnectApps], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listAuthorizedConnectAppsWithRawResponse(
         clientConfig: ClientConfig,
@@ -120,13 +137,21 @@ object AuthorizedConnectApps {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListAuthorizedConnectAppsResponse> {
-        Validation.validateLength("AccountSid", accountSid, Validation.LengthOpts(min = 34, max = 34))
+        Validation.validateLength(
+            "AccountSid",
+            accountSid,
+            Validation.LengthOpts(min = 34, max = 34),
+        )
         Validation.validatePattern("AccountSid", accountSid, "^AC[0-9a-fA-F]{32}$")
 
         if (pageSize != null) {
-            Validation.validateRange("PageSize", pageSize, Validation.RangeOpts(min = 1.0, max = 1000.0))
+            Validation.validateRange(
+                "PageSize",
+                pageSize,
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
+            )
         }
 
         if (page != null) {
@@ -140,27 +165,28 @@ object AuthorizedConnectApps {
                     "/${SdkClient.encodePathSegment(accountSid, name = "AccountSid")}" +
                     "/AuthorizedConnectApps.json",
                 config = clientConfig,
-                query = mapOf(
-                    "PageSize" to SdkClient.queryValue(pageSize),
-                    "Page" to SdkClient.queryValue(page),
-                    "PageToken" to SdkClient.queryValue(pageToken)
-                ),
+                query =
+                    mapOf(
+                        "PageSize" to SdkClient.queryValue(pageSize),
+                        "Page" to SdkClient.queryValue(page),
+                        "PageToken" to SdkClient.queryValue(pageToken),
+                    ),
                 operationId = "listAuthorizedConnectApps",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the Connect Apps authorized for an account. Use the pagination parameters to browse the account's
-     * authorized apps and their granted permissions.
+     * Lists the Connect Apps authorized for an account. Use the pagination parameters to browse the
+     * account's authorized apps and their granted permissions.
      *
      * Retrieve a list of authorized-connect-apps belonging to the account used to make the request
      *
-     * @param accountSid The SID of the Account that created the AuthorizedConnectApp
-     *   resources to read.
-     * @param pageSize How many resources to return in each list page. The default is
-     *   50, and the maximum is 1000.
+     * @param accountSid The SID of the Account that created the AuthorizedConnectApp resources to
+     *   read.
+     * @param pageSize How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
      * @param page The page index. This value is simply for client state.
      * @param pageToken The page token. This is provided by the API.
      */
@@ -170,9 +196,18 @@ object AuthorizedConnectApps {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiV2010AccountAuthorizedConnectApp> =
-        sdkItems(listAuthorizedConnectAppsPages(clientConfig, accountSid, pageSize, page, pageToken, options))
+        sdkItems(
+            listAuthorizedConnectAppsPages(
+                clientConfig,
+                accountSid,
+                pageSize,
+                page,
+                pageToken,
+                options,
+            )
+        )
 
     /** The pages of [listAuthorizedConnectAppsPaginated], each with the answer it came in. */
     fun listAuthorizedConnectAppsPages(
@@ -181,31 +216,35 @@ object AuthorizedConnectApps {
         pageSize: Long? = null,
         page: Long? = null,
         pageToken: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListAuthorizedConnectAppsResponse, ApiV2010AccountAuthorizedConnectApp>> =
         sdkPages(null as String?) { position ->
-        val response =
-            if (position == null) listAuthorizedConnectAppsWithRawResponse(
-                clientConfig,
-                accountSid,
-                pageSize,
-                page,
-                pageToken,
-                options
-            )
-            else SdkClient.request<ListAuthorizedConnectAppsResponse>(
-                SdkClient.RequestSpec(
-                    method = "GET",
-                    path = position,
-                    operationId = "listAuthorizedConnectApps",
-                    config = clientConfig,
-                    options = options
-                )
-            )
-        val answer = response.data
-        val found = answer.authorizedConnectApps.orEmpty()
-        val next = answer.nextPageUri?.takeIf { it.isNotEmpty() }?.let { sdkResolveLink(response.url, it) }
-        Triple(answer, found, next)
-    }
-
+            val response =
+                if (position == null)
+                    listAuthorizedConnectAppsWithRawResponse(
+                        clientConfig,
+                        accountSid,
+                        pageSize,
+                        page,
+                        pageToken,
+                        options,
+                    )
+                else
+                    SdkClient.request<ListAuthorizedConnectAppsResponse>(
+                        SdkClient.RequestSpec(
+                            method = "GET",
+                            path = position,
+                            operationId = "listAuthorizedConnectApps",
+                            config = clientConfig,
+                            options = options,
+                        )
+                    )
+            val answer = response.data
+            val found = answer.authorizedConnectApps.orEmpty()
+            val next =
+                answer.nextPageUri
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { sdkResolveLink(response.url, it) }
+            Triple(answer, found, next)
+        }
 }

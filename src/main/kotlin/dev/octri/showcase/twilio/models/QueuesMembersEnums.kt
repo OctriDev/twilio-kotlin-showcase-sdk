@@ -7,14 +7,15 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * How to pass the update request data. Can be `GET` or `POST` and the default is `POST`. `POST` sends the data as
- * encoded form data and `GET` sends the data as query parameters.
+ * How to pass the update request data. Can be `GET` or `POST` and the default is `POST`. `POST`
+ * sends the data as encoded form data and `GET` sends the data as query parameters.
  */
-class UpdateQueuesMembersMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateQueuesMembersMethodEnum && value == other.value
+class UpdateQueuesMembersMethodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateQueuesMembersMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -23,6 +24,7 @@ class UpdateQueuesMembersMethodEnum private constructor(
         @JvmField val POST = UpdateQueuesMembersMethodEnum("POST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateQueuesMembersMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateQueuesMembersMethodEnum(value)
     }
 }

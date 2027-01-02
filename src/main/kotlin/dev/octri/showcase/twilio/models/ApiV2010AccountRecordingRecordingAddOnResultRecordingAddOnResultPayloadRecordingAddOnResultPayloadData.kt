@@ -7,8 +7,6 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.twilio.SdkResource
 
 data class ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadRecordingAddOnResultPayloadData(
-    /**
-     * The URL to redirect to to get the data returned by the AddOn that was previously stored.
-     */
+    /** The URL to redirect to to get the data returned by the AddOn that was previously stored. */
     @JsonProperty("redirect_to") val redirectTo: String? = null
 ) : SdkResource(), dev.octri.showcase.twilio.ErrorBody
